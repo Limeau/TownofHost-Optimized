@@ -434,6 +434,7 @@ public static class Utils
     public static void MurderPlayer(this PlayerControl killer, PlayerControl target)
     {
         killer.RpcMurderPlayer(target, true);
+        target.RpcSetRoleBasis(Main.GhostRoles[target.PlayerId].Basis);
     }
 
     public static void WinTheGame(List<PlayerControl> winners)
