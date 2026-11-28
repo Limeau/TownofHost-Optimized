@@ -42,5 +42,11 @@ class PlayerControlCheckNamePatch
         {
             Main.PlayerNames.Add(__instance.PlayerId, playerName);
         }
+
+        var ht = $"<size=75%><color=#b47ede>TOHO</color> Host</size>\n<color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
+        if (__instance.AmOwner && playerName != ht && AmongUsClient.Instance.GameState == InnerNet.InnerNetClient.GameStates.Joined)
+        {
+            PlayerControl.LocalPlayer.RpcSetName(ht);
+        }
     }
 }

@@ -16,6 +16,10 @@ public static class CoStartGamePatch
     public static bool Prefix(AmongUsClient __instance, ref Il2CppSystem.Collections.IEnumerator __result)
     {
         RoleAssign.RoleSet = false;
+        foreach (var player in  PlayerControl.AllPlayerControls)
+        {
+            player.RpcSetName(Main.PlayerNames[player.PlayerId]);
+        }
         return true;
     }
 }

@@ -5,6 +5,15 @@ using HarmonyLib;
 using InnerNet;
 using TOHO;
 
+
+[HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameJoined))]
+class OnGameJoinedPatch
+{
+    public static void Postfix(AmongUsClient __instance)
+    {
+    }
+}
+
 [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnPlayerJoined))]
 public static class OnPlayerJoinedPatch
 {
