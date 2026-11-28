@@ -1,5 +1,6 @@
 ﻿using HarmonyLib;
 using InnerNet;
+using UnityEngine;
 
 namespace TOHO.Patches;
 
@@ -44,6 +45,7 @@ class PlayerControlCheckNamePatch
         }
 
         var ht = $"<size=75%><color=#b47ede>TOHO</color> Host</size>\n<color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
+        if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", new Color32(180, 126, 222, byte.MaxValue), new Color32(255, 255, 255, byte.MaxValue))}</size>\n{Utils.GradientColorText(Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId], PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}";
         if (__instance.AmOwner && playerName != ht && AmongUsClient.Instance.GameState == InnerNet.InnerNetClient.GameStates.Joined)
         {
             PlayerControl.LocalPlayer.RpcSetName(ht);
