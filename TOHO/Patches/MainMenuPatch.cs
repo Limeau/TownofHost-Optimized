@@ -1,7 +1,9 @@
 ﻿using System;
 using System.Linq;
+using AmongUs.GameOptions;
 using HarmonyLib;
 using UnityEngine;
+using UnityEngine.Events;
 using Object = UnityEngine.Object;
 
 namespace TOHO;
@@ -73,9 +75,19 @@ class MainMenuManagerLateUpdatePatch
 [HarmonyPatch(typeof(MainMenuManager))]
 public static class MainMenuManagerPatch
 {
+
+    [HarmonyPatch(nameof(MainMenuManager.OpenOnlineMenu)), HarmonyPrefix, HarmonyPriority(Priority.Normal)]
+    public static bool OpenOnlineMenu_Prefix(MainMenuManager __instance)
+    {
+        return false;
+    }
+    
     [HarmonyPatch(nameof(MainMenuManager.Start)), HarmonyPostfix, HarmonyPriority(Priority.Normal)]
     public static void Start_Postfix(MainMenuManager __instance)
     {
+        __instance.PlayOnlineButton.OnClick.AddListener((UnityAction)(() => __instance.createGameButton.ReceiveClickDown()));
+        var doNothing = "";
+        __instance.playLocalButton.OnClick.AddListener((UnityAction)(() => doNothing = "Im doing absolutely NOTHING!"));
         Application.targetFrameRate = 165;
         GameObject rightPanel = __instance.mainMenuUI.FindChild<Transform>("RightPanel").gameObject;
         __instance.screenTint.enabled = false;
