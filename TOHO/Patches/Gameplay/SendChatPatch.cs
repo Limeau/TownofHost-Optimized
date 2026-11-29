@@ -108,6 +108,14 @@ public static class ChatCommands
         
         switch (args[0])
         {
+            case "/id":
+                var idstr = "";
+                foreach (var player in PlayerControl.AllPlayerControls)
+                {
+                    idstr += $"{player.PlayerId} - {Main.PlayerNames[player.PlayerId]}\n";
+                }
+                sender.SendChatMessage(idstr);
+                break;
             case "/m":
                 if (Main.CustomRoles.ContainsKey(sender.PlayerId)) sender.SendChatMessage(Main.CustomRoles[sender.PlayerId].LongDescription, Main.CustomRoles[sender.PlayerId].RoleName);
                 else sender.SendChatMessage("You do not have a custom role assigned.");
