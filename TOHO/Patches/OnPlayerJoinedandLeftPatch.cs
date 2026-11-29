@@ -11,6 +11,19 @@ class OnGameJoinedPatch
 {
     public static void Postfix(AmongUsClient __instance)
     {
+        _ = new LateTask(() =>
+        {
+            string endGameRoles = "";
+
+            foreach (var entry in GameEndCheckerForNormal.Results)
+            {
+                endGameRoles += entry;
+                endGameRoles += "\n";
+            }
+
+            if (endGameRoles == "") endGameRoles = "Nothing to show.";
+            __instance.PlayerPrefab.SendChatMessage(endGameRoles, "Last Game's Roles");
+        }, 2f, "Send Message to new player");
     }
 }
 

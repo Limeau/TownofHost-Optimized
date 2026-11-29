@@ -1,8 +1,61 @@
-﻿using HarmonyLib;
+﻿using System.Linq;
+using HarmonyLib;
 using TOHO;
+using UnityEngine;
+
+
+[HarmonyPatch(typeof(GameStartManager), nameof(GameStartManager.Start))]
+public static class GameStartManagerPatch
+{
+    private static PassiveButton cancelButton;
+    
+    public static void Postfix(GameStartManager __instance)
+    {
+        
+        __instance.LobbyInfoPane.InfoPaneBackground.color = new Color32(126, 0, 194, byte.MaxValue);
+        __instance.StartButton.inactiveSprites.GetComponent<SpriteRenderer>().color = new Color32(23, 194, 17, byte.MaxValue);
+        __instance.StartButton.activeSprites.GetComponent<SpriteRenderer>().color = new Color32(150, 255, 150, byte.MaxValue);
+        __instance.GetComponentsInChildren<SpriteRenderer>(true).Where(r => r.name == "Shine").ToList().ForEach(r => r.enabled = false);
+        MainMenuManagerStartPatch.SetButtonColor(__instance.EditButton);
+        MainMenuManagerStartPatch.SetButtonColor(__instance.HostViewButton);
+
+        cancelButton = Object.Instantiate(__instance.StartButton, __instance.transform);
+        cancelButton.name = "CancelButton";
+        var cancelLabel = cancelButton.buttonText;
+        cancelLabel.DestroyTranslator();
+        cancelLabel.text = "";
+        var cancelButtonInactiveRenderer = cancelButton.inactiveSprites.GetComponent<SpriteRenderer>();
+        cancelButtonInactiveRenderer.color = new(0.8f, 0f, 0f, 1f);
+        var cancelButtonActiveRenderer = cancelButton.activeSprites.GetComponent<SpriteRenderer>();
+        cancelButtonActiveRenderer.color = Color.red;
+        var cancelButtonInactiveShine = cancelButton.inactiveSprites.transform.Find("Shine");
+        if (cancelButtonInactiveShine)
+        { 
+            cancelButtonInactiveShine.gameObject.SetActive(false);
+        }
+
+        cancelButton.transform.localScale = __instance.StartButton.transform.localScale;
+        cancelButton.activeTextColor = cancelButton.inactiveTextColor = Color.white;
+        cancelButton.OnClick = new();
+        cancelButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() =>
+        {
+            __instance.ResetStartState();
+            cancelButton.gameObject.SetActive(false);
+            __instance.StartButton.gameObject.SetActive(true);
+        }));
+
+        __instance.StartButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() =>
+        { 
+            __instance.StartButton.gameObject.SetActive(false);
+            cancelButton.gameObject.SetActive(true);
+        }));
+
+        cancelButton.gameObject.SetActive(false);
+    }
+}
 
 [HarmonyPatch(typeof(GameStartManager), nameof(GameStartManager.Update))]
-public static class GameStartManagerPatch
+public static class GameStartManagerUpdatePatch
 {
     public static void Prefix(GameStartManager __instance)
     {
