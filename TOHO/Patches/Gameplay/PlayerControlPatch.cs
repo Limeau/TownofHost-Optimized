@@ -284,11 +284,11 @@ class EnterVentPatch
 {
     public static bool Prefix(Vent __instance, [HarmonyArgument(0)] PlayerControl pc)
     {
-        var a = pc.GetCustomRole().OnEnterVent(pc);
+        var a = pc.GetCustomRole().OnEnterVent(pc, __instance);
         
         if (Main.Modifiers.ContainsKey(pc.PlayerId)) foreach (var modifier in Main.Modifiers[pc.PlayerId])
         {
-            var xa = modifier.OnEnterVent(pc);
+            var xa = modifier.OnEnterVent(pc, __instance);
             if (!xa && a) a = false;
         }
         
@@ -297,7 +297,7 @@ class EnterVentPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnEnterVentAsSpect(pc);
+            var d = spect.GetCustomRole().OnEnterVentAsSpect(pc, __instance);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])

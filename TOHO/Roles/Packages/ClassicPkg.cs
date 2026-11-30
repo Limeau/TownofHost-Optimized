@@ -137,7 +137,7 @@ public static class ClassicPkg
         VectorCooldown = new NumberOptionItem("Limeau.Vector.Cooldown", "Vent cooldown", OptionTabs.RoleSetting, 1f, 0f, 10f, 1f);
         vector.SetupAdvancedNumberOption(VectorVentsRequired);
         vector.SetupAdvancedNumberOption(VectorCooldown);
-        vector.AddOnEnterVent((UnityAction<PlayerControl>)((PlayerControl a) =>
+        vector.AddOnEnterVent((UnityAction<PlayerControl, Vent>)((PlayerControl a, Vent vent) =>
             {
                 VectorCount++;
 

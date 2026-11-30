@@ -583,22 +583,22 @@ public class CustomRoles
     }
 
     // Enter, Exit Vent
-    public UnityAction<PlayerControl> EnterVentAction = (UnityAction<PlayerControl>)((PlayerControl a) => { });
-    public UnityAction<PlayerControl> EnterVentAsSpectAction = (UnityAction<PlayerControl>)((PlayerControl a) => { });
+    public UnityAction<PlayerControl, Vent> EnterVentAction = (UnityAction<PlayerControl, Vent>)((PlayerControl a, Vent vent) => { });
+    public UnityAction<PlayerControl, Vent> EnterVentAsSpectAction = (UnityAction<PlayerControl, Vent>)((PlayerControl a, Vent vent) => { });
     public bool EnterVentBool = true;
     public bool EnterVentAsSpectBool = true;
-    public bool OnEnterVent(PlayerControl target)
+    public bool OnEnterVent(PlayerControl target, Vent vent)
     {
-        EnterVentAction.Invoke(target);
+        EnterVentAction.Invoke(target, vent);
         return EnterVentBool;
     }
-    public bool OnEnterVentAsSpect(PlayerControl target)
+    public bool OnEnterVentAsSpect(PlayerControl target, Vent vent)
     {
-        EnterVentAsSpectAction.Invoke(target);
+        EnterVentAsSpectAction.Invoke(target, vent);
         return EnterVentAsSpectBool;
     }
 
-    public void AddOnEnterVent(UnityAction<PlayerControl> onEnterVent, bool isTarget = false, bool allow = true)
+    public void AddOnEnterVent(UnityAction<PlayerControl, Vent> onEnterVent, bool isTarget = false, bool allow = true)
     {
         if (isTarget)
         {
@@ -612,22 +612,22 @@ public class CustomRoles
         }
     }
    
-    public UnityAction<PlayerControl> ExitVentAsTargetAction = (UnityAction<PlayerControl>)((PlayerControl a) => { });
-    public UnityAction<PlayerControl> ExitVentAsSpectAction = (UnityAction<PlayerControl>)((PlayerControl a) => { });
+    public UnityAction<PlayerControl, Vent> ExitVentAsTargetAction = (UnityAction<PlayerControl, Vent>)((PlayerControl a, Vent vent) => { });
+    public UnityAction<PlayerControl, Vent> ExitVentAsSpectAction = (UnityAction<PlayerControl, Vent>)((PlayerControl a, Vent vent) => { });
     public bool ExitVentAsTargetBool = true;
     public bool ExitVentAsSpectBool = true;
-    public bool OnExitVentAsTarget(PlayerControl target)
+    public bool OnExitVentAsTarget(PlayerControl target, Vent vent)
     {
-        ExitVentAsTargetAction.Invoke(target);
+        ExitVentAsTargetAction.Invoke(target, vent);
         return ExitVentAsTargetBool;
     }
-    public bool OnExitVentAsSpect(PlayerControl target)
+    public bool OnExitVentAsSpect(PlayerControl target, Vent vent)
     {
-        ExitVentAsSpectAction.Invoke(target);
+        ExitVentAsSpectAction.Invoke(target, vent);
         return ExitVentAsSpectBool;
     }
 
-    public void AddOnExitVent(UnityAction<PlayerControl> onExitVent, bool isTarget = false, bool allow = true)
+    public void AddOnExitVent(UnityAction<PlayerControl, Vent> onExitVent, bool isTarget = false, bool allow = true)
     {
         if (isTarget)
         {
