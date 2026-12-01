@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using AmongUs.GameOptions;
 using TOHO;
 using UnityEngine.Events;
@@ -6,6 +7,7 @@ using UnityEngine.Events;
 public static class CrewmatePkg
 {
     public static bool KnightHasKilled;
+    public static bool SnitchActive;
     public static PlayerControl MedicProtect;
     public static Vent BastionVent;
     public static void SetupCustomRoles()
@@ -29,6 +31,10 @@ public static class CrewmatePkg
                 KnightHasKilled = true;
             }
         }), isKiller: true, allow: false);
+        knight.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            KnightHasKilled = false;
+        }));
         
         var medic = new CustomRoles("Limeau.Medic", "Medic", "Protect one player from being killed at a time", "The Medic can protect any player in the game, but can only protect one player at a time. A shield only lasts for one attempted kill.", "#32a4a8", RoleTypes.Impostor, RoleCategories.CrewmateSupport);
         medic.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
@@ -59,15 +65,16 @@ public static class CrewmatePkg
 
         var deputy = new CustomRoles("Limeau.Deputy", "Deputy", "Reset kill cooldowns of evil players",
             "The Deputy can use their kill button to reset the kill cooldown of another player, 'handcuffing' them.",
-            "", RoleTypes.Impostor, RoleCategories.CrewmateHindering);
+            "#E09410", RoleTypes.Impostor, RoleCategories.CrewmateHindering);
         deputy.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
             killer.SetKillCooldown();
             target.SetKillCooldown();
         }), allow: false, isKiller: true);
+        
         var president = new CustomRoles("Limeau.President", "President", "End meetings immediately",
             "The President can use the command '/finish' to immediately end a meeting.",
-            "", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
+            "#04D1C4", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
         var allow = true;
         president.AddOnSendChat((UnityAction<PlayerControl, string>)((PlayerControl sender, string message) =>
         {
@@ -86,5 +93,37 @@ public static class CrewmatePkg
                 allow = false;
             }
         }), allow: allow);
+        
+        var snitch = new CustomRoles("Limeau.Snitch", "Snitch", "Find the Impostors alone",
+            "The Snitch can finish their tasks to be instantly aware of which players are Impostors. They must call a meeting to receive their information. Be careful, because when the Snitch completes their tasks, Impostors will get an alert!",
+            "#7FDB5A", RoleTypes.Crewmate, RoleCategories.CrewmateInvestigative);
+        snitch.AddOnCompleteTask((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            if (player.AllTasksCompleted())
+            {
+                foreach (var playerb in PlayerControl.AllPlayerControls.ToArray().Where(x => x.GetCustomRoleTeam() == Custom_Team.Impostor && !x.Data.IsDead))
+                {
+                    playerb.RpcSetNameLocal($"<color=#7fdb5a>Find the Snitch\nKill {Main.PlayerNames[player.PlayerId]}</color>");
+                    _ = new LateTask(() =>
+                    {
+                        playerb.SetNameWithRole();
+                    }, 5f, "Reset after Snitch");
+                }
+                SnitchActive = true;
+            }
+        }), isTarget: true);
+        snitch.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            var text = "Congratulations on finding the Impostors!\nThe Impostors are:";
+            foreach (var playerb in PlayerControl.AllPlayerControls.ToArray().Where(x => x.GetCustomRoleTeam() == Custom_Team.Impostor))
+            {
+                text += Main.PlayerNames[playerb.PlayerId];
+            }
+            if (SnitchActive) player.SendChatMessage(text);
+        }));
+        snitch.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            SnitchActive = false;
+        }));
     }
 }
