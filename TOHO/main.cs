@@ -10,6 +10,7 @@ using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 using Hazel;
 using InnerNet;
+using TOHO.Modules;
 
 namespace TOHO;
 
@@ -71,6 +72,8 @@ public class Main : BasePlugin
         Logger.LogInfo("========= TOHO loaded! =========");
 
         LoadRoles();
+
+        CustomSoundsManager.LoadSongs();
     }
 
     public static void LoadRoles()
