@@ -117,6 +117,7 @@ public static class CrewmatePkg
             var text = "Congratulations on finding the Impostors!\nThe Impostors are:";
             foreach (var playerb in PlayerControl.AllPlayerControls.ToArray().Where(x => x.GetCustomRoleTeam() == Custom_Team.Impostor))
             {
+                text += "\n";
                 text += Main.PlayerNames[playerb.PlayerId];
             }
             if (SnitchActive) player.SendChatMessage(text);
