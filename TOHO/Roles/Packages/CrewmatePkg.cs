@@ -65,5 +65,26 @@ public static class CrewmatePkg
             killer.SetKillCooldown();
             target.SetKillCooldown();
         }), allow: false, isKiller: true);
+        var president = new CustomRoles("Limeau.President", "President", "End meetings immediately",
+            "The President can use the command '/finish' to immediately end a meeting.",
+            "", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
+        var allow = true;
+        president.AddOnSendChat((UnityAction<PlayerControl, string>)((PlayerControl sender, string message) =>
+        {
+            string[] args = message.Trim().Split(' ');
+            if (args.Length > 0 && args[0].ToLower() == "/finish")
+            { 
+                foreach (var pva in MeetingHud.Instance.playerStates)
+                {
+                    if (pva == null) continue;
+
+                    if (pva.VotedForId < 253) MeetingHud.Instance.RpcClearVote(pva.PlayerId);
+                }
+                List<MeetingHud.VoterState> statesList = [];
+                MeetingHud.Instance.RpcVotingComplete(statesList.ToArray(), null, true, false, byte.MaxValue);
+                MeetingHud.Instance.RpcClose();
+                allow = false;
+            }
+        }), allow: allow);
     }
 }
