@@ -3,27 +3,12 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using HarmonyLib;
 using Il2CppInterop.Runtime;
-using Il2CppSystem.Media;
-using TMPro;
 using TOHO;
 using UnityEngine;
-using UnityEngine.UI;
-using Object = UnityEngine.Object;
-
-[HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.Start))]
-class StartPatch
-{
-    private static void Postfix(MainMenuManager __instance)
-    {
-        UpdatePatch.killCount = 0;
-    }
-}
 
 [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.LateUpdate))]
 class UpdatePatch 
 { 
-    public static int killCount = 0;
-    
     private static void Postfix(MainMenuManager __instance)
     {
         var playerParticles = GameObject.Find("PlayerParticles");
@@ -55,7 +40,6 @@ class UpdatePatch
             {
                 if (!child.gameObject.active) return;
                 child.gameObject.active = false;
-                killCount += 1;
                 SoundManager.Instance.StopAllSound();
                 SoundManager.Instance.PlaySound(GetKillSound(), false);
 
