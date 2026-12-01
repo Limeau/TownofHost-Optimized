@@ -140,6 +140,7 @@ public static class RoleAssign
                 player.RpcSetRoleBasis(role.Basis); 
                 player.Set(); 
                 role.OnGameStart(player);
+                player.SetKillCooldown();
             }, 10f, $"Set real Roles for {player.PlayerId}");
             
         }
