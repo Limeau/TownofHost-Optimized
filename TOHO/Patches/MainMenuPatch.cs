@@ -86,8 +86,8 @@ public static class MainMenuManagerPatch
     public static void Start_Postfix(MainMenuManager __instance)
     {
         __instance.PlayOnlineButton.OnClick.AddListener((UnityAction)(() => __instance.createGameButton.ReceiveClickDown()));
-        var doNothing = "";
-        __instance.playLocalButton.OnClick.AddListener((UnityAction)(() => doNothing = "Im doing absolutely NOTHING!"));
+        //var doNothing = "";
+        //__instance.playLocalButton.OnClick.AddListener((UnityAction)(() => doNothing = "Im doing absolutely NOTHING!"));
         Application.targetFrameRate = 165;
         GameObject rightPanel = __instance.mainMenuUI.FindChild<Transform>("RightPanel").gameObject;
         __instance.screenTint.enabled = false;
@@ -109,56 +109,6 @@ public static class MainMenuManagerPatch
         GameObject leftPanel = __instance.mainMenuUI.FindChild<Transform>("LeftPanel").gameObject;
         leftPanel.GetComponentsInChildren<SpriteRenderer>(true).Where(r => r.name == "Shine").ToList().ForEach(r => r.enabled = false);
         leftPanel.gameObject.FindChild<SpriteRenderer>("Divider").enabled = false;
-        
-        var playerParticles = GameObject.Find("PlayerParticles");
-        var starfield = GameObject.Find("starfield");
-        playerParticles.SetActive(false);
-        starfield.SetActive(false);
-        
-        GameObject splashArt = new("SplashArt");
-        splashArt.SetActive(true);
-        splashArt.transform.position = new Vector3(2f, 0f, 600f);
-        SpriteRenderer menuBackground = splashArt.AddComponent<SpriteRenderer>();
-
-        switch (DateTime.Now.Month)
-        {
-            case 1:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.January.jpg", 200f);
-                break;
-            case 2:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.February.jpg", 200f);
-                break;
-            case 3:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.March.jpg", 200f);
-                break;
-            case 4:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.April.jpg", 200f);
-                break;
-            case 5:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.May.jpg", 200f);
-                break;
-            case 6:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.June.jpg", 200f);
-                break;
-            case 7:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.July.jpg", 200f);
-                break;
-            case 8:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.August.jpg", 200f);
-                break;
-            case 9:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.September.jpg", 200f);
-                break;
-            case 10:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.October.jpg", 200f);
-                break;
-            case 11:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.November.jpg", 200f);
-                break;
-            case 12:
-                menuBackground.sprite = Utils.LoadSprite("TOHO.Resources.Background.December.jpg", 200f);
-                break;
-        }
 
         var howToPlayButton = __instance.howToPlayButton;
         var freeplayButton = howToPlayButton.transform.parent.Find("FreePlayButton");
