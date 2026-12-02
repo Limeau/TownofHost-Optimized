@@ -1,0 +1,36 @@
+﻿using System.Linq;
+using AmongUs.GameOptions;
+using TOHO;
+using UnityEngine.Events;
+
+public static class ImpostorPkg
+{
+    public static PlayerControl BountyTarget;
+    public static NumberOptionItem BountyMinCd;
+    public static NumberOptionItem BountyMaxCd;
+    public static void SetupCustomRoles()
+    {
+        BountyMinCd = new NumberOptionItem("Limeau.BountyHunter.MinCd", "Kill cooldown after killing Bounty", OptionTabs.RoleSetting, 10f, 1f, 30f, 1f);
+        BountyMaxCd = new NumberOptionItem("Limeau.BountyHunter.MaxCd", "Kill cooldown after killing another player", OptionTabs.RoleSetting, 45f, 20f, 90f, 1f);
+        
+        var bountyhunter = new CustomRoles("Limeau.BountyHunter", "Bounty Hunter", "Kill your bounty and keep a low kill cooldown!", "When the Bounty Hunter kills their target, they will not have a full kill cooldown. When they kill someone else, they will have an extremely high kill cooldown. The target will be marked with a red star.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
+        bountyhunter.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl hunter) =>
+        {
+            var i = new System.Random().Next(PlayerControl.AllPlayerControls.ToArray().Where(x => !x.IsPlayerImpostor() && !x.Data.IsDead).Count());
+            BountyTarget = PlayerControl.AllPlayerControls.ToArray().Where(x => !x.IsPlayerImpostor() && !x.Data.IsDead).ElementAt(i);
+            hunter.RpcSetNameSpecific(BountyTarget, Main.PlayerNames[BountyTarget.PlayerId] + " <color=#ff1919>★</color>");
+        }));
+        bountyhunter.SetupAdvancedNumberOption(BountyMinCd);
+        bountyhunter.SetupAdvancedNumberOption(BountyMaxCd);
+        bountyhunter.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl hunter, PlayerControl target) =>
+        {
+            hunter.MurderPlayer(target);
+
+            if (target == BountyTarget) hunter.SetKillCooldown(BountyMinCd.Value);
+            else hunter.SetKillCooldown(BountyMaxCd.Value);
+            var i = new System.Random().Next(PlayerControl.AllPlayerControls.ToArray().Where(x => !x.IsPlayerImpostor() && !x.Data.IsDead).Count());
+            BountyTarget = PlayerControl.AllPlayerControls.ToArray().Where(x => !x.IsPlayerImpostor() && !x.Data.IsDead).ElementAt(i);
+            hunter.RpcSetNameSpecific(BountyTarget, Main.PlayerNames[BountyTarget.PlayerId] + " <color=#ff1919>★</color>");
+        }), isKiller: true, allow: false);
+    }
+}
