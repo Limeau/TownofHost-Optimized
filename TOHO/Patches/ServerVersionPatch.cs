@@ -52,12 +52,6 @@ class PlayerControlCheckNamePatch
                 if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", new Color32(180, 126, 222, byte.MaxValue), new Color32(255, 255, 255, byte.MaxValue))}</size>\n{Utils.GradientColorText(Main.PlayerNames[__instance.PlayerId], __instance.CurrentOutfit.ColorId)}";
                 if (playerName != ht) __instance.RpcSetName(ht);
             }
-            else
-            {
-                var ht = $"<color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
-                if (Options.GradientTagsOpt.Value) ht = $"{Utils.GradientColorText(Main.PlayerNames[__instance.PlayerId], __instance.CurrentOutfit.ColorId)}";
-                if (playerName != ht) __instance.RpcSetName(ht);
-            }
         }
     }
 }

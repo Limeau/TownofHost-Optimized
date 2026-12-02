@@ -123,6 +123,18 @@ public static class OnPlayerJoinedPatch
             AmongUsClient.Instance.KickPlayer(client.Id, true);
             Main.Logger.LogInfo($"Blocked player {client?.PlayerName}({client.FriendCode}) has been banned.");
         }
+        
+        var playerName = client.PlayerName;
+
+        _ = new LateTask(() =>
+        {
+            var ht =
+                $"<color={Utils.ColorText(client.Character.CurrentOutfit.ColorId)}>{Main.PlayerNames[client.Character.PlayerId]}</color>";
+            if (Options.GradientTagsOpt.Value)
+                ht =
+                    $"{Utils.GradientColorText(Main.PlayerNames[client.Character.PlayerId], client.Character.CurrentOutfit.ColorId)}";
+            if (playerName != ht) client.Character.RpcSetName(ht);
+        }, 1f, "Set Player Name");
 
         if (AmongUsClient.Instance.AmHost && HasInvalidFriendCode(client.FriendCode) && Options.KickPlayerFriendCodeInvalid.Value)
         {
