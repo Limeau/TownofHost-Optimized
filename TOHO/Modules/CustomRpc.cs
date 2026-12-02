@@ -252,6 +252,41 @@ public static class CustomRpcSenderExtensions
         else Main.Logger.LogInfo($"Setting {Main.PlayerNames[player.PlayerId]}'s name to {name} for {Main.PlayerNames[seer.PlayerId]}");
     }
     
+    public static void RpcCallEmergencyMeeting(this PlayerControl player, NetworkedPlayerInfo body = null)
+    {
+        var sender = CustomRpcSender.Create("MessagesToSend", SendOption.Reliable);
+        bool seerIsNull = player == null;
+        int targetClientId = seerIsNull ? -1 : player.OwnerId;
+        sender.AutoStartRpc(player.NetId, 6, targetClientId)
+            .Write(body)
+            .EndRpc();
+        sender.SendMessage();
+    }
+    
+    public static void RpcCastVote(this PlayerControl player, byte suspectIdx)
+    {
+        if (!MeetingHud.Instance)
+        {
+            return;
+        }
+        if (player == null) return;
+        var playerId = player.PlayerId;
+
+        if (AmongUsClient.Instance.AmHost)
+        {
+            MeetingHud.Instance.CmdCastVote(playerId, suspectIdx);
+        }
+        else
+        {
+            var writer = CustomRpcSender.Create("Cast Vote", SendOption.Reliable);
+            writer.AutoStartRpc(MeetingHud.Instance.NetId, (byte)RpcCalls.CastVote)
+                .Write(playerId)
+                .Write(suspectIdx)
+                .EndRpc();
+            writer.SendMessage();
+        }
+    }
+    
     public static void RpcSendChatMessage(this PlayerControl target, string msg, string title)
     {
         if (target.AmOwner)

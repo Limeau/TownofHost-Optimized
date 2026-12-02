@@ -1,6 +1,8 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
+using Hazel;
 using TOHO;
 using UnityEngine.Events;
 
@@ -10,6 +12,7 @@ public static class CrewmatePkg
     public static bool SnitchActive;
     public static PlayerControl MedicProtect;
     public static Vent BastionVent;
+    public static NumberOptionItem MayorVotes;
     public static void SetupCustomRoles()
     {        
         var guardian = new CustomRoles("Limeau.Guardian", "Guardian", "Protect yourself by doing your tasks", "The Guardian cannot be murdered when their tasks are completed.", "#16c421", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
@@ -126,5 +129,26 @@ public static class CrewmatePkg
         {
             SnitchActive = false;
         }));
+        
+        var mayor = new CustomRoles("Limeau.Mayor", "Mayor", "Call & Control Meetings",
+            "The Mayor can use their vent button to call a meeting from anywhere in the map. They also have a certain amount of extra votes determined by the Host.",
+            "#5E8724", RoleTypes.Engineer, RoleCategories.CrewmatePower);
+
+        MayorVotes = new NumberOptionItem("Limeau.Mayor.Votes", "Amount of votes for Mayor", OptionTabs.RoleSetting, 3f, 1f, 7f, 1f);
+        mayor.SetupAdvancedNumberOption(MayorVotes);
+        
+        mayor.AddOnEnterVent((UnityAction<PlayerControl, Vent>)((PlayerControl player, Vent vent) =>
+        {
+            if (player.AmOwner) player.StartMeeting(null);
+            else player.RpcCallEmergencyMeeting();
+        }), isTarget: true);
+        mayor.AddOnVote((UnityAction<PlayerControl, PlayerControl>)((PlayerControl player, PlayerControl target) =>
+        {
+            int val = Convert.ToInt32(MayorVotes.Value) - 1;
+            if (val > 0) foreach (int i in Enumerable.Range(0, val))
+            {
+                player.RpcCastVote(target.PlayerId);
+            }
+        }), isVoter: true);
     }
 }
