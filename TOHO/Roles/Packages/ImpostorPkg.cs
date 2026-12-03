@@ -64,5 +64,21 @@ public static class ImpostorPkg
                 KamikazeRoundActive = false;
             }
         }), isTarget: true);
+        
+        var sun = new CustomRoles("Limeau.Sun", "Sun", "Random players die as long as you survive!", "When the Sun is alive, after each meeting, a random player (that is not an Impostor) will die.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
+        sun.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl theSun) =>
+        {
+            if (!theSun.Data.IsDead)
+            {
+                List<PlayerControl> ripToYou = [];
+                foreach (var death in PlayerControl.AllPlayerControls.ToArray().Where(x => !x.Data.IsDead && !x.IsPlayerImpostor()))
+                {
+                    ripToYou.Add(death);
+                }
+
+                var i = new System.Random().Next(ripToYou.Count);
+                ripToYou[i].Vaporize();
+            }
+        }));
     }
 }
