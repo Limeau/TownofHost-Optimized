@@ -9,7 +9,6 @@ public static class Options
     public static BooleanOptionItem EjectionCoven;
     public static StringOptionItem ConfirmEjectionsMode;
 
-    public static BooleanOptionItem EveryoneCanSeeDeathReason;
     public static BooleanOptionItem GhostIgnoreTasks;
     public static BooleanOptionItem DisableTaskWin;
     public static BooleanOptionItem DisableSabotages;
@@ -62,7 +61,6 @@ public static class Options
         GameSettingMenuPatch.StringModSettings.Add(ConfirmEjectionsMode);
 
         /***** Game Settings Tab *****/
-        EveryoneCanSeeDeathReason = new BooleanOptionItem("Game.DeathReason", "Everyone can see Death Reasons", OptionTabs.ModSettingsGame, false);
         GhostIgnoreTasks = new BooleanOptionItem("Game.GhostTasks", "Ghosts dont count toward tasks", OptionTabs.ModSettingsGame, true);
         DisableTaskWin = new BooleanOptionItem("Game.TaskWin", "Disable Task Win", OptionTabs.ModSettingsGame, false);
         DisableSabotages = new BooleanOptionItem("Game.Sabotages", "Disable Sabotages", OptionTabs.ModSettingsGame, false);
@@ -73,7 +71,6 @@ public static class Options
         ImpsCanGuess = new BooleanOptionItem("Game.ImpsGuess", "Impostors can guess", OptionTabs.ModSettingsGame, true);
         NeutralsCanGuess = new BooleanOptionItem("Game.NeutralsGuess", "Neutrals can guess", OptionTabs.ModSettingsGame, true);
         CovenCanGuess = new BooleanOptionItem("Game.CovenGuess", "Coven can guess", OptionTabs.ModSettingsGame, true);
-        GameSettingMenuPatch.BoolModSettings.Add(EveryoneCanSeeDeathReason);
         GameSettingMenuPatch.BoolModSettings.Add(GhostIgnoreTasks);
         GameSettingMenuPatch.BoolModSettings.Add(DisableTaskWin);
         GameSettingMenuPatch.BoolModSettings.Add(DisableSabotages);

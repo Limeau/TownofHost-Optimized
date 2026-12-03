@@ -1,4 +1,5 @@
 ﻿using System.Linq;
+using AmongUs.GameOptions;
 using HarmonyLib;
 using TOHO;
 using UnityEngine;
@@ -70,6 +71,7 @@ public static class CoStartGamePatch
 {
     public static bool Prefix(AmongUsClient __instance, ref Il2CppSystem.Collections.IEnumerator __result)
     {
+        if (Options.RandomMapsMode.Value) GameOptionsManager.Instance.CurrentGameOptions.SetByte(ByteOptionNames.MapId, (byte)new System.Random().Next(6));
         RoleAssign.RoleSet = false;
         foreach (var player in  PlayerControl.AllPlayerControls)
         {
