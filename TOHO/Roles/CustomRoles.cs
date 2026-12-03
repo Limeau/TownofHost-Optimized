@@ -406,23 +406,23 @@ public class CustomRoles
 
     // Shapeshift
 
-    public UnityAction<PlayerControl> ShapeshiftAction = (UnityAction<PlayerControl>)((PlayerControl a) => { });
-    public UnityAction<PlayerControl> ShapeshiftAsSpectAction = (UnityAction<PlayerControl>)((PlayerControl a) => { });
+    public UnityAction<PlayerControl, PlayerControl> ShapeshiftAction = (UnityAction<PlayerControl, PlayerControl>)((PlayerControl a, PlayerControl b) => { });
+    public UnityAction<PlayerControl, PlayerControl> ShapeshiftAsSpectAction = (UnityAction<PlayerControl, PlayerControl>)((PlayerControl a, PlayerControl b) => { });
 
     public bool ShapeshiftBool = true;
     public bool ShapeshiftAsSpectBool = true;
-    public bool OnShapeshift(PlayerControl target)
+    public bool OnShapeshift(PlayerControl shifter, PlayerControl target)
     {
-        ShapeshiftAction.Invoke(target);
+        ShapeshiftAction.Invoke(shifter, target);
         return ShapeshiftBool;
     }
-    public bool OnShapeshiftAsSpect(PlayerControl target)
+    public bool OnShapeshiftAsSpect(PlayerControl shifter, PlayerControl target)
     {
-        ShapeshiftAsSpectAction.Invoke(target);
+        ShapeshiftAsSpectAction.Invoke(shifter, target);
         return ShapeshiftAsSpectBool;
     }
 
-    public void AddOnShapeshift(UnityAction<PlayerControl> onShapeshift, bool isTarget = false, bool allow = true)
+    public void AddOnShapeshift(UnityAction<PlayerControl, PlayerControl> onShapeshift, bool isTarget = false, bool allow = true)
     {
         if (isTarget)
         {

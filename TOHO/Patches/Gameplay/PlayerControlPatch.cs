@@ -84,11 +84,11 @@ class CheckShapeshiftPatch
 {
     public static bool Prefix(PlayerControl __instance, PlayerControl target, bool shouldAnimate)
     {
-        var a = __instance.GetCustomRole().OnShapeshift(__instance);
+        var a = __instance.GetCustomRole().OnShapeshift(__instance, target);
         
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
         {
-            var xa = modifier.OnShapeshift(__instance);
+            var xa = modifier.OnShapeshift(__instance, target);
             if (!xa && a) a = false;
         }
         
@@ -97,12 +97,12 @@ class CheckShapeshiftPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnShapeshiftAsSpect(__instance);
+            var d = spect.GetCustomRole().OnShapeshiftAsSpect(__instance, target);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
             {
-                var xc = modifier.OnShapeshiftAsSpect(__instance);
+                var xc = modifier.OnShapeshiftAsSpect(__instance, target);
                 if (!xc && c) c = false;
             }
         }

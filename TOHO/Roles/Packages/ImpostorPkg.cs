@@ -1,4 +1,5 @@
-﻿using System.Linq;
+﻿using System.Collections.Generic;
+using System.Linq;
 using AmongUs.GameOptions;
 using TOHO;
 using UnityEngine.Events;
@@ -8,6 +9,10 @@ public static class ImpostorPkg
     public static PlayerControl BountyTarget;
     public static NumberOptionItem BountyMinCd;
     public static NumberOptionItem BountyMaxCd;
+
+    public static bool KamikazeRoundActive;
+    public static List<PlayerControl> KamikazeDeathList = [];
+    
     public static void SetupCustomRoles()
     {
         BountyMinCd = new NumberOptionItem("Limeau.BountyHunter.MinCd", "Kill cooldown after killing Bounty", OptionTabs.RoleSetting, 10f, 1f, 30f, 1f);
@@ -32,5 +37,32 @@ public static class ImpostorPkg
             BountyTarget = PlayerControl.AllPlayerControls.ToArray().Where(x => !x.IsPlayerImpostor() && !x.Data.IsDead).ElementAt(i);
             hunter.RpcSetNameSpecific(BountyTarget, Main.PlayerNames[BountyTarget.PlayerId] + " <color=#ff1919>★</color>");
         }), isKiller: true, allow: false);
+
+        var kamikaze = new CustomRoles("Limeau.Kamikaze", "Kamikaze", "Select players to be sacrificed when you die!", "The Kamikaze can Shapeshift into a player to add them to a list. After the Kamikaze dies, everyone on the list will also die.", "#ff1919", RoleTypes.Shapeshifter, RoleCategories.ImpostorKilling);
+        kamikaze.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl kamikazePlayer) =>
+        {
+            KamikazeDeathList.Clear();
+            KamikazeRoundActive = true;
+        }));
+        kamikaze.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl kamikazePlayer) =>
+        {
+            if (kamikazePlayer.Data.IsDead)
+            {
+                foreach (var death in KamikazeDeathList)
+                {
+                    kamikazePlayer.MurderPlayer(death);
+                }
+            }
+            else KamikazeRoundActive = true;
+        }));
+        kamikaze.AddOnShapeshift((UnityAction<PlayerControl, PlayerControl>)((PlayerControl shifter,
+            PlayerControl target) =>
+        {
+            if (KamikazeRoundActive)
+            {
+                KamikazeDeathList.Add(target);
+                KamikazeRoundActive = false;
+            }
+        }), isTarget: true);
     }
 }
