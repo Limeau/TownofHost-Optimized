@@ -11,7 +11,7 @@ public static class Options
 
     public static BooleanOptionItem GhostIgnoreTasks; //x
     public static BooleanOptionItem DisableTaskWin; //x
-    public static BooleanOptionItem DisableSabotages; //x
+    public static BooleanOptionItem DisableSabotages;
     public static BooleanOptionItem DisableDoorClosures; //x
     public static BooleanOptionItem EnableCommsCamoflauge; //x
     public static BooleanOptionItem RandomMapsMode;
