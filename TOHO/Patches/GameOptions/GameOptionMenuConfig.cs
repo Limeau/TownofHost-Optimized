@@ -9,38 +9,38 @@ public static class Options
     public static BooleanOptionItem EjectionCoven;
     public static StringOptionItem ConfirmEjectionsMode;
 
-    public static BooleanOptionItem GhostIgnoreTasks;
-    public static BooleanOptionItem DisableTaskWin;
-    public static BooleanOptionItem DisableSabotages;
-    public static BooleanOptionItem DisableDoorClosures;
-    public static BooleanOptionItem EnableCommsCamoflauge;
+    public static BooleanOptionItem GhostIgnoreTasks; //x
+    public static BooleanOptionItem DisableTaskWin; //x
+    public static BooleanOptionItem DisableSabotages; //x
+    public static BooleanOptionItem DisableDoorClosures; //x
+    public static BooleanOptionItem EnableCommsCamoflauge; //x
     public static BooleanOptionItem RandomMapsMode;
-    public static BooleanOptionItem CrewCanGuess;
-    public static BooleanOptionItem ImpsCanGuess;
-    public static BooleanOptionItem NeutralsCanGuess;
-    public static BooleanOptionItem CovenCanGuess;
-    public static NumberOptionItem StartingKillCooldown;
-    public static NumberOptionItem StartingAngelCooldown;
+    public static BooleanOptionItem CrewCanGuess; //x
+    public static BooleanOptionItem ImpsCanGuess; //x
+    public static BooleanOptionItem NeutralsCanGuess; //x
+    public static BooleanOptionItem CovenCanGuess; //x
+    public static NumberOptionItem StartingKillCooldown; //x
+    public static NumberOptionItem StartingAngelCooldown; //x
     public static NumberOptionItem NumImpostors;
     public static NumberOptionItem NumNeutralKillers;
     public static NumberOptionItem NumNeutralNonKillers;
     public static NumberOptionItem NumCoven;
     public static NumberOptionItem ModifiersPerPlayer;
-    public static NumberOptionItem SabotageCooldown;
+    public static NumberOptionItem SabotageCooldown; //x
 
     public static BooleanOptionItem GradientTagsOpt;
-    public static BooleanOptionItem EnableKcount;
+    public static BooleanOptionItem EnableKcount; //x
     public static BooleanOptionItem KickPlayerFriendCodeInvalid;
-    public static BooleanOptionItem ApplyVipList;
-    public static BooleanOptionItem ApplyBanList;
-    public static BooleanOptionItem ApplyModeratorList;
-    public static BooleanOptionItem AllowSayCommand;
-    public static BooleanOptionItem AllowStartCommand;
-    public static BooleanOptionItem AutoPlayAgain;
+    public static BooleanOptionItem ApplyVipList; //x
+    public static BooleanOptionItem ApplyBanList; //x
+    public static BooleanOptionItem ApplyModeratorList; //x
+    public static BooleanOptionItem AllowSayCommand; //x
+    public static BooleanOptionItem AllowStartCommand; //x
+    public static BooleanOptionItem AutoPlayAgain; //x
     public static BooleanOptionItem NoGameEnd;
-    public static NumberOptionItem WaitAutoStart;
-    public static NumberOptionItem PlayerAutoStart;
-    public static NumberOptionItem AutoStartTimer;
+    public static NumberOptionItem WaitAutoStart; //x
+    public static NumberOptionItem PlayerAutoStart; //x
+    public static NumberOptionItem AutoStartTimer; //x
 
 
     public static void InitModSettings()
