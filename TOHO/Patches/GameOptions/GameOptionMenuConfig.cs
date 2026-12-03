@@ -13,7 +13,7 @@ public static class Options
     public static BooleanOptionItem DisableTaskWin; //x
     public static BooleanOptionItem DisableSabotages;
     public static BooleanOptionItem DisableDoorClosures; //x
-    public static BooleanOptionItem EnableCommsCamouflage; //x
+    public static BooleanOptionItem EnableCommsCamouflage;
     public static BooleanOptionItem RandomMapsMode;
     public static BooleanOptionItem CrewCanGuess; //x
     public static BooleanOptionItem ImpsCanGuess; //x
