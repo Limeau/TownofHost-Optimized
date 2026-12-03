@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using AmongUs.GameOptions;
 using HarmonyLib;
 using Hazel;
@@ -108,6 +109,41 @@ public static class ChatCommands
         
         switch (args[0])
         {
+            case "/kcount":
+                if (Options.EnableKcount.Value && AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started)
+                {
+                    var numImps = 0;
+                    var numNKs = 0;
+                    var numNNKs = 0;
+                    var numCoven = 0;
+                    var numCrew = 0;
+
+                    foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => !x.Data.IsDead))
+                    {
+                        if (player.IsPlayerImpostor()) numImps++;
+                        if (player.IsPlayerCrewmate()) numCrew++;
+                        if (player.IsPlayerCoven()) numCoven++;
+                        if (player.IsPlayerNeutral())
+                        {
+                            if (Main.CustomRoles[player.PlayerId].Category == RoleCategories.NeutralKilling) numNKs++;
+                            else numNNKs++;
+                        }
+                    }
+
+                    string s = "";
+                    s += $"{numImps} <color=#ff1919><b>Impostors</b></color> remaining";
+                    s += "\n";
+                    s += $"{numNKs} <color=#808080><b>Neutral Killers</b></color> remaining";
+                    s += "\n";
+                    s += $"{numNNKs} <color=#BFA834><b>Neutral Non-Killers</b></color> remaining";
+                    s += "\n";
+                    s += $"{numCoven} <color=#A634BF><b>Coven</b></color> remaining";
+                    s += "\n";
+                    s += $"{numCrew} <color=#00ffff><b>Crewmates</b></color> remaining";
+                    
+                    sender.SendChatMessageToAll(s, "Players Remaining");
+                }
+                break;
             case "/id":
                 var idstr = "";
                 foreach (var player in PlayerControl.AllPlayerControls)

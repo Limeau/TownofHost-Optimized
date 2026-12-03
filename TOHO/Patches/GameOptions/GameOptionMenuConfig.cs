@@ -29,7 +29,7 @@ public static class Options
     public static NumberOptionItem SabotageCooldown; //x
 
     public static BooleanOptionItem GradientTagsOpt;
-    public static BooleanOptionItem EnableKcount; //x
+    public static BooleanOptionItem EnableKcount;
     public static BooleanOptionItem KickPlayerFriendCodeInvalid;
     public static BooleanOptionItem ApplyVipList; //x
     public static BooleanOptionItem ApplyBanList; //x

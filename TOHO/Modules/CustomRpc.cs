@@ -321,6 +321,11 @@ public static class CustomRpcSenderExtensions
     
     public static void RpcSendChatMessageToAll(this PlayerControl target, string msg, string title)
     {
+        var tn = target.cosmetics.nameText.text;
+        target.SetName(title);
+        HudManager.Instance.Chat.AddChat(target, msg);
+        target.SetName(tn);
+        
         var writer = CustomRpcSender.Create("MessagesToSend", SendOption.Reliable);
         writer.StartMessage(-1);
         writer.StartRpc(target.NetId, (byte)RpcCalls.SetName)
