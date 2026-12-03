@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using System.Collections.Generic;
 using TOHO;
 
 [HarmonyPatch(typeof(ShipStatus), nameof(ShipStatus.UpdateSystem), typeof(SystemTypes), typeof(PlayerControl), typeof(byte))]
@@ -7,6 +8,63 @@ class UpdateSystemPatch
     public static bool Prefix(ShipStatus __instance, [HarmonyArgument(0)] SystemTypes systemType, [HarmonyArgument(1)] PlayerControl player, [HarmonyArgument(2)] byte amount)
     {
         if (Options.DisableSabotages.Value && systemType == SystemTypes.Sabotage) return false;
+        
+        if ((MapNames)GameOptionsManager.Instance.CurrentGameOptions.MapId is MapNames.MiraHQ or MapNames.Fungle)
+        {
+            var HqHudSystemType = ShipStatus.Instance.Systems[systemType].TryCast<HqHudSystemType>();
+            if (HqHudSystemType != null && HqHudSystemType.IsActive && Options.EnableCommsCamouflage.Value)
+            {
+                EnableCommsCamo();
+            }
+            else if (Options.EnableCommsCamouflage.Value)
+            {
+                RemoveCommsCamo();
+            }
+        }
+        else
+        {
+            var HudOverrideSystemType = ShipStatus.Instance.Systems[systemType].TryCast<HudOverrideSystemType>();
+            if (HudOverrideSystemType != null && HudOverrideSystemType.IsActive && Options.EnableCommsCamouflage.Value)
+            {
+                EnableCommsCamo();
+            }
+            else if (Options.EnableCommsCamouflage.Value)
+            {
+                RemoveCommsCamo();
+            }
+        }
+        
         return true;
+    }
+
+    public static bool CommsIsActive;
+    public static Dictionary<PlayerControl, NetworkedPlayerInfo.PlayerOutfit> PlayerOutfits = [];
+    public static void EnableCommsCamo()
+    {
+        if (CommsIsActive) return;
+        CommsIsActive = true;
+        PlayerOutfits.Clear();
+        var CommsOutfit = new NetworkedPlayerInfo.PlayerOutfit();
+        CommsOutfit.ColorId = 15;
+        CommsOutfit.HatId = "";
+        CommsOutfit.NamePlateId = "";
+        CommsOutfit.PetId = "";
+        CommsOutfit.SkinId = "";
+        CommsOutfit.VisorId = "";
+        CommsOutfit.PlayerName = "Sabotaged";
+        foreach (var player in PlayerControl.AllPlayerControls)
+        {
+            PlayerOutfits.Add(player, player.Data.DefaultOutfit);
+            player.RpcSetoutfit(CommsOutfit);
+        }
+    }
+    public static void RemoveCommsCamo()
+    {
+        if (!CommsIsActive) return;
+        CommsIsActive = false;
+        foreach (var entry in PlayerOutfits)
+        {
+            entry.Key.RpcSetoutfit(entry.Value);
+        }
     }
 }
