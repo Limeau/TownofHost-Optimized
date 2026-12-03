@@ -13,7 +13,7 @@ public static class Options
     public static BooleanOptionItem DisableTaskWin; //x
     public static BooleanOptionItem DisableSabotages;
     public static BooleanOptionItem DisableDoorClosures; //x
-    public static BooleanOptionItem EnableCommsCamoflauge; //x
+    public static BooleanOptionItem EnableCommsCamouflage; //x
     public static BooleanOptionItem RandomMapsMode;
     public static BooleanOptionItem CrewCanGuess; //x
     public static BooleanOptionItem ImpsCanGuess; //x
@@ -65,7 +65,7 @@ public static class Options
         DisableTaskWin = new BooleanOptionItem("Game.TaskWin", "Disable Task Win", OptionTabs.ModSettingsGame, false);
         DisableSabotages = new BooleanOptionItem("Game.Sabotages", "Disable Sabotages", OptionTabs.ModSettingsGame, false);
         DisableDoorClosures = new BooleanOptionItem("Game.DoorClosures", "Disable Door Closures", OptionTabs.ModSettingsGame, false);
-        EnableCommsCamoflauge = new BooleanOptionItem("Game.CommsCamoflauge", "Enable Comms Camoflauge", OptionTabs.ModSettingsGame, false);
+        EnableCommsCamouflage = new BooleanOptionItem("Game.CommsCamouflage", "Enable Comms Camouflage", OptionTabs.ModSettingsGame, false);
         RandomMapsMode = new BooleanOptionItem("Game.RandomMaps", "Enable Random Maps Mode", OptionTabs.ModSettingsGame, false);
         CrewCanGuess = new BooleanOptionItem("Game.CrewGuess", "Crewmates can guess", OptionTabs.ModSettingsGame, false);
         ImpsCanGuess = new BooleanOptionItem("Game.ImpsGuess", "Impostors can guess", OptionTabs.ModSettingsGame, true);
@@ -75,7 +75,7 @@ public static class Options
         GameSettingMenuPatch.BoolModSettings.Add(DisableTaskWin);
         GameSettingMenuPatch.BoolModSettings.Add(DisableSabotages);
         GameSettingMenuPatch.BoolModSettings.Add(DisableDoorClosures);
-        GameSettingMenuPatch.BoolModSettings.Add(EnableCommsCamoflauge);
+        GameSettingMenuPatch.BoolModSettings.Add(EnableCommsCamouflage);
         GameSettingMenuPatch.BoolModSettings.Add(RandomMapsMode);
         GameSettingMenuPatch.BoolModSettings.Add(CrewCanGuess);
         GameSettingMenuPatch.BoolModSettings.Add(ImpsCanGuess);
