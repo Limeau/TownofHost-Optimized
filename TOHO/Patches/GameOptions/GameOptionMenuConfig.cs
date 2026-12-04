@@ -36,7 +36,7 @@ public static class Options
     public static BooleanOptionItem ApplyModeratorList; //x
     public static BooleanOptionItem AllowSayCommand; //x
     public static BooleanOptionItem AllowStartCommand; //x
-    public static BooleanOptionItem AutoPlayAgain; //x
+    public static BooleanOptionItem AutoPlayAgain;
     public static BooleanOptionItem NoGameEnd;
     public static NumberOptionItem WaitAutoStart; //x
     public static NumberOptionItem PlayerAutoStart; //x
