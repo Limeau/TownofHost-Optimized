@@ -9,7 +9,7 @@ public static class ImpostorPkg
     public static PlayerControl BountyTarget;
     public static NumberOptionItem BountyMinCd;
     public static NumberOptionItem BountyMaxCd;
-
+    public static int TimeThiefTime;
     public static bool KamikazeRoundActive;
     public static List<PlayerControl> KamikazeDeathList = [];
     
@@ -87,5 +87,21 @@ public static class ImpostorPkg
         {
             ReportDeadBodyPatch.UnreportableBodies.Add(target.PlayerId);
         }), isKiller: true);
+        
+        
+        var timeThief = new CustomRoles("Limeau.TimeThief", "Time Thief", "Chop off time in meetings!", "When the Time Thief is alive, meetings will slowly have less and less time!", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorSupport);
+        timeThief.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            if (PlayerControl.AllPlayerControls.ToArray().Where(x => !x.Data.IsDead && Main.CustomRoles[x.PlayerId] == Main.AllRoles["Time Thief"]).Any())
+            {
+                TimeThiefTime += 10;
+                GameOptionsManager.Instance.CurrentGameOptions.SetInt(Int32OptionNames.VotingTime, GameOptionsManager.Instance.CurrentGameOptions.GetInt(Int32OptionNames.VotingTime) - 10);
+            }
+            else
+            {
+                GameOptionsManager.Instance.CurrentGameOptions.SetInt(Int32OptionNames.VotingTime, GameOptionsManager.Instance.CurrentGameOptions.GetInt(Int32OptionNames.VotingTime) + TimeThiefTime);
+                TimeThiefTime = 0;
+            };
+        }));
     }
 }
