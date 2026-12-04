@@ -18,6 +18,16 @@ class ExileControllerWrapUpPatch
                 if (player == pc) player.GetCustomRole().OnEjectAsTarget(pc);
                 player.GetCustomRole().OnEjectAsSpect(pc);
             }
+            ReportDeadBodyPatch.UnreportableBodies.Clear();
+
+            _ = new LateTask(() =>
+            {
+                foreach (var pc in PlayerControl.AllPlayerControls)
+                {
+                    Main.CustomRoles[pc.PlayerId].OnAfterMeeting(pc);
+                }
+            }, 1f, "After Meeting");
         }
+        
     }
 }

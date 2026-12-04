@@ -80,5 +80,12 @@ public static class ImpostorPkg
                 ripToYou[i].Vaporize();
             }
         }));
+        
+        var cleaner = new CustomRoles("Limeau.Cleaner", "Cleaner", "Make bodies unreportable!", "When the Cleaner makes a kill, the body will not be able to be reported by anyone.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorConcealing);
+        cleaner.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer,
+            PlayerControl target) =>
+        {
+            ReportDeadBodyPatch.UnreportableBodies.Add(target.PlayerId);
+        }), isKiller: true);
     }
 }

@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using HarmonyLib;
 using Il2CppSystem.Numerics;
 
@@ -114,10 +115,11 @@ class CheckShapeshiftPatch
 [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.ReportDeadBody))]
 class ReportDeadBodyPatch
 {
+    public static List<byte> UnreportableBodies = [];
     public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] NetworkedPlayerInfo target)
     {
         if (target == null) return true;
-        
+        if (UnreportableBodies.Contains(target.PlayerId)) return false;
         var a = __instance.GetCustomRole().OnReportDeadBody(__instance, target.Object);
         var b = target.Object.GetCustomRole().OnReportDeadBodyAsTarget(__instance, target.Object);
         
