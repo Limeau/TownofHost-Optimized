@@ -96,9 +96,7 @@ public static class MainMenuManagerPatch
         var background = GameObject.Find("BackgroundTexture");
         if (background != null)
         {
-            var render = background.GetComponent<SpriteRenderer>();
-            render.flipY = true;
-            render.color = new Color(126f, 0f, 194f, 1f);
+            background.SetActive(false);
         }
         var tint = GameObject.Find("MainUI").transform.GetChild(0).gameObject;
         if (tint != null)
@@ -107,9 +105,12 @@ public static class MainMenuManagerPatch
         }
         
         GameObject leftPanel = __instance.mainMenuUI.FindChild<Transform>("LeftPanel").gameObject;
+        Object.Destroy(__instance.screenTint);
         leftPanel.GetComponentsInChildren<SpriteRenderer>(true).Where(r => r.name == "Shine").ToList().ForEach(r => r.enabled = false);
         leftPanel.gameObject.FindChild<SpriteRenderer>("Divider").enabled = false;
-
+        leftPanel.gameObject.GetComponent<SpriteRenderer>().enabled = false;
+        rightPanel.gameObject.GetComponent<SpriteRenderer>().enabled = false;
+        
         var howToPlayButton = __instance.howToPlayButton;
         var freeplayButton = howToPlayButton.transform.parent.Find("FreePlayButton");
 
