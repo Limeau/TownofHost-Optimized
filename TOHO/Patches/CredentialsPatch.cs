@@ -57,7 +57,7 @@ class VersionShowerStartPatch
     static TextMeshPro SpecialEventText;
     private static void Postfix(VersionShower __instance)
     {
-        var credentialsText = $"<size=100%><b><color={Main.ModColor}>{Main.ModName}</color> <color=#00ac03>{Main.DisplayVersion}</color></b>{Main.DisplaySuffix}</size>";
+        var credentialsText = $"<size=100%><b><color={Main.ModColor}>{Main.ModName}</color> <color=#1f74ac>{Main.DisplayVersion}</color></b>{Main.DisplaySuffix}</size>";
         var buildtype = "";
 
         Main.Logger.LogInfo($"v{Main.DisplayVersion}, {buildtype}:{ThisAssembly.Git.Branch}:({ThisAssembly.Git.Commit}), link [{ThisAssembly.Git.RepositoryUrl}], dirty: [{ThisAssembly.Git.IsDirty}]");
