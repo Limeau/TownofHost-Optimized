@@ -10,7 +10,7 @@ public static class Options
     public static StringOptionItem ConfirmEjectionsMode;
 
     public static BooleanOptionItem GhostIgnoreTasks; //x
-    public static BooleanOptionItem DisableTaskWin; //x
+    public static BooleanOptionItem DisableTaskWin;
     public static BooleanOptionItem DisableSabotages;
     public static BooleanOptionItem DisableDoorClosures; //x
     public static BooleanOptionItem EnableCommsCamouflage;
