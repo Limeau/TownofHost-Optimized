@@ -2,6 +2,7 @@
 using System.Linq;
 using AmongUs.GameOptions;
 using TOHO;
+using UnityEngine;
 using UnityEngine.Events;
 
 public static class ImpostorPkg
@@ -13,7 +14,8 @@ public static class ImpostorPkg
     public static bool KamikazeRoundActive;
     public static List<PlayerControl> KamikazeDeathList = [];
     public static List<PlayerControl> WitchCurseList = [];
-    
+    public static PlayerControl DetonatorTarget;
+    public static NumberOptionItem DetonatorBombRange;
     public static void SetupCustomRoles()
     {
         BountyMinCd = new NumberOptionItem("Limeau.BountyHunter.MinCd", "Kill cooldown after killing Bounty", OptionTabs.RoleSetting, 10f, 1f, 30f, 1f);
@@ -142,6 +144,29 @@ public static class ImpostorPkg
                     cursed.Vaporize();
                     Main.RealKillers[cursed.PlayerId] = pc.PlayerId;
                 }
+            }
+            WitchCurseList.Clear();
+        }));
+        
+        var detonator = new CustomRoles("Limeau.Detonator", "Detonator", "Use a player as a Bomb to set off!", "Using your kill button, you can mark a player. Using your Vanish button, you can set the marked player off as a bomb. Everyone near the marked player will die. You cannot kill normally.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
+        DetonatorBombRange = new NumberOptionItem("Limeau.Detonator.BombRange", "Explosion Radius", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
+        detonator.SetupAdvancedNumberOption(DetonatorBombRange);
+        detonator.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            killer.ResetKillCooldown();
+            DetonatorTarget = target;
+        }), isKiller: true, allow: false);
+        detonator.AddOnVanish((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            if (DetonatorTarget != null && !DetonatorTarget.Data.IsDead)
+            {
+                DetonatorTarget.MurderPlayer(DetonatorTarget);
+                foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => !x.Data.IsDead && Vector2.Distance(x.transform.position, DetonatorTarget.transform.position) < DetonatorBombRange.Value))
+                {
+                    player.MurderPlayer(player);
+                    Main.RealKillers[player.PlayerId] = pc.PlayerId;
+                }
+                pc.ResetKillCooldown();
             }
             WitchCurseList.Clear();
         }));
