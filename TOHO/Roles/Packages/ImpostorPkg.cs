@@ -12,6 +12,7 @@ public static class ImpostorPkg
     public static int TimeThiefTime;
     public static bool KamikazeRoundActive;
     public static List<PlayerControl> KamikazeDeathList = [];
+    public static List<PlayerControl> WitchCurseList = [];
     
     public static void SetupCustomRoles()
     {
@@ -77,6 +78,7 @@ public static class ImpostorPkg
 
                 var i = new System.Random().Next(ripToYou.Count);
                 ripToYou[i].Vaporize();
+                Main.RealKillers[ripToYou[i].PlayerId] = theSun.PlayerId;
             }
         }));
         
@@ -107,6 +109,41 @@ public static class ImpostorPkg
         agent.AddOnReportDeadBody((UnityAction<PlayerControl, PlayerControl>)((PlayerControl reporter, PlayerControl target) =>
         {
             if (Main.RealKillers[target.PlayerId].GetPlayerById().GetCustomRole().RoleName == "Agent") reporter.AddModifier(Main.AllRoles["Madmate"]);
+        }));
+
+        var witch = new CustomRoles("Limeau.Witch", "Witch", "Curse players for them to meet their Doom!", "Using your kill button, you can curse a player. When they are cursed, everyone will receive a message in the meeting on who was cursed. After the meeting is over, if you are still alive, everyone who was cursed will die. You cannot kill normally.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
+        witch.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            killer.ResetKillCooldown();
+            WitchCurseList.Add(target);
+        }), isKiller: true, allow: false);
+        witch.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            if (!pc.Data.IsDead)
+            {
+                var text = "<b>The Witch has cursed one or more Players!</b>\nIf the Witch is not dead at the end of the meeting, everyone on this list will die!\nThe Cursed Players are:";
+                foreach (var playerb in WitchCurseList)
+                {
+                    text += "\n";
+                    text += Main.PlayerNames[playerb.PlayerId];
+                }
+                if (WitchCurseList.Any()) foreach (var player in PlayerControl.AllPlayerControls)
+                {
+                    player.SendChatMessage(text);
+                }
+            }
+        }));
+        witch.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            if (!pc.Data.IsDead)
+            {
+                foreach (var cursed in WitchCurseList)
+                {
+                    cursed.Vaporize();
+                    Main.RealKillers[cursed.PlayerId] = pc.PlayerId;
+                }
+            }
+            WitchCurseList.Clear();
         }));
     }
 }

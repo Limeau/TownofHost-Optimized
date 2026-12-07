@@ -185,6 +185,7 @@ public static class ClassicPkg
                         if (args[2].ToLower() == player.GetCustomRole().RoleName.ToLower())
                         {
                             player.Vaporize();
+                            Main.RealKillers[player.PlayerId] = sender.PlayerId;
                             foreach (var pc in PlayerControl.AllPlayerControls)
                             {
                                 pc.SendChatMessage($"{Main.PlayerNames[player.PlayerId]} was guessed");
@@ -193,6 +194,7 @@ public static class ClassicPkg
                         else
                         {
                             sender.Vaporize();
+                            Main.RealKillers[sender.PlayerId] = sender.PlayerId;
                             foreach (var pc in PlayerControl.AllPlayerControls)
                             {
                                 pc.SendChatMessage($"{Main.PlayerNames[sender.PlayerId]} has misguessed");
