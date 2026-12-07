@@ -29,8 +29,18 @@ class CheckTaskCompletionPatch
             return false;
         }
         
-        GameEndCheckerForNormal.Prefix();
+        int completedTaskCount = 0;
+        int totalTaskCount = 0;
+        foreach (var pc in PlayerControl.AllPlayerControls)
+        {
+            if (!pc.Data.IsDead || !Options.GhostIgnoreTasks.Value)
+            {
+                completedTaskCount += pc.myTasks.ToArray().Count(x => x.IsComplete);
+                totalTaskCount += pc.myTasks.ToArray().Count;
+            }
+        }
 
+        if (totalTaskCount == completedTaskCount) Utils.WinTheGame(PlayerControl.AllPlayerControls.ToArray().Where(x => x.GetCustomRoleTeam() == Custom_Team.Crewmate).ToList());
         __result = false;
         return false;
     }

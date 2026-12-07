@@ -9,7 +9,7 @@ public static class Options
     public static BooleanOptionItem EjectionCoven;
     public static StringOptionItem ConfirmEjectionsMode;
 
-    public static BooleanOptionItem GhostIgnoreTasks; //x
+    public static BooleanOptionItem GhostIgnoreTasks;
     public static BooleanOptionItem DisableTaskWin;
     public static BooleanOptionItem DisableSabotages;
     public static BooleanOptionItem DisableDoorClosures; //x
@@ -19,7 +19,6 @@ public static class Options
     public static BooleanOptionItem ImpsCanGuess;
     public static BooleanOptionItem NeutralsCanGuess;
     public static BooleanOptionItem CovenCanGuess;
-    public static NumberOptionItem StartingKillCooldown; //x
     public static NumberOptionItem StartingAngelCooldown; //x
     public static NumberOptionItem NumImpostors;
     public static NumberOptionItem NumNeutralKillers;
@@ -82,7 +81,6 @@ public static class Options
         GameSettingMenuPatch.BoolModSettings.Add(NeutralsCanGuess);
         GameSettingMenuPatch.BoolModSettings.Add(CovenCanGuess);
 
-        StartingKillCooldown = new NumberOptionItem("Game.KillCd", "Default Kill Cooldown", OptionTabs.ModSettingsGame, 20f, 5f, 60f, 1f);
         StartingAngelCooldown = new NumberOptionItem("Game.ProtectCd", "Default Protect Cooldown", OptionTabs.ModSettingsGame, 20f, 5f, 60f, 1f);
         NumImpostors = new NumberOptionItem("Game.NumImps", "# of Impostors", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f);
         NumNeutralKillers = new NumberOptionItem("Game.NumNks", "# of Neutral Killers", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f);
@@ -90,7 +88,6 @@ public static class Options
         NumCoven = new NumberOptionItem("Game.NumCoven", "# of Coven", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f);
         ModifiersPerPlayer = new NumberOptionItem("Game.NumModifiers", "# of Modifiers per player", OptionTabs.ModSettingsGame, 1f, 0f, 15f, 1f);
         SabotageCooldown = new NumberOptionItem("Game.SabotageCd", "Sabotage Cooldown (in seconds)", OptionTabs.ModSettingsGame, 10f, 1f, 30f, 1f);
-        GameSettingMenuPatch.NumberModSettings.Add(StartingKillCooldown);
         GameSettingMenuPatch.NumberModSettings.Add(StartingAngelCooldown);
         GameSettingMenuPatch.NumberModSettings.Add(NumImpostors);
         GameSettingMenuPatch.NumberModSettings.Add(NumNeutralKillers);
