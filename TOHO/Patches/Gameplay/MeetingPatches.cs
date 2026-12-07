@@ -111,11 +111,11 @@ class CheckForEndVotingPatch
         switch (Options.ConfirmEjectionsMode.Value)
         {
             case 0:
-                name += $"{Main.PlayerNames[player.PlayerId]} was a {player.GetCustomRole().GetCustomRoleTeamFromRole()}";
+                name += $"{Main.PlayerNames[player.PlayerId]} was a {player.GetCustomRoleTeam()}";
                 break;
             
             case 1:
-                name += $"{Main.PlayerNames[player.PlayerId]} was the {player.GetCustomRole().RoleName}";
+                name += $"{Main.PlayerNames[player.PlayerId]} was the {player.GetCustomRole().RoleName} ({player.GetCustomRoleTeam()})";
                 break;
             
             case 2:

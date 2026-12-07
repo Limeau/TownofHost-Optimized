@@ -108,6 +108,11 @@ public class Main : BasePlugin
         new CustomRoles("TOHO.NeutralGhost", "Neutral Ghost", "Ghost form for Neutral roles", "Ghost form for Neutral roles", "#808080", RoleTypes.ImpostorGhost, RoleCategories.NeutralGhosts);
         new CustomRoles("TOHO.CovenGhost", "Coven Ghost", "Ghost form for Coven roles", "Ghost form for Coven roles", "#9933ff", RoleTypes.ImpostorGhost, RoleCategories.CovenGhosts);
 
+        // Betrayal Modifiers
+        new CustomRoles("TOHO.Admired", "Admired", "You are on the Crewmate team", "Despite your role, you are on the Crewmate team. You will win with the Crewmates, and no one else.", "#00ffff", RoleTypes.Crewmate,  RoleCategories.Modifier, isHidden: true);
+        new CustomRoles("TOHO.Madmate", "Madmate", "You are on the Impostor team", "Despite your role, you are on the Impostor team. You will win with the Impostors, and no one else.", "#ff1919", RoleTypes.Crewmate,  RoleCategories.Modifier, isHidden: true);
+        new CustomRoles("TOHO.Covener", "Covener", "You are on the Coven team", "Despite your role, you are on the Coven team. You will win with the Coven, and no one else.", "#9933ff", RoleTypes.Crewmate,  RoleCategories.Modifier, isHidden: true);
+        
         ClassicPkg.SetupCustomRoles();
         CrewmatePkg.SetupCustomRoles();
         ImpostorPkg.SetupCustomRoles();

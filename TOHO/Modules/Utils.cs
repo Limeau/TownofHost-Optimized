@@ -75,6 +75,13 @@ public static class Utils
         sender.RpcSetName(player, name);
         sender.SendMessage();
     }
+
+    public static void AddModifier(this PlayerControl player, CustomRoles modifier)
+    {
+        if (modifier.Category != RoleCategories.Modifier) return;
+        Main.Modifiers[player.PlayerId].Add(modifier);
+        player.SetNameWithRole();
+    }
     
     public static void SetNameWithRole(this PlayerControl seer, PlayerControl player = null, bool toAll = false, bool overrideToLivingRole = false)
     {
@@ -137,7 +144,24 @@ public static class Utils
         s += k;
         
         if (toAll) player.RpcSetNameToAll(s);
-        else if (player == seer) player.RpcSetNameLocal(s);
+        else if (player == seer)
+        {
+            player.RpcSetNameLocal(s);
+            if (player.GetCustomRoleTeam() == Custom_Team.Impostor)
+            {
+                foreach (var pc in PlayerControl.AllPlayerControls)
+                {
+                    if (pc.GetCustomRoleTeam() == Custom_Team.Impostor) pc.RpcSetNameSpecific(player, s);
+                }
+            }
+            if (player.GetCustomRoleTeam() == Custom_Team.Coven)
+            {
+                foreach (var pc in PlayerControl.AllPlayerControls)
+                {
+                    if (pc.GetCustomRoleTeam() == Custom_Team.Coven) pc.RpcSetNameSpecific(player, s);
+                }
+            }
+        }
         else seer.RpcSetNameSpecific(player, s);
     }
     
@@ -466,6 +490,13 @@ public static class Utils
     
     public static Custom_Team GetCustomRoleTeam(this PlayerControl player)
     {
+        foreach (var modifier in Main.Modifiers[player.PlayerId])
+        {
+            if (modifier.RoleName == "Admired") return Custom_Team.Crewmate;
+            if (modifier.RoleName == "Madmate") return Custom_Team.Impostor;
+            if (modifier.RoleName == "Covener") return Custom_Team.Coven;
+        }
+        
         if (IsPlayerCrewmate(player)) return Custom_Team.Crewmate;
         if (IsPlayerImpostor(player)) return Custom_Team.Impostor;
         if (IsPlayerNeutral(player)) return Custom_Team.Neutral;

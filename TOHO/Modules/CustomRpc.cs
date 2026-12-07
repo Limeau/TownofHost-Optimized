@@ -244,7 +244,9 @@ public static class CustomRpcSenderExtensions
         int targetClientId = seerIsNull ? -1 : seer.OwnerId;
 
         name = name.Replace("color=", string.Empty);
-
+        
+        if (seerIsNull || seer.AmOwner) player.cosmetics.nameText.text = name;
+        
         sender.AutoStartRpc(player.NetId, 6, targetClientId)
             .Write(player.Data.NetId)
             .Write(name)

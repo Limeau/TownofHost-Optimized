@@ -16,6 +16,7 @@ public class CustomRoles
     public string RoleColor;
     public RoleTypes Basis;
     public RoleCategories Category;
+    public bool IsHidden;
     
     public List<BooleanOptionItem> SubBooleanOptions = [];
     public List<NumberOptionItem> SubNumberOptions = [];
@@ -24,7 +25,7 @@ public class CustomRoles
     public RoleOptionItem Option;
     public bool Enabled;
 
-    public CustomRoles(string roleID, string roleName, string shortDescription, string longDescription, string roleColor, RoleTypes basis, RoleCategories category)
+    public CustomRoles(string roleID, string roleName, string shortDescription, string longDescription, string roleColor, RoleTypes basis, RoleCategories category, bool isHidden = false)
     {
         RoleID = roleID;
         RoleName = roleName;
@@ -36,12 +37,15 @@ public class CustomRoles
         IsOptionIninialized = false;
         
         Main.AllRoles.Add(roleName, this);
+
+        IsHidden = isHidden;
     }
 
     /* Settings */
 
     public void SetupCustomOption()
     {
+        if (IsHidden) return;
         Option = new RoleOptionItem(this, RoleID, $"<color={RoleColor}>{RoleName}</color>", Category);
         Utils.GetRoleOptionItemFromCategory(Category).Add(Option);
     }
