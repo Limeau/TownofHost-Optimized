@@ -341,13 +341,12 @@ public static class Utils
         return null;
     }
 
-    public static bool IsKillButton(this CustomRoles role)
+    public static bool IsKillButton(this RoleTypes role)
     {
-        if (role.Basis == RoleTypes.Impostor) return true;
-        if (role.Basis == RoleTypes.Shapeshifter) return true;
-        if (role.Basis == RoleTypes.Viper) return true;
-        if (role.Basis == RoleTypes.Phantom) return true;
-        if (role.Basis == RoleTypes.ImpostorGhost) return true;
+        if (role == RoleTypes.Impostor) return true;
+        if (role == RoleTypes.Shapeshifter) return true;
+        if (role == RoleTypes.Viper) return true;
+        if (role == RoleTypes.Phantom) return true;
         return false;
     }
     
@@ -426,9 +425,31 @@ public static class Utils
         AmongUsClient.Instance.FinishRpcImmediately(writer);
     }
 
+    public static void RpcGuardAndKill(this PlayerControl killer, PlayerControl target = null)
+    {
+        if (!AmongUsClient.Instance.AmHost) return;
+
+        if (target == null) target = killer;
+
+        // Host
+        if (killer.AmOwner)
+        {
+            killer.MurderPlayer(target, MurderResultFlags.FailedProtected);
+        }
+        // Other Clients
+        else
+        {
+            var writer = AmongUsClient.Instance.StartRpcImmediately(killer.NetId, (byte)RpcCalls.MurderPlayer, SendOption.Reliable, killer.Data.ClientId);
+            writer.WriteNetObject(target);
+            writer.Write((int)MurderResultFlags.FailedProtected);
+            AmongUsClient.Instance.FinishRpcImmediately(writer);
+        }
+    }
+    
     public static void ResetKillCooldown(this PlayerControl player)
     {
-        player.SetKillTimer(CustomGameOptionsManager.PlayerOptions[player].GetFloat(FloatOptionNames.KillCooldown));
+        if (CustomGameOptionsManager.PlayerOptions.ContainsKey(player)) player.SetKillTimer(CustomGameOptionsManager.PlayerOptions[player].GetFloat(FloatOptionNames.KillCooldown));
+        player.RpcGuardAndKill();
     }
     
     public static void MurderPlayer(this PlayerControl killer, PlayerControl target)

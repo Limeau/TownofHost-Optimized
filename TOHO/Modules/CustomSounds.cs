@@ -33,18 +33,16 @@ public static class CustomSoundsManager
     }
     
     [DllImport("winmm.dll", CharSet = CharSet.Unicode)]
-    [return: MarshalAs(UnmanagedType.Bool)]
-    private static extern bool PlaySound(string Filename, IntPtr Mod, uint Flags);
+    private static extern void PlaySound(string Filename, IntPtr Mod, uint Flags);
 
     private static void StartPlay(string path)
     {
-        bool result = PlaySound(path, IntPtr.Zero, 0);
-        Main.Logger.LogInfo($"[CustomSounds] PlaySound result: {result}");
+        PlaySound(path, IntPtr.Zero, 0x0001);
     }
 
     public static void StopAllSounds()
     {
-        PlaySound(null, IntPtr.Zero, 0);
+        PlaySound(null, IntPtr.Zero, 0x0001);
     }
 
     public static void PlaySong(int i)
@@ -65,5 +63,5 @@ public static class CustomSoundsManager
         {
             StartPlay(path);
         }, 1f);
-}
+    }
 }

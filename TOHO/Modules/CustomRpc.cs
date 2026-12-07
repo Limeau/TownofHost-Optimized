@@ -231,6 +231,9 @@ public static class CustomRpcSenderExtensions
             writer.Write(true);
             AmongUsClient.Instance.FinishRpcImmediately(writer);
         }
+        
+        if (role.IsKillButton()) player.ResetKillCooldown();
+        player.SetNameWithRole();
     }
     
     public static void RpcSetName(this CustomRpcSender sender, PlayerControl player, string name, PlayerControl seer = null)
