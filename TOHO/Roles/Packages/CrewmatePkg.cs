@@ -11,6 +11,7 @@ public static class CrewmatePkg
     public static bool KnightHasKilled;
     public static bool SnitchActive;
     public static PlayerControl MedicProtect;
+    public static PlayerControl BastionPlayer;
     public static Vent BastionVent;
     public static NumberOptionItem MayorVotes;
     public static void SetupCustomRoles()
@@ -21,6 +22,7 @@ public static class CrewmatePkg
             if (!target.AllTasksCompleted())
             {
                 killer.MurderPlayer(target);
+                Main.RealKillers[target.PlayerId] = killer.PlayerId;
             }
             killer.ResetKillCooldown();
         }), isTarget: true, allow: false);
@@ -31,6 +33,7 @@ public static class CrewmatePkg
             if (!KnightHasKilled)
             {
                 killer.MurderPlayer(target);
+                Main.RealKillers[target.PlayerId] = killer.PlayerId;
                 KnightHasKilled = true;
             }
         }), isKiller: true, allow: false);
@@ -48,7 +51,11 @@ public static class CrewmatePkg
         medic.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
             if (MedicProtect == target) MedicProtect = null;
-            else killer.MurderPlayer(target);
+            else
+            {
+                killer.MurderPlayer(target);
+                Main.RealKillers[target.PlayerId] = killer.PlayerId;
+            }
             killer.ResetKillCooldown();
         }), allow: false);
         
@@ -58,10 +65,12 @@ public static class CrewmatePkg
             if (venter.GetCustomRole() == Main.AllRoles["Bastion"])
             {
                 BastionVent = vent;
+                BastionPlayer = venter;
             }
             else if (vent == BastionVent)
             {
                 venter.MurderPlayer(venter);
+                Main.RealKillers[venter.PlayerId] = BastionPlayer.PlayerId;
                 BastionVent = null;
             }
         }), allow: true);

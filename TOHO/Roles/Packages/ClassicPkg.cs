@@ -43,10 +43,12 @@ public static class ClassicPkg
                 targetRole.Category == RoleCategories.CrewmateGhosts)
             {
                 killer.MurderPlayer(killer);
+                Main.RealKillers[killer.PlayerId] = killer.PlayerId;
             }
             else
             {
                 killer.MurderPlayer(target);
+                Main.RealKillers[target.PlayerId] = killer.PlayerId;
                 killer.ResetKillCooldown();
             }
         }), isKiller: true, allow: false);

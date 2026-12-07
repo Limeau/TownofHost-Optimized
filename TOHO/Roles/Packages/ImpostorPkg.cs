@@ -29,14 +29,12 @@ public static class ImpostorPkg
         bountyhunter.SetupAdvancedNumberOption(BountyMaxCd);
         bountyhunter.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl hunter, PlayerControl target) =>
         {
-            hunter.MurderPlayer(target);
-
             if (target == BountyTarget) hunter.SetKillCooldown(BountyMinCd.Value);
             else hunter.SetKillCooldown(BountyMaxCd.Value);
             var i = new System.Random().Next(PlayerControl.AllPlayerControls.ToArray().Where(x => !x.IsPlayerImpostor() && !x.Data.IsDead).Count());
             BountyTarget = PlayerControl.AllPlayerControls.ToArray().Where(x => !x.IsPlayerImpostor() && !x.Data.IsDead).ElementAt(i);
             hunter.RpcSetNameSpecific(BountyTarget, Main.PlayerNames[BountyTarget.PlayerId] + " <color=#ff1919>★</color>");
-        }), isKiller: true, allow: false);
+        }), isKiller: true);
 
         var kamikaze = new CustomRoles("Limeau.Kamikaze", "Kamikaze", "Select players to be sacrificed when you die!", "The Kamikaze can Shapeshift into a player to add them to a list. After the Kamikaze dies, everyone on the list will also die.", "#ff1919", RoleTypes.Shapeshifter, RoleCategories.ImpostorKilling);
         kamikaze.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl kamikazePlayer) =>
@@ -51,6 +49,7 @@ public static class ImpostorPkg
                 foreach (var death in KamikazeDeathList)
                 {
                     kamikazePlayer.MurderPlayer(death);
+                    Main.RealKillers[death.PlayerId] = kamikazePlayer.PlayerId;
                 }
             }
             else KamikazeRoundActive = true;
@@ -102,6 +101,12 @@ public static class ImpostorPkg
                 GameOptionsManager.Instance.CurrentGameOptions.SetInt(Int32OptionNames.VotingTime, GameOptionsManager.Instance.CurrentGameOptions.GetInt(Int32OptionNames.VotingTime) + TimeThiefTime);
                 TimeThiefTime = 0;
             };
+        }));
+        
+        var agent = new CustomRoles("Limeau.Agent", "Agent", "Recruit players with your impressive work", "When a body killed by the Agent is reported, the reporter will become a Madmate.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorSupport);
+        agent.AddOnReportDeadBody((UnityAction<PlayerControl, PlayerControl>)((PlayerControl reporter, PlayerControl target) =>
+        {
+            if (Main.RealKillers[target.PlayerId].GetPlayerById().GetCustomRole().RoleName == "Agent") reporter.AddModifier(Main.AllRoles["Madmate"]);
         }));
     }
 }
