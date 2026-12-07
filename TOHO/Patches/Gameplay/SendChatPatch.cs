@@ -109,6 +109,9 @@ public static class ChatCommands
         
         switch (args[0])
         {
+            case "/bt":
+                if (sender.CanIGuess()) sender.TryGuess(args);
+                break;
             case "/kcount":
                 if (Options.EnableKcount.Value && AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started)
                 {

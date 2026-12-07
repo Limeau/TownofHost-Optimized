@@ -15,10 +15,10 @@ public static class Options
     public static BooleanOptionItem DisableDoorClosures; //x
     public static BooleanOptionItem EnableCommsCamouflage;
     public static BooleanOptionItem RandomMapsMode;
-    public static BooleanOptionItem CrewCanGuess; //x
-    public static BooleanOptionItem ImpsCanGuess; //x
-    public static BooleanOptionItem NeutralsCanGuess; //x
-    public static BooleanOptionItem CovenCanGuess; //x
+    public static BooleanOptionItem CrewCanGuess;
+    public static BooleanOptionItem ImpsCanGuess;
+    public static BooleanOptionItem NeutralsCanGuess;
+    public static BooleanOptionItem CovenCanGuess;
     public static NumberOptionItem StartingKillCooldown; //x
     public static NumberOptionItem StartingAngelCooldown; //x
     public static NumberOptionItem NumImpostors;
