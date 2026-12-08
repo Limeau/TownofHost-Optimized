@@ -8,11 +8,12 @@ using UnityEngine;
 [HarmonyPatch(typeof(GameStartManager), nameof(GameStartManager.Start))]
 public static class GameStartManagerPatch
 {
-    private static PassiveButton cancelButton;
-    
+    public static PassiveButton startButton;
+    public static float timer = 600f;
     public static void Postfix(GameStartManager __instance)
     {
-        
+        GameStartManagerUpdatePatch.autoStartActive = false;
+        timer = 600f;
         __instance.LobbyInfoPane.InfoPaneBackground.color = new Color32(126, 0, 194, byte.MaxValue);
         __instance.StartButton.inactiveSprites.GetComponent<SpriteRenderer>().color = new Color32(63, 0, 97, byte.MaxValue);
         __instance.StartButton.activeSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
@@ -22,7 +23,7 @@ public static class GameStartManagerPatch
         MainMenuManagerStartPatch.SetButtonColor(__instance.EditButton);
         MainMenuManagerStartPatch.SetButtonColor(__instance.HostViewButton);
 
-        cancelButton = Object.Instantiate(__instance.StartButton, __instance.transform);
+        var cancelButton = Object.Instantiate(__instance.StartButton, __instance.transform);
         cancelButton.name = "CancelButton";
         var cancelLabel = cancelButton.buttonText;
         cancelLabel.DestroyTranslator();
@@ -53,6 +54,8 @@ public static class GameStartManagerPatch
             cancelButton.gameObject.SetActive(true);
         }));
 
+        startButton = __instance.StartButton;
+        
         cancelButton.gameObject.SetActive(false);
     }
 }
@@ -60,9 +63,16 @@ public static class GameStartManagerPatch
 [HarmonyPatch(typeof(GameStartManager), nameof(GameStartManager.Update))]
 public static class GameStartManagerUpdatePatch
 {
+    public static bool autoStartActive;
     public static void Prefix(GameStartManager __instance)
     {
         __instance.MinPlayers = 1;
+        if (Options.EnableAutoStart.Value && !autoStartActive && Options.WaitAutoStart.Value >= GameStartManagerPatch.timer && GameData.Instance.PlayerCount >= Options.PlayerAutoStart.Value)
+        {
+            autoStartActive = true;
+            GameStartManagerPatch.startButton.ReceiveClickDown();
+        }
+        GameStartManagerPatch.timer = Mathf.Max(0f, GameStartManagerPatch.timer -= Time.deltaTime);
     }
 }
 
