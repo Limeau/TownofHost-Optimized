@@ -164,7 +164,7 @@ public class CustomRoles
     {
         FixedUpdateAction = onFixedUpdate;
     }
-
+    
     /* Cancellable */
 
     // Vote
@@ -407,7 +407,24 @@ public class CustomRoles
             AppearAsSpectBool = allow;
         }
     }
+    
+    // End Game
+    
+    public UnityAction<PlayerControl> EndGameAction = (UnityAction<PlayerControl>)((PlayerControl a) => { });
 
+    public bool EndGameBool = true;
+    public bool OnEndGame(PlayerControl pc)
+    {
+        EndGameAction.Invoke(pc);
+        return EndGameBool;
+    }
+
+    public void AddOnEndGame(UnityAction<PlayerControl> onEndGame, bool allow = true)
+    {
+        EndGameAction = onEndGame;
+        EndGameBool = allow;
+    }  
+    
     // Shapeshift
 
     public UnityAction<PlayerControl, PlayerControl> ShapeshiftAction = (UnityAction<PlayerControl, PlayerControl>)((PlayerControl a, PlayerControl b) => { });

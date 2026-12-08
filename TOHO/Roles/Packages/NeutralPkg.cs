@@ -2,13 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
-using Hazel;
 using TOHO;
 using UnityEngine.Events;
 
 public static class NeutralPkg
 {
     public static PlayerControl ExeTarget;
+    public static PlayerControl LawyerTarget;
     public static void SetupCustomRoles()
     {
         var executioner = new CustomRoles("Limeau.Executioner", "Executioner", "Get your target ejected!", "The Executioner wins if their assigned target gets ejected during a meeting. If their target dies in another fashion, they will be assigned a new target. The target will be marked with a ♦ symbol.", "#818d91", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
@@ -34,6 +34,29 @@ public static class NeutralPkg
                 foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName == "Executioner")) win.Add(player);
                 Utils.WinTheGame(win);
             }
+        }));
+        
+        var lawyer = new CustomRoles("Limeau.Lawyer", "Lawyer", "Stick with your target until the end!", "The Lawyer will win with their target, no matter what. The target will be marked with a ♦ symbol.", "#58a388", RoleTypes.Crewmate, RoleCategories.NeutralBenign);
+        executioner.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            List<PlayerControl> rand = [];
+            foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName != "Lawyer")) rand.Add(player);
+            var rng = new Random();
+            LawyerTarget = rand[rng.Next(rand.Count)];
+            string s = Main.PlayerNames[LawyerTarget.PlayerId];
+            s += " <color=#58a388>♦</color>";
+            a.RpcSetNameSpecific(LawyerTarget, s);
+        }));
+        lawyer.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl law) =>
+        {
+            if (GameEndCheckerForNormal.Winners.Contains(LawyerTarget))
+            {
+                if (!GameEndCheckerForNormal.Winners.Contains(law)) GameEndCheckerForNormal.Winners.Add(law);
+            } 
+            if (!GameEndCheckerForNormal.Winners.Contains(LawyerTarget))
+            {
+                if (GameEndCheckerForNormal.Winners.Contains(law)) GameEndCheckerForNormal.Winners.Remove(law);
+            } 
         }));
     }
 }

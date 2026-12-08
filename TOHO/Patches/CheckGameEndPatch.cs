@@ -110,7 +110,16 @@ class GameEndCheckerForNormal
                 if (!player.Data.IsDead && player.IsPlayerNeutral()) Winners.Add(player);
             }
         }
-        
+
+        foreach (var player in PlayerControl.AllPlayerControls)
+        {
+            if (!player.GetCustomRole().OnEndGame(player))
+            {
+                Winners.Clear();
+                return false;
+            }
+        }
+
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             if (Winners.Contains(player))
