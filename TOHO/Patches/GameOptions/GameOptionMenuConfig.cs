@@ -13,7 +13,7 @@ public static class Options
     public static BooleanOptionItem DisableTaskWin;
     public static BooleanOptionItem DisableSabotages;
     public static BooleanOptionItem DisableDoorClosures; //x
-    public static BooleanOptionItem EnableAutoStart; //x
+    public static BooleanOptionItem EnableAutoStart;
     public static BooleanOptionItem EnableCommsCamouflage;
     public static BooleanOptionItem RandomMapsMode;
     public static BooleanOptionItem CrewCanGuess;
@@ -38,9 +38,9 @@ public static class Options
     public static BooleanOptionItem AllowStartCommand; //x
     public static BooleanOptionItem AutoPlayAgain;
     public static BooleanOptionItem NoGameEnd;
-    public static NumberOptionItem WaitAutoStart; //x
-    public static NumberOptionItem PlayerAutoStart; //x
-    public static NumberOptionItem AutoStartTimer; //x
+    public static NumberOptionItem WaitAutoStart;
+    public static NumberOptionItem PlayerAutoStart;
+    public static NumberOptionItem AutoStartTimer;
 
 
     public static void InitModSettings()
