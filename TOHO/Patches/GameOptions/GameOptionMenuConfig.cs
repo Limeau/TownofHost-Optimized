@@ -13,6 +13,7 @@ public static class Options
     public static BooleanOptionItem DisableTaskWin;
     public static BooleanOptionItem DisableSabotages;
     public static BooleanOptionItem DisableDoorClosures; //x
+    public static BooleanOptionItem EnableAutoStart; //x
     public static BooleanOptionItem EnableCommsCamouflage;
     public static BooleanOptionItem RandomMapsMode;
     public static BooleanOptionItem CrewCanGuess;
@@ -64,6 +65,7 @@ public static class Options
         DisableTaskWin = new BooleanOptionItem("Game.TaskWin", "Disable Task Win", OptionTabs.ModSettingsGame, false);
         DisableSabotages = new BooleanOptionItem("Game.Sabotages", "Disable Sabotages", OptionTabs.ModSettingsGame, false);
         DisableDoorClosures = new BooleanOptionItem("Game.DoorClosures", "Disable Door Closures", OptionTabs.ModSettingsGame, false);
+        EnableAutoStart = new BooleanOptionItem("Game.EnableAutoStart", "Enable Auto Start", OptionTabs.ModSettingsGame, false);
         EnableCommsCamouflage = new BooleanOptionItem("Game.CommsCamouflage", "Enable Comms Camouflage", OptionTabs.ModSettingsGame, false);
         RandomMapsMode = new BooleanOptionItem("Game.RandomMaps", "Enable Random Maps Mode", OptionTabs.ModSettingsGame, false);
         CrewCanGuess = new BooleanOptionItem("Game.CrewGuess", "Crewmates can guess", OptionTabs.ModSettingsGame, false);
@@ -74,6 +76,7 @@ public static class Options
         GameSettingMenuPatch.BoolModSettings.Add(DisableTaskWin);
         GameSettingMenuPatch.BoolModSettings.Add(DisableSabotages);
         GameSettingMenuPatch.BoolModSettings.Add(DisableDoorClosures);
+        GameSettingMenuPatch.BoolModSettings.Add(EnableAutoStart);
         GameSettingMenuPatch.BoolModSettings.Add(EnableCommsCamouflage);
         GameSettingMenuPatch.BoolModSettings.Add(RandomMapsMode);
         GameSettingMenuPatch.BoolModSettings.Add(CrewCanGuess);
@@ -119,7 +122,7 @@ public static class Options
         GameSettingMenuPatch.BoolModSettings.Add(NoGameEnd);
 
         WaitAutoStart = new NumberOptionItem("Lobby.WaitAutoStart", "Amount of time that must pass before Auto-Starting (in seconds)", OptionTabs.ModSettingsLobby, 300f, 60f, 600f, 10f);
-        PlayerAutoStart = new NumberOptionItem("Lobby.PlayerAutoStart", "Players required to Auto-Start", OptionTabs.ModSettingsLobby, 15f, 4f, 15f, 1f);
+        PlayerAutoStart = new NumberOptionItem("Lobby.PlayerAutoStart", "Players required to Auto-Start", OptionTabs.ModSettingsLobby, 15f, 1f, 15f, 1f);
         AutoStartTimer = new NumberOptionItem("Lobby.AutoStartTimer", "Auto-start Start Timer (in seconds)", OptionTabs.ModSettingsLobby, 5f, 1f, 30f, 1f);
         GameSettingMenuPatch.NumberModSettings.Add(WaitAutoStart);
         GameSettingMenuPatch.NumberModSettings.Add(PlayerAutoStart);
