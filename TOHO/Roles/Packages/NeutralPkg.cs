@@ -58,5 +58,13 @@ public static class NeutralPkg
                 if (GameEndCheckerForNormal.Winners.Contains(law)) GameEndCheckerForNormal.Winners.Remove(law);
             } 
         }));
+        var opportunist =  new CustomRoles("Limeau.Opportunist", "Opportunist", "Stay alive until the end...", "The Opportunist will win if they are alive at the end of the game.", "#81F55D", RoleTypes.Crewmate, RoleCategories.NeutralBenign);
+        opportunist.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            if (!pc.Data.IsDead)
+            {
+                if (!GameEndCheckerForNormal.Winners.Contains(pc)) GameEndCheckerForNormal.Winners.Add(pc);
+            } 
+        }));
     }
 }
