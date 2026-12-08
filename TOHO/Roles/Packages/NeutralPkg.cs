@@ -1,9 +1,10 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
 using TOHO;
+using UnityEngine;
 using UnityEngine.Events;
+using Random = System.Random;
 
 public static class NeutralPkg
 {
@@ -12,6 +13,7 @@ public static class NeutralPkg
     public static PlayerControl InnoTarget;
     public static int VultureBodies;
     public static NumberOptionItem VultureBodiesToEat;
+    public static NumberOptionItem WerewolfRange;
     public static void SetupCustomRoles()
     {
         var executioner = new CustomRoles("Limeau.Executioner", "Executioner", "Get your target ejected!", "The Executioner wins if their assigned target gets ejected during a meeting. If their target dies in another fashion, they will be assigned a new target. The target will be marked with a ♦ symbol.", "#818d91", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
@@ -118,5 +120,16 @@ public static class NeutralPkg
             }
             else InnoTarget = null;
         }));
+
+        WerewolfRange = new NumberOptionItem("Limeau.Werewolf.Range", "Explosion Radius", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
+        var werewolf = new CustomRoles("Limeau.Werewolf", "Werewolf", "Murder players in bursts", "When the Werewolf kills someone, everyone witin a certain range of the kill (except the Werewolf) will die.", "#4233CC", RoleTypes.Impostor, RoleCategories.NeutralKilling);
+        werewolf.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => !x.Data.IsDead && x != killer && Vector2.Distance(x.transform.position, target.transform.position) < WerewolfRange.Value))
+            {
+                player.MurderPlayer(player);
+                Main.RealKillers[player.PlayerId] = killer.PlayerId;
+            }
+        }), isKiller: true);
     }
 }
