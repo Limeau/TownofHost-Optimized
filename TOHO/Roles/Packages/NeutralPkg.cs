@@ -9,9 +9,21 @@ public static class NeutralPkg
 {
     public static PlayerControl ExeTarget;
     public static PlayerControl LawyerTarget;
+    public static int VultureBodies;
+    public static NumberOptionItem VultureBodiesToEat;
     public static void SetupCustomRoles()
     {
         var executioner = new CustomRoles("Limeau.Executioner", "Executioner", "Get your target ejected!", "The Executioner wins if their assigned target gets ejected during a meeting. If their target dies in another fashion, they will be assigned a new target. The target will be marked with a ♦ symbol.", "#818d91", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
+        executioner.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            List<PlayerControl> rand = [];
+            foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName != "Executioner")) rand.Add(player);
+            var rng = new Random();
+            ExeTarget = rand[rng.Next(rand.Count)];
+            string s = Main.PlayerNames[ExeTarget.PlayerId];
+            s += " <color=#58a388>♦</color>";
+            a.RpcSetNameSpecific(ExeTarget, s);
+        }));
         executioner.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
             if (ExeTarget == null || ExeTarget.Data.IsDead)
@@ -37,7 +49,7 @@ public static class NeutralPkg
         }));
         
         var lawyer = new CustomRoles("Limeau.Lawyer", "Lawyer", "Stick with your target until the end!", "The Lawyer will win with their target, no matter what. The target will be marked with a ♦ symbol.", "#58a388", RoleTypes.Crewmate, RoleCategories.NeutralBenign);
-        executioner.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
+        lawyer.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
             List<PlayerControl> rand = [];
             foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName != "Lawyer")) rand.Add(player);
@@ -58,7 +70,7 @@ public static class NeutralPkg
                 if (GameEndCheckerForNormal.Winners.Contains(law)) GameEndCheckerForNormal.Winners.Remove(law);
             } 
         }));
-        var opportunist =  new CustomRoles("Limeau.Opportunist", "Opportunist", "Stay alive until the end...", "The Opportunist will win if they are alive at the end of the game.", "#81F55D", RoleTypes.Crewmate, RoleCategories.NeutralBenign);
+        var opportunist = new CustomRoles("Limeau.Opportunist", "Opportunist", "Stay alive until the end...", "The Opportunist will win if they are alive at the end of the game.", "#81F55D", RoleTypes.Crewmate, RoleCategories.NeutralBenign);
         opportunist.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl pc) =>
         {
             if (!pc.Data.IsDead)
@@ -66,5 +78,23 @@ public static class NeutralPkg
                 if (!GameEndCheckerForNormal.Winners.Contains(pc)) GameEndCheckerForNormal.Winners.Add(pc);
             } 
         }));
+
+        VultureBodiesToEat = new NumberOptionItem("Limeau.Vulture.BodiesToEat", "Bodies needed to win the game", OptionTabs.RoleSetting, 3f, 1f, 5f, 1f);
+        var vulture = new CustomRoles("Limeau.Vulture", "Vulture", "Eat dead bodies", "The Vulture will win if they eat a certain amount of bodies (set by the host). Use the report button to eat a dead body. After a body is eaten, it cannot be reported.", "#81F55D", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
+        vulture.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            VultureBodies = 0;
+        }));
+        vulture.AddOnReportDeadBody((UnityAction<PlayerControl, PlayerControl>)((PlayerControl pc, PlayerControl deadBody) =>
+        {
+            VultureBodies++;
+            ReportDeadBodyPatch.UnreportableBodies.Add(deadBody.PlayerId);
+            if (VultureBodies >= VultureBodiesToEat.Value)
+            {
+                List<PlayerControl> a = [];
+                a.Add(pc);
+                Utils.WinTheGame(a);
+            }
+        }), isReporter: true, allow: false);
     }
 }
