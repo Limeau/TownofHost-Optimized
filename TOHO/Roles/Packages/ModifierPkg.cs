@@ -19,7 +19,7 @@ public static class ModifierPkg
             pc.SetKillDistance((int)ReachDistance.Value);
         }));
         
-        var disregarded = new CustomRoles("Limeau.Disregarded", "Disregarded", "You cannot be reported", "The Disregarded's body cannot be reported.", "#2ed1be", RoleTypes.Crewmate, RoleCategories.Modifier);
+        var disregarded = new CustomRoles("Limeau.Disregarded", "Disregarded", "You cannot be reported", "The Disregarded's body cannot be reported.", "#d1542e", RoleTypes.Crewmate, RoleCategories.Modifier);
         disregarded.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
         {
             ReportDeadBodyPatch.UnreportableBodies.Add(pc.PlayerId);
@@ -28,5 +28,12 @@ public static class ModifierPkg
         {
             ReportDeadBodyPatch.UnreportableBodies.Add(pc.PlayerId);
         }));
+        
+        var fragile = new CustomRoles("Limeau.Fragile", "Fragile", "When anyone uses an action against you, you will die.", "When any action is used against the Fragile, they will die.", "#999c9e", RoleTypes.Crewmate, RoleCategories.Modifier);
+        fragile.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            killer.MurderPlayer(target);
+            Main.RealKillers[target.PlayerId] = killer.PlayerId;
+        }), allow: false);
     }
 }
