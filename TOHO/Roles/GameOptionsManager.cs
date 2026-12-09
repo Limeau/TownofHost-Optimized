@@ -55,6 +55,24 @@ public static class CustomGameOptionsManager
             if (logicOptions != null) logicOptions.SetGameOptions(options);
         }
     }
+    public static void SetSpeed(this PlayerControl player, float speed)
+    {
+        if (player == null || player.Data == null || player.Data.Disconnected) return;
+
+        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = new NormalGameOptionsV12(new UnityLogger().Cast<ILogger>()).Cast<IGameOptions>();
+        
+        var options = PlayerOptions[player];
+
+        options.SetFloat(FloatOptionNames.PlayerSpeedMod, speed);
+        
+        PlayerOptions[player] = options;
+        
+        foreach (var component in GameManager.Instance.LogicComponents.GetEnumerator()._list)
+        {
+            LogicOptions logicOptions = component.TryCast<LogicOptions>();
+            if (logicOptions != null) logicOptions.SetGameOptions(options);
+        }
+    }
 
     public static void SetKillCooldown(this PlayerControl player, float cooldown = -1f)
     {

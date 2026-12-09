@@ -9,6 +9,7 @@ using Random = System.Random;
 public static class ModifierPkg
 {
     public static NumberOptionItem ReachDistance;
+    public static NumberOptionItem BeartrapTimer;
     public static void SetupCustomRoles()
     {
         var reach = new CustomRoles("Limeau.Reach", "Reach", "You have a longer kill distance", "The Reach's kill distance is longer than usual.", "#2ed1be", RoleTypes.Crewmate, RoleCategories.Modifier);
@@ -34,6 +35,18 @@ public static class ModifierPkg
         {
             killer.MurderPlayer(target);
             Main.RealKillers[target.PlayerId] = killer.PlayerId;
-        }), allow: false);
+        }), isTarget: true, allow: false);
+
+        var beartrap = new CustomRoles("Limeau.Beartrap", "Beartrap", "Trap your killer!", "When the Beartrap is killed, the killer will be stuck on the body for a certain amount of time decided by the Host.", "#4e86d4", RoleTypes.Crewmate, RoleCategories.Modifier);
+        BeartrapTimer = new NumberOptionItem("Limeau.Beartrap.Timer", "Trap Timer", OptionTabs.RoleSetting, 5f, 3f, 15f, 1f);
+        beartrap.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            var tmpSpeed = CustomGameOptionsManager.PlayerOptions[killer].GetFloat(FloatOptionNames.PlayerSpeedMod);
+            killer.SetSpeed(0);
+            _ = new LateTask(() =>
+            {
+                killer.SetSpeed(tmpSpeed);
+            }, BeartrapTimer.Value, "Beartrap Reset");
+        }), isTarget: true);
     }
 }
