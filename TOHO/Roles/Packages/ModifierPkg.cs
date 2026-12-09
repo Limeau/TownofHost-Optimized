@@ -18,5 +18,15 @@ public static class ModifierPkg
         {
             pc.SetKillDistance((int)ReachDistance.Value);
         }));
+        
+        var disregarded = new CustomRoles("Limeau.Disregarded", "Disregarded", "You cannot be reported", "The Disregarded's body cannot be reported.", "#2ed1be", RoleTypes.Crewmate, RoleCategories.Modifier);
+        disregarded.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            ReportDeadBodyPatch.UnreportableBodies.Add(pc.PlayerId);
+        }));
+        disregarded.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            ReportDeadBodyPatch.UnreportableBodies.Add(pc.PlayerId);
+        }));
     }
 }
