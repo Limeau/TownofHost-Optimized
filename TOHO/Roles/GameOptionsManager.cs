@@ -36,6 +36,25 @@ public static class CustomGameOptionsManager
             if (logicOptions != null) logicOptions.SetGameOptions(options);
         }
     }
+    
+    public static void SetKillDistance(this PlayerControl player, int dist)
+    {
+        if (player == null || player.Data == null || player.Data.Disconnected) return;
+
+        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = new NormalGameOptionsV12(new UnityLogger().Cast<ILogger>()).Cast<IGameOptions>();
+        
+        var options = PlayerOptions[player];
+
+        options.SetInt(Int32OptionNames.KillDistance, dist);
+        
+        PlayerOptions[player] = options;
+        
+        foreach (var component in GameManager.Instance.LogicComponents.GetEnumerator()._list)
+        {
+            LogicOptions logicOptions = component.TryCast<LogicOptions>();
+            if (logicOptions != null) logicOptions.SetGameOptions(options);
+        }
+    }
 
     public static void SetKillCooldown(this PlayerControl player, float cooldown = -1f)
     {

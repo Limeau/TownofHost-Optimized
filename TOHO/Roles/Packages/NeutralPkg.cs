@@ -86,6 +86,7 @@ public static class NeutralPkg
 
         VultureBodiesToEat = new NumberOptionItem("Limeau.Vulture.BodiesToEat", "Bodies needed to win the game", OptionTabs.RoleSetting, 3f, 1f, 5f, 1f);
         var vulture = new CustomRoles("Limeau.Vulture", "Vulture", "Eat dead bodies", "The Vulture will win if they eat a certain amount of bodies (set by the host). Use the report button to eat a dead body. After a body is eaten, it cannot be reported.", "#81F55D", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
+        vulture.SetupAdvancedNumberOption(VultureBodiesToEat);
         vulture.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
         {
             VultureBodies = 0;
@@ -133,6 +134,7 @@ public static class NeutralPkg
                 Main.RealKillers[player.PlayerId] = killer.PlayerId;
             }
         }), isKiller: true);
+        werewolf.SetupAdvancedNumberOption(WerewolfRange);
         
         var workaholic = new CustomRoles("Limeau.Workaholic", "Workaholic", "Complete your tasks, doesn't matter if you live or die!", "When the Workaholic completes their tasks, they will win the game alone, whether dead or alive. Everyone will be able to see who the Workaholic is.", "#c91646", RoleTypes.Engineer, RoleCategories.NeutralEvil);
         workaholic.AddOnCompleteTask((UnityAction<PlayerControl>)((PlayerControl a) =>

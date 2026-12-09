@@ -117,5 +117,6 @@ public class Main : BasePlugin
         CrewmatePkg.SetupCustomRoles();
         ImpostorPkg.SetupCustomRoles();
         NeutralPkg.SetupCustomRoles();
+        ModifierPkg.SetupCustomRoles();
     }
 }
