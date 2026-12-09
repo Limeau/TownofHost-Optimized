@@ -168,7 +168,6 @@ public static class ImpostorPkg
                 }
                 pc.ResetKillCooldown();
             }
-            WitchCurseList.Clear();
-        }));
+        }), isTarget: true);
     }
 }
