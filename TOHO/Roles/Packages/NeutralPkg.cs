@@ -131,5 +131,20 @@ public static class NeutralPkg
                 Main.RealKillers[player.PlayerId] = killer.PlayerId;
             }
         }), isKiller: true);
+        
+        var workaholic = new CustomRoles("Limeau.Workaholic", "Workaholic", "Complete your tasks, doesn't matter if you live or die!", "When the Workaholic completes their tasks, they will win the game alone, whether dead or alive. Everyone will be able to see who the Workaholic is.", "#c91646", RoleTypes.Engineer, RoleCategories.NeutralEvil);
+        workaholic.AddOnCompleteTask((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            if (a.AllTasksCompleted())
+            {
+                List<PlayerControl> win = [];
+                win.Add(a);
+                Utils.WinTheGame(win);
+            }
+        }));
+        workaholic.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            a.SetNameWithRole(toAll: true);
+        }));
     }
 }
