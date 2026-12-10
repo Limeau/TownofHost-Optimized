@@ -10,6 +10,7 @@ public static class ModifierPkg
 {
     public static NumberOptionItem ReachDistance;
     public static NumberOptionItem BeartrapTimer;
+    public static NumberOptionItem AmenderCooldownChange;
     public static void SetupCustomRoles()
     {
         var reach = new CustomRoles("Limeau.Reach", "Reach", "You have a longer kill distance", "The Reach's kill distance is longer than usual.", "#2ed1be", RoleTypes.Crewmate, RoleCategories.Modifier);
@@ -47,6 +48,14 @@ public static class ModifierPkg
             {
                 killer.SetSpeed(tmpSpeed);
             }, BeartrapTimer.Value, "Beartrap Reset");
+        }), isTarget: true);
+        
+        var amender = new CustomRoles("Limeau.Amender", "Amender", "", "", "", RoleTypes.Crewmate, RoleCategories.Modifier);
+        AmenderCooldownChange = new NumberOptionItem("Limeau.Amender.CooldownChange", "Change killer cooldown by", OptionTabs.RoleSetting, 5f, -15f, 15f, 1f);
+        amender.SetupAdvancedNumberOption(AmenderCooldownChange);
+        amender.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            killer.SetKillCooldown(CustomGameOptionsManager.PlayerOptions[killer].GetFloat(FloatOptionNames.KillCooldown) + AmenderCooldownChange.Value);
         }), isTarget: true);
     }
 }
