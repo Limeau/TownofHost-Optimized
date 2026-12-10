@@ -11,6 +11,7 @@ public static class ModifierPkg
     public static NumberOptionItem ReachDistance;
     public static NumberOptionItem BeartrapTimer;
     public static NumberOptionItem AmenderCooldownChange;
+    public static NumberOptionItem FlashSpeed;
     public static void SetupCustomRoles()
     {
         var reach = new CustomRoles("Limeau.Reach", "Reach", "You have a longer kill distance", "The Reach's kill distance is longer than usual.", "#2ed1be", RoleTypes.Crewmate, RoleCategories.Modifier);
@@ -50,12 +51,20 @@ public static class ModifierPkg
             }, BeartrapTimer.Value, "Beartrap Reset");
         }), isTarget: true);
         
-        var amender = new CustomRoles("Limeau.Amender", "Amender", "", "", "", RoleTypes.Crewmate, RoleCategories.Modifier);
+        var amender = new CustomRoles("Limeau.Amender", "Amender", "Change your killer's kill cooldown", "When the Amender is killed, their killer's kill cooldown will be increaced or reduced by an amount set by the Host.", "#B8E0E0", RoleTypes.Crewmate, RoleCategories.Modifier);
         AmenderCooldownChange = new NumberOptionItem("Limeau.Amender.CooldownChange", "Change killer cooldown by", OptionTabs.RoleSetting, 5f, -15f, 15f, 1f);
         amender.SetupAdvancedNumberOption(AmenderCooldownChange);
         amender.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
             killer.SetKillCooldown(CustomGameOptionsManager.PlayerOptions[killer].GetFloat(FloatOptionNames.KillCooldown) + AmenderCooldownChange.Value);
         }), isTarget: true);
+        
+        var flash = new CustomRoles("Limeau.Flash", "Flash", "You have higher speed", "The Flash will have a different speed than everyone else, usually much faster.", "#D2ED13", RoleTypes.Crewmate, RoleCategories.Modifier);
+        FlashSpeed = new NumberOptionItem("Limeau.Flash.Speed", "Speed", OptionTabs.RoleSetting, 3f, 2f, 5f, 0.25f);
+        flash.SetupAdvancedNumberOption(FlashSpeed);
+        flash.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            pc.SetSpeed(FlashSpeed.Value);
+        }));
     }
 }
