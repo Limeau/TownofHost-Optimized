@@ -92,6 +92,22 @@ public static class GameSettingMenuPatch
         ModSettingsButton = Object.Instantiate(__instance.GameSettingsButton, __instance.GameSettingsButton.transform.parent);
         RoleSettingsButton = Object.Instantiate(__instance.RoleSettingsButton, __instance.RoleSettingsButton.transform.parent);
                 
+        VanillaSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = new Color32(63, 0, 97, byte.MaxValue); 
+        VanillaSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
+        VanillaSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
+        ModSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = new Color32(63, 0, 97, byte.MaxValue);
+        ModSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
+        ModSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
+        RoleSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = new Color32(63, 0, 97, byte.MaxValue);
+        RoleSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
+        RoleSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
+        VanillaSettingsButton.activeTextColor = Color.white;
+        VanillaSettingsButton.inactiveTextColor = Color.white;
+        ModSettingsButton.activeTextColor = Color.white;
+        ModSettingsButton.inactiveTextColor = Color.white;
+        RoleSettingsButton.activeTextColor = Color.white;
+        RoleSettingsButton.inactiveTextColor = Color.white;
+        
         ModSettingsButton.GetComponentInChildren<TextMeshPro>().DestroyTranslator();
         VanillaSettingsButton.GetComponentInChildren<TextMeshPro>().DestroyTranslator();
         RoleSettingsButton.GetComponentInChildren<TextMeshPro>().DestroyTranslator();
