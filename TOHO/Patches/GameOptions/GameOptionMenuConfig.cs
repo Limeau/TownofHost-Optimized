@@ -20,7 +20,7 @@ public static class Options
     public static BooleanOptionItem ImpsCanGuess;
     public static BooleanOptionItem NeutralsCanGuess;
     public static BooleanOptionItem CovenCanGuess;
-    public static NumberOptionItem StartingAngelCooldown; //x
+    public static NumberOptionItem StartingAngelCooldown;
     public static NumberOptionItem NumImpostors;
     public static NumberOptionItem NumNeutralKillers;
     public static NumberOptionItem NumNeutralNonKillers;

@@ -11,6 +11,7 @@ public static class CustomGameOptionsManager
     public static void Set(this PlayerControl player)
     {
         PlayerOptions[player] = GameOptionsManager.Instance.currentNormalGameOptions.Cast<ILogger>().Cast<IGameOptions>();
+        PlayerOptions[player].SetFloat(FloatOptionNames.GuardianAngelCooldown, Options.StartingAngelCooldown.Value);
         foreach (var component in GameManager.Instance.LogicComponents.GetEnumerator()._list)
         {
             LogicOptions logicOptions = component.TryCast<LogicOptions>();
