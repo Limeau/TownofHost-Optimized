@@ -170,7 +170,7 @@ public static class ClassicPkg
         var allow = true;
 
         var guesser = new CustomRoles("Limeau.Guesser", "Guesser", "Be able to guess a player's role!",
-            "The Guesser can use a command to guess a player's role. If they guess correctly, said player dies. If they guess incorrectly, the Guesser will die. An example of this command would be /bt [playerid] [role name], or /bt 3 crewmate.", "#00ffff", RoleTypes.Crewmate, RoleCategories.Modifier);
+            "The Guesser can use a command to guess a player's role. If they guess correctly, said player dies. If they guess incorrectly, the Guesser will die. An example of this command would be /bt [playerid] [role name], or /bt 3 crewmate.", "#EDBB47", RoleTypes.Crewmate, RoleCategories.Modifier);
         guesser.AddOnSendChat((UnityAction<PlayerControl, string>)((PlayerControl sender, string message) =>
         {
             string[] args = message.Trim().Split(' ');
