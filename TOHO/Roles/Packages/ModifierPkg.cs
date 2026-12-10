@@ -12,6 +12,7 @@ public static class ModifierPkg
     public static NumberOptionItem BeartrapTimer;
     public static NumberOptionItem AmenderCooldownChange;
     public static NumberOptionItem FlashSpeed;
+    public static NumberOptionItem LuckyChance;
     public static void SetupCustomRoles()
     {
         var reach = new CustomRoles("Limeau.Reach", "Reach", "You have a longer kill distance", "The Reach's kill distance is longer than usual.", "#2ed1be", RoleTypes.Crewmate, RoleCategories.Modifier);
@@ -66,5 +67,18 @@ public static class ModifierPkg
         {
             pc.SetSpeed(FlashSpeed.Value);
         }));
+        
+        var lucky = new CustomRoles("Limeau.Lucky", "Lucky", "You have a chance to evade a kill!", "The Lucky has a chance to evade an attack.", "#02CF4D", RoleTypes.Crewmate, RoleCategories.Modifier);
+        LuckyChance = new NumberOptionItem("Limeau.Lucky.Chance", "Chance to evade an attack", OptionTabs.RoleSetting, 20f, 5f, 35f, 5f);
+        lucky.SetupAdvancedNumberOption(LuckyChance);
+        lucky.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            if (new Random().Next(100) > LuckyChance.Value)
+            {
+                Main.RealKillers[target.PlayerId] = killer.PlayerId;
+                killer.MurderPlayer(target);
+            }
+            killer.ResetKillCooldown();
+        }), isTarget: true, allow: false);
     }
 }
