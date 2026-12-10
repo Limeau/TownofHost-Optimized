@@ -117,7 +117,7 @@ public static class ModifierPkg
             var accomp = false;
             if (PlayerControl.AllPlayerControls.ToArray().Where(x => !x.Data.IsDead && x != pc && Vector2.Distance(x.transform.position, pc.transform.position) <= WindyRange.Value).ToList().Any()) accomp = true;
             if (accomp && !Mathf.Approximately(CustomGameOptionsManager.PlayerOptions[pc].GetFloat(FloatOptionNames.KillCooldown) + WindySpeed.Value, WindyAccompaniedSpeed)) pc.SetSpeed(WindyAccompaniedSpeed);
-            else if (!Mathf.Approximately(CustomGameOptionsManager.PlayerOptions[pc].GetFloat(FloatOptionNames.KillCooldown) + WindySpeed.Value, WindyAccompaniedSpeed)) pc.SetSpeed(WindyAloneSpeed);
+            else if (!Mathf.Approximately(CustomGameOptionsManager.PlayerOptions[pc].GetFloat(FloatOptionNames.KillCooldown) + WindySpeed.Value, WindyAloneSpeed)) pc.SetSpeed(WindyAloneSpeed);
         }));
     }
 }
