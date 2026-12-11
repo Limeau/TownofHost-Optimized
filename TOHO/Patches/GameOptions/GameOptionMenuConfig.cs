@@ -26,7 +26,7 @@ public static class Options
     public static NumberOptionItem NumNeutralNonKillers;
     public static NumberOptionItem NumCoven;
     public static NumberOptionItem ModifiersPerPlayer;
-    public static NumberOptionItem SabotageCooldown; //x
+    public static NumberOptionItem SabotageCooldown;
 
     public static BooleanOptionItem GradientTagsOpt;
     public static BooleanOptionItem EnableKcount;

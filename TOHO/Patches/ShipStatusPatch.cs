@@ -7,6 +7,8 @@ class UpdateSystemPatch
 {
     public static bool Prefix(ShipStatus __instance, [HarmonyArgument(0)] SystemTypes systemType, [HarmonyArgument(1)] PlayerControl player, [HarmonyArgument(2)] byte amount)
     {
+        __instance.Timer = Options.SabotageCooldown.Value;
+        
         if (Options.DisableSabotages.Value && systemType == SystemTypes.Sabotage) return false;
         
         if ((MapNames)GameOptionsManager.Instance.CurrentGameOptions.MapId is MapNames.MiraHQ or MapNames.Fungle)
