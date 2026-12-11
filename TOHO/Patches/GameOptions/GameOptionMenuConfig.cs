@@ -12,7 +12,7 @@ public static class Options
     public static BooleanOptionItem GhostIgnoreTasks;
     public static BooleanOptionItem DisableTaskWin;
     public static BooleanOptionItem DisableSabotages;
-    public static BooleanOptionItem DisableDoorClosures; //x
+    public static BooleanOptionItem DisableDoorClosures;
     public static BooleanOptionItem EnableAutoStart;
     public static BooleanOptionItem EnableCommsCamouflage;
     public static BooleanOptionItem RandomMapsMode;

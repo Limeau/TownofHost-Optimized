@@ -68,3 +68,12 @@ class UpdateSystemPatch
         }
     }
 }
+
+[HarmonyPatch(typeof(ShipStatus), nameof(ShipStatus.CloseDoorsOfType))]
+class ShipStatusCloseDoorsPatch
+{
+    public static bool Prefix(SystemTypes room)
+    {
+        return !Options.DisableDoorClosures.Value;
+    }
+}
