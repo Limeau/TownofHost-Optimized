@@ -343,3 +343,34 @@ class EnterVentPatch
         return c;
     }
 }
+[HarmonyPatch(typeof(Vent), nameof(Vent.ExitVent))]
+class ExitVentPatch
+{
+    public static bool Prefix(Vent __instance, [HarmonyArgument(0)] PlayerControl pc)
+    {
+        var a = pc.GetCustomRole().OnExitVentAsTarget(pc, __instance);
+        
+        if (Main.Modifiers.ContainsKey(pc.PlayerId)) foreach (var modifier in Main.Modifiers[pc.PlayerId])
+        {
+            var xa = modifier.OnExitVentAsTarget(pc, __instance);
+            if (!xa && a) a = false;
+        }
+        
+        if (!a) return false;
+
+        var c = true;
+        foreach (var spect in PlayerControl.AllPlayerControls)
+        {
+            var d = spect.GetCustomRole().OnExitVentAsSpect(pc, __instance);
+            if (!d) c = false;
+            
+            if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
+            {
+                var xc = modifier.OnCompleteTaskAsSpect(pc);
+                if (!xc && c) c = false;
+            }
+        }
+
+        return c;
+    }
+}
