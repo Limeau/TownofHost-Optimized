@@ -118,5 +118,6 @@ public class Main : BasePlugin
         ImpostorPkg.SetupCustomRoles();
         NeutralPkg.SetupCustomRoles();
         ModifierPkg.SetupCustomRoles();
+        AdvancedPkg.SetupCustomRoles();
     }
 }

@@ -19,6 +19,26 @@ public static class CustomGameOptionsManager
         }
     }
 
+    public static void SetVision(this PlayerControl player, float vision)
+    {
+        if (player == null || player.Data == null || player.Data.Disconnected) return;
+
+        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = new NormalGameOptionsV12(new UnityLogger().Cast<ILogger>()).Cast<IGameOptions>();
+        
+        var options = PlayerOptions[player];
+
+        options.SetFloat(FloatOptionNames.CrewLightMod, vision);
+        options.SetFloat(FloatOptionNames.ImpostorLightMod, vision);
+        
+        PlayerOptions[player] = options;
+        
+        foreach (var component in GameManager.Instance.LogicComponents.GetEnumerator()._list)
+        {
+            LogicOptions logicOptions = component.TryCast<LogicOptions>();
+            if (logicOptions != null) logicOptions.SetGameOptions(options);
+        }
+    }
+    
     public static void SetEngineerCooldown(this PlayerControl player, float cooldown)
     {
         if (player == null || player.Data == null || player.Data.Disconnected) return;
