@@ -1,4 +1,5 @@
 ﻿using HarmonyLib;
+using InnerNet;
 using TOHO;
 using UnityEngine;
 
@@ -11,6 +12,11 @@ class ModManagerLateUpdatePatch
         __instance.ModStamp.sprite = Utils.LoadSprite("TOHO.Resources.Images.ModStamp.png", 120f);
         RPC.Tick();
         LateTask.Update(Time.deltaTime);
+
+        if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started) foreach (var kvp in  Main.CustomRoles) 
+        {
+            kvp.Value.OnFixedUpdate(kvp.Key.GetPlayerById());
+        }
     }
 }
 
