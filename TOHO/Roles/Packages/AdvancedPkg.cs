@@ -11,8 +11,7 @@ public static class AdvancedPkg
     public static NumberOptionItem StealthBlindTimer;
     public static void SetupCustomRoles()
     {
-        var druid = new CustomRoles("Limeau.Druid", "Druid", "You can shapeshift into other players!", "The Druid is a Crewmate with the ability to Shapeshift into other players.", "#578a70", RoleTypes.Shapeshifter,
-            RoleCategories.CrewmatePower);
+        var druid = new CustomRoles("Limeau.Druid", "Druid", "You can shapeshift into other players!", "The Druid is a Crewmate with the ability to Shapeshift into other players.", "#578a70", RoleTypes.Shapeshifter, RoleCategories.CrewmatePower);
         
         var stealth = new CustomRoles("Limeau.Stealth", "Stealth", "Hide your kills from everyone in the room!", "When the Stealth kills, everyone around the Stealth will be blinded for a set amount of time.", "#ff1919", RoleTypes.Shapeshifter, RoleCategories.ImpostorConcealing);
         StealthRange = new NumberOptionItem("Limea.Stealth.Range", "Range of blindness", OptionTabs.RoleSetting, 1.5f, 0.5f, 5f, 0.5f);
