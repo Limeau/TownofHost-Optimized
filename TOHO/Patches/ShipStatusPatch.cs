@@ -10,6 +10,16 @@ class UpdateSystemPatch
         __instance.Timer = Options.SabotageCooldown.Value;
         
         if (Options.DisableSabotages.Value && systemType == SystemTypes.Sabotage) return false;
+        if (!player.IsPlayerImpostor() && systemType == SystemTypes.Sabotage) return false;
+
+        if (systemType == SystemTypes.Sabotage)
+        {
+            player.GetCustomRole().OnSabotage(player);
+            foreach (var pc in PlayerControl.AllPlayerControls)
+            {
+                pc.GetCustomRole().OnSabotageAsSpect(player);
+            }
+        }
         
         if ((MapNames)GameOptionsManager.Instance.CurrentGameOptions.MapId is MapNames.MiraHQ or MapNames.Fungle)
         {
