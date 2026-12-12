@@ -111,6 +111,37 @@ class CheckShapeshiftPatch
         return c;
     }
 }
+[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CmdCheckRevertShapeshift))]
+class CheckUnshiftPatch
+{
+    public static bool Prefix(PlayerControl __instance, PlayerControl target, bool shouldAnimate)
+    {
+        var a = __instance.GetCustomRole().OnUnshift(__instance);
+        
+        if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
+        {
+            var xa = modifier.OnUnshift(__instance);
+            if (!xa && a) a = false;
+        }
+        
+        if (!a) return false;
+
+        var c = true;
+        foreach (var spect in PlayerControl.AllPlayerControls)
+        {
+            var d = spect.GetCustomRole().OnUnshiftAsSpect(__instance);
+            if (!d) c = false;
+            
+            if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
+            {
+                var xc = modifier.OnUnshiftAsSpect(__instance);
+                if (!xc && c) c = false;
+            }
+        }
+
+        return c;
+    }
+}
 
 [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.ReportDeadBody))]
 class ReportDeadBodyPatch
