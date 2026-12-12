@@ -9,9 +9,44 @@ public static class AdvancedPkg
 {
     public static NumberOptionItem StealthRange;
     public static NumberOptionItem StealthBlindTimer;
+    public static NumberOptionItem ValkyrieTimer;
+    public static bool ValkyrieIsActive;
+    public static PlayerControl ValkyrieTgt;
     public static void SetupCustomRoles()
     {
         var druid = new CustomRoles("Limeau.Druid", "Druid", "You can shapeshift into other players!", "The Druid is a Crewmate with the ability to Shapeshift into other players.", "#578a70", RoleTypes.Shapeshifter, RoleCategories.CrewmatePower);
+
+        var valkyrie = new CustomRoles("Limeau.Valkyrie", "Valkyrie", "Kill your killer to stay alive!", "When the Valkyrie is killed, they will be teleported to another spot on the map. They have a certain amount of time to find their killer and kill them to stay alive.", "#fcc708", RoleTypes.Impostor, RoleCategories.CrewmateKilling);
+        valkyrie.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            if (ValkyrieIsActive && target == ValkyrieTgt)
+            {
+                ValkyrieTgt = null;
+                ValkyrieIsActive = false;
+                Main.RealKillers[target.PlayerId] = killer.PlayerId;
+                killer.MurderPlayer(target);
+            }
+        }), isKiller: true, allow: false);
+        valkyrie.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            ValkyrieIsActive = true;
+            ValkyrieTgt = killer;
+            killer.RpcTeleport(Utils.GetRandomVent().transform.position);
+            killer.RpcSetNameLocal("Hide from the Valkyrie!");
+            target.RpcSetNameLocal($"You have {ValkyrieTimer.Value} seconds to kill {Main.PlayerNames[killer.PlayerId]}");
+            _ = new LateTask(() =>
+            {
+                killer.SetNameWithRole();
+                target.SetNameWithRole();
+                if (ValkyrieIsActive)
+                {
+                    ValkyrieTgt = null;
+                    ValkyrieIsActive = false;
+                    Main.RealKillers[target.PlayerId] = killer.PlayerId;
+                    target.MurderPlayer(target);
+                }
+            }, ValkyrieTimer.Value, "End Valkyrie action");
+        }), isTarget: true, allow: false);
         
         var stealth = new CustomRoles("Limeau.Stealth", "Stealth", "Hide your kills from everyone in the room!", "When the Stealth kills, everyone around the Stealth will be blinded for a set amount of time.", "#ff1919", RoleTypes.Shapeshifter, RoleCategories.ImpostorConcealing);
         StealthRange = new NumberOptionItem("Limea.Stealth.Range", "Range of blindness", OptionTabs.RoleSetting, 1.5f, 0.5f, 5f, 0.5f);

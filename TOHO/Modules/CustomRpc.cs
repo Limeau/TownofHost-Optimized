@@ -214,6 +214,15 @@ public static class CustomRpcSenderExtensions
             .EndRpc();
     }
 
+    public static void RpcTeleport(this PlayerControl player, Vector2 position)
+    {
+        ushort newSid = (ushort)(player.NetTransform.lastSequenceId + 8);
+        MessageWriter messageWriter = AmongUsClient.Instance.StartRpcImmediately(player.NetTransform.NetId, (byte)RpcCalls.SnapTo, SendOption.Reliable);
+        NetHelpers.WriteVector2(position, messageWriter);
+        messageWriter.Write(newSid);
+        AmongUsClient.Instance.FinishRpcImmediately(messageWriter);
+    }
+    
     public static void RpcSetRoleBasis(this PlayerControl player, RoleTypes role)
     {
         player.roleAssigned = false;

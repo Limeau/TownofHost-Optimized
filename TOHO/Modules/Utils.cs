@@ -16,6 +16,7 @@ using HarmonyLib;
 using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Rewired;
 using UnityEngine;
+using Random = System.Random;
 
 namespace TOHO;
 
@@ -468,6 +469,14 @@ public static class Utils
             writer.Write((int)MurderResultFlags.FailedProtected);
             AmongUsClient.Instance.FinishRpcImmediately(writer);
         }
+    }
+    
+    public static Vent GetRandomVent()
+    {
+        var vents = ShipStatus.Instance.AllVents;
+        int i = new Random().Next(vents.Count);
+        var vent = vents[i];
+        return vent;
     }
     
     public static void ResetKillCooldown(this PlayerControl player)
