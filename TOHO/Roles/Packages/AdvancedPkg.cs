@@ -12,6 +12,8 @@ public static class AdvancedPkg
     public static NumberOptionItem ValkyrieTimer;
     public static bool ValkyrieIsActive;
     public static PlayerControl ValkyrieTgt;
+    public static float PuppetTargetKcd;
+    public static CustomRoles PuppetTargetRole;
     public static void SetupCustomRoles()
     {
         var druid = new CustomRoles("Limeau.Druid", "Druid", "You can shapeshift into other players!", "The Druid is a Crewmate with the ability to Shapeshift into other players.", "#578a70", RoleTypes.Shapeshifter, RoleCategories.CrewmatePower);
@@ -65,6 +67,39 @@ public static class AdvancedPkg
                     player.SetVision(tmpvision);
                 }, StealthBlindTimer.Value, "Stealth Remove Blind");
             }
+        }), isKiller: true);
+
+        var puppet_target = new CustomRoles("Limeau.PuppeteerTarget", "Puppeteer Target", "Target of the Puppeteer", "Target of the Puppeteer", "#ff1919", RoleTypes.Impostor, RoleCategories.NeutralEvil, isHidden: true);
+        var puppeteer = new CustomRoles("Limeau.Puppeteer", "Puppeteer", "Use other players to your advantage!", "The Puppeteer can use the kill button to force a player to murder someone else. If the player does not murder someone in time, they will die.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
+        puppeteer.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            killer.ResetKillCooldown();
+            PuppetTargetRole = Main.CustomRoles[target.PlayerId];
+            Main.CustomRoles[target.PlayerId] = puppet_target;
+            target.RpcSetNameLocal("Kill someone in 5 seconds to survive");
+            target.RpcSetRoleBasis(RoleTypes.Impostor);
+            PuppetTargetKcd = CustomGameOptionsManager.PlayerOptions[target].GetFloat(FloatOptionNames.KillCooldown);
+            target.SetKillCooldown(0);
+
+            _ = new LateTask(() =>
+            {
+                if (target.GetCustomRole() == puppet_target)
+                {
+                    Main.CustomRoles[target.PlayerId] = PuppetTargetRole;
+                    target.RpcSetRoleBasis(PuppetTargetRole.Basis);
+                    target.SetNameWithRole();
+                    target.SetKillCooldown(PuppetTargetKcd);
+                    Main.RealKillers[target.PlayerId] = killer.PlayerId;
+                    target.MurderPlayer(target);
+                }
+            }, 5f, "Puppet End");
+        }), isKiller: true, allow: false);
+        puppet_target.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            Main.CustomRoles[killer.PlayerId] = PuppetTargetRole;
+            killer.RpcSetRoleBasis(PuppetTargetRole.Basis);
+            killer.SetNameWithRole();
+            killer.SetKillCooldown(PuppetTargetKcd);
         }), isKiller: true);
         
         var necroview = new CustomRoles("Limeau.Necroview", "Necroview", "See the teams of dead players!", "The Necroview can see colors on the names of dead players. Red means they were an Impostor, Cyan means they were a Crewmate, Purple means they were a Coven, and Gray means they were a Neutral.", "#3238a8", RoleTypes.Crewmate, RoleCategories.Modifier);
