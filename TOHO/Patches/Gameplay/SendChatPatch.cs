@@ -112,6 +112,20 @@ public static class ChatCommands
             case "/bt":
                 if (sender.CanIGuess()) sender.TryGuess(args);
                 break;
+            case "/color":
+                if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Joined)
+                {
+                    var subArgs = args.Length < 2 ? "" : args[1];
+                    var color = Utils.MsgToColor(subArgs, true);
+                    if (color == byte.MaxValue)
+                    {
+                        sender.SendChatMessage("Could not set your color");
+                        break;
+                    }
+                    PlayerControl.LocalPlayer.RpcSetColor(color);
+                    sender.SendChatMessage("Your color was successfully set.");
+                }
+                break;
             case "/kcount":
                 if (Options.EnableKcount.Value && AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started)
                 {
