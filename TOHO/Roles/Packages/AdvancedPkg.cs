@@ -47,10 +47,11 @@ public static class AdvancedPkg
                 }
             }, ValkyrieTimer.Value, "End Valkyrie action");
         }), isTarget: true, allow: false);
+        valkyrie.SetupAdvancedNumberOption(ValkyrieTimer);
         
         var stealth = new CustomRoles("Limeau.Stealth", "Stealth", "Hide your kills from everyone in the room!", "When the Stealth kills, everyone around the Stealth will be blinded for a set amount of time.", "#ff1919", RoleTypes.Shapeshifter, RoleCategories.ImpostorConcealing);
-        StealthRange = new NumberOptionItem("Limea.Stealth.Range", "Range of blindness", OptionTabs.RoleSetting, 1.5f, 0.5f, 5f, 0.5f);
-        StealthBlindTimer = new NumberOptionItem("Limea.Stealth.BlindTimer", "Time that blindness lasts", OptionTabs.RoleSetting, 5f, 2f, 15f, 1f);
+        StealthRange = new NumberOptionItem("Limeau.Stealth.Range", "Range of blindness", OptionTabs.RoleSetting, 1.5f, 0.5f, 5f, 0.5f);
+        StealthBlindTimer = new NumberOptionItem("Limeau.Stealth.BlindTimer", "Time that blindness lasts", OptionTabs.RoleSetting, 5f, 2f, 15f, 1f);
         stealth.SetupAdvancedNumberOption(StealthRange);
         stealth.SetupAdvancedNumberOption(StealthBlindTimer);
         stealth.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
@@ -65,5 +66,40 @@ public static class AdvancedPkg
                 }, StealthBlindTimer.Value, "Stealth Remove Blind");
             }
         }), isKiller: true);
+        
+        var necroview = new CustomRoles("Limeau.Necroview", "Necroview", "", "", "", RoleTypes.Crewmate, RoleCategories.Modifier);
+        necroview.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            foreach (var pc in PlayerControl.AllPlayerControls.ToArray().Where(x => x.Data.IsDead))
+            {
+                var s = "<color=";
+                switch (pc.GetCustomRoleTeam())
+                {
+                    case Custom_Team.Impostor:
+                        s += "#ff1919";
+                        break;
+                    case Custom_Team.Crewmate:
+                        s += "#00ffff";
+                        break;
+                    case Custom_Team.Coven:
+                        s += "#A634BF";
+                        break;
+                    case Custom_Team.Neutral:
+                        s += "#808080";
+                        break;
+                }
+                s += ">";
+                s += Main.PlayerNames[pc.PlayerId];
+                s += "</color>";
+                player.RpcSetNameSpecific(pc, s);
+            }
+        }));
+        necroview.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            foreach (var pc in PlayerControl.AllPlayerControls)
+            {
+                player.RpcSetNameSpecific(pc, Main.PlayerNames[pc.PlayerId]);
+            }
+        }));
     }
 }
