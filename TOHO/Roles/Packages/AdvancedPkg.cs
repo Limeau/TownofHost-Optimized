@@ -105,6 +105,8 @@ public static class AdvancedPkg
         var god = new CustomRoles("Limeau.God", "God", "Control the entire game!", "The God is able to see everyone's roles. If the God survives until the end of the game, they will win alone. However, every meeting, every player will be informed of the God's presence.", "#DBAA16", RoleTypes.Crewmate, RoleCategories.NeutralChaos);
         god.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
         {
+            GuessManager.BlacklistedGuessers.Add(player);
+            
             foreach (var pc in PlayerControl.AllPlayerControls)
             {
                 if (!player.Data.IsDead) pc.SendChatMessage("At the start of this meeting, the God is still alive!", "<color=DBAA16>Divine Intervention</color>");

@@ -1,9 +1,13 @@
-﻿using TOHO;
+﻿using System.Collections.Generic;
+using TOHO;
 
 public static class GuessManager
 {
+    public static List<PlayerControl> BlacklistedGuessers = [];
     public static bool CanIGuess(this PlayerControl player)
     {
+        if (BlacklistedGuessers.Contains(player)) return false;
+        
         if (player.GetCustomRoleTeam() == Custom_Team.Crewmate && Options.CrewCanGuess.Value) return true;
         if (player.GetCustomRoleTeam() == Custom_Team.Impostor && Options.ImpsCanGuess.Value) return true;
         if (player.GetCustomRoleTeam() == Custom_Team.Neutral && Options.NeutralsCanGuess.Value) return true;
