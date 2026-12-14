@@ -101,6 +101,31 @@ public static class AdvancedPkg
             killer.SetNameWithRole();
             killer.SetKillCooldown(PuppetTargetKcd);
         }), isKiller: true);
+
+        var god = new CustomRoles("Limeau.God", "God", "Control the entire game!", "The God is able to see everyone's roles. If the God survives until the end of the game, they will win alone. However, every meeting, every player will be informed of the God's presence.", "#DBAA16", RoleTypes.Crewmate, RoleCategories.NeutralChaos);
+        god.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            foreach (var pc in PlayerControl.AllPlayerControls)
+            {
+                if (!player.Data.IsDead) pc.SendChatMessage("At the start of this meeting, the God is still alive!", "<color=DBAA16>Divine Intervention</color>");
+                player.SetNameWithRole(pc);
+            }
+        }));
+        god.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
+        { 
+            foreach (var pc in PlayerControl.AllPlayerControls) 
+            { 
+                player.SetNameWithRole(pc);
+            }
+        }));
+        god.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            if (!player.Data.IsDead)
+            {
+                GameEndCheckerForNormal.Winners.Clear();
+                GameEndCheckerForNormal.Winners.Add(player);
+            }
+        }));
         
         var necroview = new CustomRoles("Limeau.Necroview", "Necroview", "See the teams of dead players!", "The Necroview can see colors on the names of dead players. Red means they were an Impostor, Cyan means they were a Crewmate, Purple means they were a Coven, and Gray means they were a Neutral.", "#3238a8", RoleTypes.Crewmate, RoleCategories.Modifier);
         necroview.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
@@ -142,7 +167,7 @@ public static class AdvancedPkg
         {
             if (!pc.Data.IsDead)
             {
-                if (!GameEndCheckerForNormal.Winners.Contains(pc)) 
+                if (GameEndCheckerForNormal.Winners.Contains(pc)) 
                 {
                     GameEndCheckerForNormal.Winners.Clear();
                     GameEndCheckerForNormal.Winners.Add(pc);
