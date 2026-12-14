@@ -14,6 +14,7 @@ public static class AdvancedPkg
     public static PlayerControl ValkyrieTgt;
     public static float PuppetTargetKcd;
     public static CustomRoles PuppetTargetRole;
+    public static PlayerControl JackalRecruit;
     public static void SetupCustomRoles()
     {
         var druid = new CustomRoles("Limeau.Druid", "Druid", "You can shapeshift into other players!", "The Druid is a Crewmate with the ability to Shapeshift into other players.", "#578a70", RoleTypes.Shapeshifter, RoleCategories.CrewmatePower);
@@ -126,6 +127,36 @@ public static class AdvancedPkg
             {
                 GameEndCheckerForNormal.Winners.Clear();
                 GameEndCheckerForNormal.Winners.Add(player);
+            }
+        }));
+        
+        var jackal = new CustomRoles("Limeau.Jackal", "Jackal", "Win the game on your own accord", "The Jackal needs to survive until the end and kill everyone to win. The first player the Jackal attempts to murder will be recruited to their team.", "#16C4DB", RoleTypes.Impostor, RoleCategories.NeutralKilling);
+        var recruit = new CustomRoles("Limeau.Recruit", "Recruit", "Win the game on your own accord", "The Recruit is the Jackal's sidekick. The Recruit will win with the Jackal.", "#16C4DB", RoleTypes.Impostor, RoleCategories.Modifier, isHidden: true);
+        jackal.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            JackalRecruit = null;
+        }));
+        jackal.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            if (JackalRecruit == null) 
+            {
+                killer.ResetKillCooldown();
+                Main.Modifiers[target.PlayerId].Add(recruit);
+                target.SetNameWithRole(killer);
+                killer.SetNameWithRole(target);
+            }
+            else
+            {
+                Main.RealKillers[target.PlayerId] = killer.PlayerId;
+                killer.MurderPlayer(target);
+                killer.ResetKillCooldown();
+            }
+        }), isKiller: true, allow: false);
+        jackal.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            if (GameEndCheckerForNormal.Winners.Contains(player))
+            {
+                GameEndCheckerForNormal.Winners.Add(JackalRecruit);
             }
         }));
         
