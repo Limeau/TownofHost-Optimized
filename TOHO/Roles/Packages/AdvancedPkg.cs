@@ -101,5 +101,18 @@ public static class AdvancedPkg
                 player.RpcSetNameSpecific(pc, Main.PlayerNames[pc.PlayerId]);
             }
         }));
+        
+        var egoist = new CustomRoles("Limeau.Egoist", "Egoist", "Win the game on your own and steal it from your team!", "When the Egoist wins the game, no one else on their team will. They will win alone.", "#16DB8C", RoleTypes.Crewmate, RoleCategories.Modifier);
+        egoist.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            if (!pc.Data.IsDead)
+            {
+                if (!GameEndCheckerForNormal.Winners.Contains(pc)) 
+                {
+                    GameEndCheckerForNormal.Winners.Clear();
+                    GameEndCheckerForNormal.Winners.Add(pc);
+                } 
+            }
+        }));;
     }
 }
