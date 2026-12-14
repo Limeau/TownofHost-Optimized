@@ -67,7 +67,7 @@ public static class AdvancedPkg
             }
         }), isKiller: true);
         
-        var necroview = new CustomRoles("Limeau.Necroview", "Necroview", "", "", "", RoleTypes.Crewmate, RoleCategories.Modifier);
+        var necroview = new CustomRoles("Limeau.Necroview", "Necroview", "See the teams of dead players!", "The Necroview can see colors on the names of dead players. Red means they were an Impostor, Cyan means they were a Crewmate, Purple means they were a Coven, and Gray means they were a Neutral.", "#3238a8", RoleTypes.Crewmate, RoleCategories.Modifier);
         necroview.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
         {
             foreach (var pc in PlayerControl.AllPlayerControls.ToArray().Where(x => x.Data.IsDead))
