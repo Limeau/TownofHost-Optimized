@@ -8,6 +8,9 @@ using UnityEngine.Events;
 public static class ModernPkg
 {
     public static NumberOptionItem FuryRageTime; 
+    public static NumberOptionItem BaneTrapTime; 
+    public static NumberOptionItem BaneTrapRadius; 
+    public static Vector2 BaneTrap = new Vector2(0, 0);
     public static void SetupCustomRoles()
     {
         var altruist = new CustomRoles("Limeau.Altruist", "Altruist", "Revive players!", "The Altruist can use the Report button to bring a player back to life. The Altruist themselves will die.", "#2f6106", RoleTypes.Crewmate, RoleCategories.CrewmateSupport);
@@ -40,6 +43,28 @@ public static class ModernPkg
                 ShipStatus.Instance.RpcUpdateSystem(SystemTypes.Comms, 17);
             }
         }), isTarget: true);
+        
+        var bane = new CustomRoles("Limeau.Bane", "Bane", "Kill players by placing landmines!", "The Bane can place a temporary landmine anywhere on the map. If any player (except the Bane) steps on the landmine before it expires, they will die.", "#ff1919", RoleTypes.Phantom, RoleCategories.ImpostorHindering);
+        BaneTrapTime = new NumberOptionItem("Limeau.Bane.TrapTime", "Trap Time", OptionTabs.RoleSetting, 10f, 5f, 25f, 1f);
+        BaneTrapRadius = new NumberOptionItem("Limeau.Bane.Radius", "Trap Radius", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
+        bane.AddOnVanish((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            if (BaneTrap != new Vector2(0, 0)) return;
+            BaneTrap = player.transform.position;
+            _ = new LateTask(() =>
+            {
+                BaneTrap = new Vector2(0, 0);
+            }, BaneTrapTime.Value, "Take away Bane trap");
+        }), isTarget: true, allow: false);
+        bane.AddOnFixedUpdate((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            if (BaneTrap == new Vector2(0, 0)) return;
+            foreach (var pc in PlayerControl.AllPlayerControls.ToArray().Where(x => x != player && Vector2.Distance(x.transform.position, BaneTrap) <= BaneTrapRadius.Value))
+            {
+                pc.MurderPlayer(pc);
+                Main.RealKillers[pc.PlayerId] = player.PlayerId;
+            }
+        }));
         
         var fury = new CustomRoles("Limeau.Fury", "Fury", "Go on a killing spree!", "The Fury can use the Vanish button to rage. During rage, they have no kill cooldown and are twice as fast. Everyone will be alerted when the Fury is in Rage.", "#ff1919", RoleTypes.Phantom, RoleCategories.ImpostorKilling);
         FuryRageTime = new NumberOptionItem("Limeau.Fury.RageTime", "Rage Time", OptionTabs.RoleSetting, 5f, 3f, 15f, 2f);

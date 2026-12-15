@@ -168,6 +168,6 @@ public static class ImpostorPkg
                 }
                 pc.ResetKillCooldown();
             }
-        }), isTarget: true);
+        }), isTarget: true, allow: false);
     }
 }
