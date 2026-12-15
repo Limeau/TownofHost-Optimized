@@ -121,11 +121,11 @@ public static class ModifierPkg
             else if (!Mathf.Approximately(CustomGameOptionsManager.PlayerOptions[pc].GetFloat(FloatOptionNames.KillCooldown) + WindySpeed.Value, WindyAloneSpeed)) pc.SetSpeed(WindyAloneSpeed);
         }));
 
-        var adrenaline = new CustomRoles("Limeau.Adrenaline", "Adrenaline", "Finishing a task makes you run faster",
+        var adrenaline = new CustomRoles("Andries.Adrenaline", "Adrenaline", "Finishing a task makes you run faster",
             "Every time the Adrenaline completes a task, they gain a burst of speed for a number of seconds set by the Host.",
             "#FF7043", RoleTypes.Crewmate, RoleCategories.Modifier);
-        AdrenalineBoost = new NumberOptionItem("Limeau.Adrenaline.Boost", "Speed added", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
-        AdrenalineDuration = new NumberOptionItem("Limeau.Adrenaline.Duration", "Boost duration", OptionTabs.RoleSetting, 5f, 2f, 15f, 1f);
+        AdrenalineBoost = new NumberOptionItem("Andries.Adrenaline.Boost", "Speed added", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
+        AdrenalineDuration = new NumberOptionItem("Andries.Adrenaline.Duration", "Boost duration", OptionTabs.RoleSetting, 5f, 2f, 15f, 1f);
         adrenaline.SetupAdvancedNumberOption(AdrenalineBoost);
         adrenaline.SetupAdvancedNumberOption(AdrenalineDuration);
         adrenaline.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
