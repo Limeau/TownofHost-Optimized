@@ -119,5 +119,6 @@ public class Main : BasePlugin
         NeutralPkg.SetupCustomRoles();
         ModifierPkg.SetupCustomRoles();
         AdvancedPkg.SetupCustomRoles();
+        ModernPkg.SetupCustomRoles();
     }
 }
