@@ -78,19 +78,10 @@ public class Main : BasePlugin
 
     public static void LoadRoles()
     {
-        Logger.LogInfo($"[Roles] Registering options for {AllRoles.Count} roles");
         foreach (var role in AllRoles)
         {
-            try
-            {
-                role.Value.SetupCustomOption();
-            }
-            catch (Exception e)
-            {
-                Logger.LogError($"[Roles] Failed to set up options for '{role.Key}': {e}");
-            }
+            role.Value.SetupCustomOption();
         }
-        Logger.LogInfo($"[Roles] Done. Crewmate={GameSettingMenuPatch.CrewmateSettings.Count}, Impostor={GameSettingMenuPatch.ImpostorSettings.Count}, Neutral={GameSettingMenuPatch.NeutralSettings.Count}, Coven={GameSettingMenuPatch.CovenSettings.Count}, Modifier={GameSettingMenuPatch.ModifierSettings.Count}");
     }
 
     public static void SetupCustomRoles()
