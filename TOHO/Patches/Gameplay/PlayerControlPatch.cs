@@ -114,7 +114,7 @@ class CheckShapeshiftPatch
 [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CmdCheckRevertShapeshift))]
 class CheckUnshiftPatch
 {
-    public static bool Prefix(PlayerControl __instance, PlayerControl target, bool shouldAnimate)
+    public static bool Prefix(PlayerControl __instance, bool shouldAnimate)
     {
         var a = __instance.GetCustomRole().OnUnshift(__instance);
         
