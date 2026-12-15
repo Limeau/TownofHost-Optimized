@@ -7,6 +7,7 @@ using UnityEngine.Events;
 
 public static class ModernPkg
 {
+    public static NumberOptionItem FuryRageTime; 
     public static void SetupCustomRoles()
     {
         var altruist = new CustomRoles("Limeau.Altruist", "Altruist", "Revive players!", "The Altruist can use the Report button to bring a player back to life. The Altruist themselves will die.", "#2f6106", RoleTypes.Crewmate, RoleCategories.CrewmateSupport);
@@ -39,5 +40,29 @@ public static class ModernPkg
                 ShipStatus.Instance.RpcUpdateSystem(SystemTypes.Comms, 17);
             }
         }), isTarget: true);
+        
+        var fury = new CustomRoles("Limeau.Fury", "Fury", "Go on a killing spree!", "The Fury can use the Vanish button to rage. During rage, they have no kill cooldown and are twice as fast. Everyone will be alerted when the Fury is in Rage.", "#ff1919", RoleTypes.Phantom, RoleCategories.ImpostorKilling);
+        FuryRageTime = new NumberOptionItem("Limeau.Fury.RageTime", "Rage Time", OptionTabs.RoleSetting, 5f, 3f, 15f, 2f);
+        fury.SetupAdvancedNumberOption(FuryRageTime);
+        fury.AddOnVanish((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            var kcd = CustomGameOptionsManager.PlayerOptions[player].GetFloat(FloatOptionNames.KillCooldown);
+            player.SetKillCooldown(0);
+            player.SetSpeed(CustomGameOptionsManager.PlayerOptions[player].GetFloat(FloatOptionNames.PlayerSpeedMod) * 2);
+            foreach (var pc in PlayerControl.AllPlayerControls)
+            {
+                pc.RpcSetNameLocal("The Fury is enraged!");
+            }
+
+            _ = new LateTask(() =>
+            {
+                player.SetKillCooldown(kcd);
+                player.SetSpeed(CustomGameOptionsManager.PlayerOptions[player].GetFloat(FloatOptionNames.PlayerSpeedMod) / 2);
+                foreach (var pc in PlayerControl.AllPlayerControls)
+                {
+                    pc.SetNameWithRole();
+                }
+            }, FuryRageTime.Value, "Fury End");
+        }), isTarget: true, allow: false);
     }
 }
