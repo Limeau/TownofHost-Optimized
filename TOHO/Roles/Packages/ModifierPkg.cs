@@ -16,6 +16,10 @@ public static class ModifierPkg
     public static NumberOptionItem WindySpeed;
     public static NumberOptionItem WindyRange;
     public static float WindyAloneSpeed;
+    public static NumberOptionItem AdrenalineBoost;
+    public static NumberOptionItem AdrenalineDuration;
+    public static Dictionary<byte, float> AdrenalineBaseSpeed = [];
+    public static Dictionary<byte, int> AdrenalineToken = [];
     public static float WindyAccompaniedSpeed;
 
     public static void SetupCustomRoles()
@@ -116,5 +120,42 @@ public static class ModifierPkg
             if (accomp && !Mathf.Approximately(CustomGameOptionsManager.PlayerOptions[pc].GetFloat(FloatOptionNames.KillCooldown) + WindySpeed.Value, WindyAccompaniedSpeed)) pc.SetSpeed(WindyAccompaniedSpeed);
             else if (!Mathf.Approximately(CustomGameOptionsManager.PlayerOptions[pc].GetFloat(FloatOptionNames.KillCooldown) + WindySpeed.Value, WindyAloneSpeed)) pc.SetSpeed(WindyAloneSpeed);
         }));
+
+        var adrenaline = new CustomRoles("Limeau.Adrenaline", "Adrenaline", "Finishing a task makes you run faster",
+            "Every time the Adrenaline completes a task, they gain a burst of speed for a number of seconds set by the Host.",
+            "#FF7043", RoleTypes.Crewmate, RoleCategories.Modifier);
+        AdrenalineBoost = new NumberOptionItem("Limeau.Adrenaline.Boost", "Speed added", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
+        AdrenalineDuration = new NumberOptionItem("Limeau.Adrenaline.Duration", "Boost duration", OptionTabs.RoleSetting, 5f, 2f, 15f, 1f);
+        adrenaline.SetupAdvancedNumberOption(AdrenalineBoost);
+        adrenaline.SetupAdvancedNumberOption(AdrenalineDuration);
+        adrenaline.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            AdrenalineBaseSpeed.Remove(pc.PlayerId);
+            AdrenalineToken[pc.PlayerId] = 0;
+        }));
+        adrenaline.AddOnCompleteTask((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            if (pc == null || pc.Data == null || pc.Data.IsDead) return;
+
+            // Remember the speed the player had before any boost (respects Flash, etc.).
+            if (!AdrenalineBaseSpeed.ContainsKey(pc.PlayerId))
+            {
+                AdrenalineBaseSpeed[pc.PlayerId] = CustomGameOptionsManager.PlayerOptions.ContainsKey(pc)
+                    ? CustomGameOptionsManager.PlayerOptions[pc].GetFloat(FloatOptionNames.PlayerSpeedMod)
+                    : 1f;
+            }
+            var baseSpeed = AdrenalineBaseSpeed[pc.PlayerId];
+
+            // A token lets a newer boost cancel the reset of an older one.
+            var token = AdrenalineToken.GetValueOrDefault(pc.PlayerId) + 1;
+            AdrenalineToken[pc.PlayerId] = token;
+
+            pc.SetSpeed(baseSpeed + AdrenalineBoost.Value);
+            _ = new LateTask(() =>
+            {
+                if (AdrenalineToken.GetValueOrDefault(pc.PlayerId) != token) return;
+                pc.SetSpeed(baseSpeed);
+            }, AdrenalineDuration.Value, "Adrenaline Reset");
+        }), isTarget: true);
     }
 }

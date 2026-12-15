@@ -8,14 +8,27 @@ class ModManagerLateUpdatePatch
 {
     public static void Prefix(ModManager __instance)
     {
-        __instance.ShowModStamp();
-        __instance.ModStamp.sprite = Utils.LoadSprite("TOHO.Resources.Images.ModStamp.png", 120f);
+        if (__instance == null) return;
+
+        // The stamp may not exist yet (or at all) on the main menu.
+        if (__instance.ModStamp != null)
+        {
+            __instance.ShowModStamp();
+            var stamp = Utils.LoadSprite("TOHO.Resources.Images.ModStamp.png", 120f);
+            if (stamp != null) __instance.ModStamp.sprite = stamp;
+        }
+
         RPC.Tick();
         LateTask.Update(Time.deltaTime);
 
-        if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started) foreach (var kvp in  Main.CustomRoles) 
+        // AmongUsClient.Instance is null on the main menu.
+        if (AmongUsClient.Instance == null || AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started) return;
+
+        foreach (var kvp in Main.CustomRoles)
         {
-            kvp.Value.OnFixedUpdate(kvp.Key.GetPlayerById());
+            var player = kvp.Key.GetPlayerById();
+            if (player == null || kvp.Value == null) continue;
+            kvp.Value.OnFixedUpdate(player);
         }
     }
 }

@@ -14,6 +14,7 @@ public static class CrewmatePkg
     public static PlayerControl BastionPlayer;
     public static Vent BastionVent;
     public static NumberOptionItem MayorVotes;
+    public static NumberOptionItem AvengerDelay;
     public static void SetupCustomRoles()
     {        
         var guardian = new CustomRoles("Limeau.Guardian", "Guardian", "Protect yourself by doing your tasks", "The Guardian cannot be murdered when their tasks are completed.", "#16c421", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
@@ -159,5 +160,36 @@ public static class CrewmatePkg
                 player.RpcCastVote(target.PlayerId);
             }
         }), isVoter: true);
+
+        var avenger = new CustomRoles("Limeau.Avenger", "Avenger", "Take your killer down with you",
+            "When the Avenger is killed, their killer is cursed and will die after a number of seconds set by the Host. The curse waits until any meeting that is in progress has ended.",
+            "#C2185B", RoleTypes.Crewmate, RoleCategories.CrewmateKilling);
+        AvengerDelay = new NumberOptionItem("Limeau.Avenger.Delay", "Seconds until the curse kills", OptionTabs.RoleSetting, 20f, 5f, 60f, 5f);
+        avenger.SetupAdvancedNumberOption(AvengerDelay);
+        avenger.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            // Ignore self-kills (e.g. Altruist, Valkyrie) - there is no one to avenge on.
+            if (killer == null || target == null || killer == target) return;
+
+            killer.RpcSetNameLocal($"<color=#C2185B>The Avenger cursed you!\nYou die in {AvengerDelay.Value} seconds</color>");
+            _ = new LateTask(() => { if (killer != null) killer.SetNameWithRole(); }, 5f, "Reset after Avenger curse notice");
+
+            void Curse()
+            {
+                if (killer == null || killer.Data == null || killer.Data.IsDead || killer.Data.Disconnected) return;
+
+                // Don't kill during a meeting; try again shortly after it ends.
+                if (MeetingHud.Instance != null)
+                {
+                    _ = new LateTask(Curse, 1f, "Avenger Curse (retry)");
+                    return;
+                }
+
+                Main.RealKillers[killer.PlayerId] = target.PlayerId;
+                killer.MurderPlayer(killer);
+            }
+
+            _ = new LateTask(Curse, AvengerDelay.Value, "Avenger Curse");
+        }), isTarget: true);
     }
 }
