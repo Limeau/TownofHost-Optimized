@@ -65,6 +65,15 @@ public static class ModernPkg
             }, FuryRageTime.Value, "Fury End");
         }), isTarget: true, allow: false);
 
+        var revenant = new CustomRoles("Limeau.Revenant", "Revenant", "Find another role, this one sucks", "When the Revenant is killed, they will instead kill their killer and take the role of the killer.", "#FA9F16", RoleTypes.Crewmate, RoleCategories.NeutralBenign);
+        revenant.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            target.SetCustomRole(killer.GetCustomRole());
+            killer.SetCustomRole(revenant);
+            target.MurderPlayer(killer);
+            Main.RealKillers[target.PlayerId] = target.PlayerId;
+        }), isTarget: true);
+        
         var vaporizer = new CustomRoles("Limeau.Vaporizer", "Vaporizer", "Vaporize players!", "The Vaporizer can use the kill button to erase a player from a game, effectively killing them without them leaving a body.", "#16FAA2", RoleTypes.Impostor, RoleCategories.NeutralKilling);
         vaporizer.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
