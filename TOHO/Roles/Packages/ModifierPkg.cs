@@ -69,13 +69,10 @@ public static class ModifierPkg
         AmenderCooldownChange = new NumberOptionItem("Limeau.Amender.CooldownChange", "Change killer cooldown by",
             OptionTabs.RoleSetting, 5f, -15f, 15f, 1f);
         amender.SetupAdvancedNumberOption(AmenderCooldownChange);
-        amender.AddOnMurder(
-            (UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
-            {
-                killer.SetKillCooldown(
-                    CustomGameOptionsManager.PlayerOptions[killer].GetFloat(FloatOptionNames.KillCooldown) +
-                    AmenderCooldownChange.Value);
-            }), isTarget: true);
+        amender.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            killer.SetKillCooldown(CustomGameOptionsManager.PlayerOptions[killer].GetFloat(FloatOptionNames.KillCooldown) + AmenderCooldownChange.Value);
+        }), isTarget: true);
 
         var flash = new CustomRoles("Limeau.Flash", "Flash", "You have higher speed",
             "The Flash will have a different speed than everyone else, usually much faster.", "#D2ED13",

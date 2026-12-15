@@ -802,6 +802,12 @@ public static class Utils
         target.RpcSetRoleBasis(Main.GhostRoles[target.PlayerId].Basis);
     }
 
+    public static void RpcRevive(this PlayerControl player)
+    {
+        player.RpcSetRoleBasis(Main.CustomRoles[player.PlayerId].Basis);
+        player.ResetKillCooldown();
+    }
+
     public static void WinTheGame(List<PlayerControl> winners)
     {
         GameEndCheckerForNormal.IsGameEnd = true;
