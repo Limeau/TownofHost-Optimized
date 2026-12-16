@@ -1,6 +1,7 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
+using InnerNet;
 using TOHO;
 using UnityEngine;
 using UnityEngine.Events;
@@ -106,5 +107,38 @@ public static class ModernPkg
             killer.ResetKillCooldown();
             Main.RealKillers[target.PlayerId] = killer.PlayerId;
         }), isKiller: true);
+
+        var radar = new CustomRoles("Limeau.Radar", "Radar", "See where the nearest person is!", "The Radar will be alerted on where the nearest player is.", "#00ff00", RoleTypes.Crewmate, RoleCategories.Modifier);
+
+        void RadarLoop(PlayerControl player)
+        {
+            if (MeetingHud.Instance != null || AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started || player.Data.IsDead || !PlayerControl.AllPlayerControls.ToArray().Any(x => !x.Data.IsDead && x != player)) return;
+            var pos = (Vector2)player.transform.position;
+            Vector2 secondPos = new(10384830, 2948739875823957585);
+
+            foreach (var pc in PlayerControl.AllPlayerControls.ToArray().Where(x => !x.Data.IsDead && x != player))
+            {
+                if (Mathf.Approximately(secondPos.y, 2948739875823957585))
+                {
+                    secondPos = pc.transform.position;
+                    continue;
+                }
+                if (Vector2.Distance(secondPos, pos) < Vector2.Distance(pc.transform.position, pos)) secondPos = pc.transform.position;
+            }
+            
+            var arrow = pos.GetArrow(secondPos);
+            
+            player.RpcSetNameLocal($"<color=#00ff00>{arrow}</color>");
+
+            _ =  new LateTask(() =>
+            {
+                player.SetNameWithRole();
+            }, 2f);
+            _ =  new LateTask(() =>
+            {
+                RadarLoop(player);
+            }, 4f);
+        }
     }
 }
+

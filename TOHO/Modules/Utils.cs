@@ -880,6 +880,38 @@ public static class Utils
         return Custom_Team.Unknown;
     }
     
+    public static float GetDirection(this Vector2 v, Vector2 other)
+    {
+        Vector2 direction = other - v;
+        return MathF.Atan2(direction.y, direction.x) * (180f / MathF.PI);
+    }
+
+    public static string GetArrow(this Vector2 v, Vector2 other)
+    {
+        if (Vector2.Distance(v, other) < 0.5f) return "・";
+        
+        // ↑ - 90
+        // ↗ - 45
+        // → - 0
+        // ↘ - 315
+        // ↓ - 270
+        // ↙ - 225
+        // ← - 180
+        // ↖ - 135
+        
+        var dir = v.GetDirection(other);
+        if (dir > 337.5f) return "→";
+        if (dir > 292.5f) return "↘";
+        if (dir > 247.5f) return "↓";
+        if (dir > 202.5f) return "↙";
+        if (dir > 157.5f) return "←";
+        if (dir > 112.5f) return "↖";
+        if (dir > 67.5f) return "↑";
+        if (dir > 22.5f) return "↗";
+        
+        return "→";
+    }
+    
     public static void SendChatMessage(this PlayerControl sendTo, string text, string title = "")
     {
         if (!AmongUsClient.Instance.AmHost) return;
