@@ -206,6 +206,6 @@ public static class AdvancedPkg
                     GameEndCheckerForNormal.Winners.Add(pc);
                 } 
             }
-        }));;
+        }));
     }
 }
