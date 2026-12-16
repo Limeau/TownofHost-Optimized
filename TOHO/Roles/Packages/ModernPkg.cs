@@ -109,7 +109,15 @@ public static class ModernPkg
         }), isKiller: true);
 
         var radar = new CustomRoles("Limeau.Radar", "Radar", "See where the nearest person is!", "The Radar will be alerted on where the nearest player is.", "#00ff00", RoleTypes.Crewmate, RoleCategories.Modifier);
-
+        radar.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            RadarLoop(player);
+        }));
+        radar.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            RadarLoop(player);
+        }));
+        
         void RadarLoop(PlayerControl player)
         {
             if (MeetingHud.Instance != null || AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started || player.Data.IsDead || !PlayerControl.AllPlayerControls.ToArray().Any(x => !x.Data.IsDead && x != player)) return;
