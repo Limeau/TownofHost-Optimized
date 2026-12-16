@@ -117,7 +117,6 @@ public static class ModernPkg
         {
             RadarLoop(player);
         }));
-        
         void RadarLoop(PlayerControl player)
         {
             if (MeetingHud.Instance != null || AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started || player.Data.IsDead || !PlayerControl.AllPlayerControls.ToArray().Any(x => !x.Data.IsDead && x != player)) return;
@@ -147,6 +146,9 @@ public static class ModernPkg
                 RadarLoop(player);
             }, 4f);
         }
+        
+        var evader = new CustomRoles("Limeau.Evader", "Evader", "You are immune to ejections!", "The Evader cannot be voted in meetings.", "#e08036", RoleTypes.Crewmate, RoleCategories.Modifier);
+        evader.AddOnVote((UnityAction<PlayerControl, PlayerControl>)((PlayerControl voter, PlayerControl target) => { }), isTarget: true, allow: false);
     }
 }
 
