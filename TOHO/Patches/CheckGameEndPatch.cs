@@ -48,6 +48,8 @@ class CheckTaskCompletionPatch
 [HarmonyPatch(typeof(LogicGameFlowNormal), nameof(LogicGameFlowNormal.CheckEndCriteria))]
 class GameEndCheckerForNormal
 {
+    public static Custom_Team WinnerTeam;
+    public static PlayerControl MainNeutralWinner;
     public static List<string> Results = [];
     public static List<PlayerControl> Winners = [];
     public static bool IsGameEnd = false;
@@ -57,20 +59,34 @@ class GameEndCheckerForNormal
 
         if (Options.NoGameEnd.Value) return false;
 
-        var crewWin = true;
-        var impWin = true;
-        var covWin = true;
+        var crewWin = false;
+        var impWin = false;
+        var covWin = false;
         var count = 0;
+        var crewcount = 0;
+        var impcount = 0;
+        var neutralcount = 0;
+        var nkcount = 0;
+        var covcount = 0;
         foreach (var player in PlayerControl.AllPlayerControls)
         {
             if (!player.Data.IsDead && Main.CustomRoles.TryGetValue(player.PlayerId, out var role))
             {
                 count++;
-                if (!player.IsPlayerCrewmate()) crewWin = false;
-                if (!player.IsPlayerImpostor()) impWin = false;
-                if (!player.IsPlayerCoven()) covWin = false;
+                if (player.IsPlayerCrewmate()) crewcount++;
+                if (player.IsPlayerImpostor()) impcount++;
+                if (player.IsPlayerNeutral())
+                {
+                    if (player.GetCustomRole().Category == RoleCategories.NeutralKilling) nkcount++;
+                    neutralcount++;
+                }
+                if (player.IsPlayerCoven()) covcount++;
             }
         }
+
+        if (impcount > (crewcount + neutralcount + covcount)) impWin = true;
+        if (covcount > (crewcount + neutralcount + impcount)) covWin = true;
+        if (impcount == 0 && covcount == 0 && nkcount == 0) crewWin = true;
         
         if (!IsGameEnd && !crewWin && !impWin && !covWin && count > 1) return false;
 
@@ -83,6 +99,8 @@ class GameEndCheckerForNormal
 
         if (crewWin)
         {
+            WinnerTeam = Custom_Team.Crewmate;
+            MainNeutralWinner = null;
             foreach (var player in PlayerControl.AllPlayerControls)
             {
                 if (player.IsPlayerCrewmate()) Winners.Add(player);
@@ -90,6 +108,8 @@ class GameEndCheckerForNormal
         }
         if (impWin)
         {
+            MainNeutralWinner = null;
+            WinnerTeam = Custom_Team.Impostor;
             foreach (var player in PlayerControl.AllPlayerControls)
             {
                 if (player.IsPlayerImpostor()) Winners.Add(player);
@@ -97,6 +117,8 @@ class GameEndCheckerForNormal
         }
         if (covWin)
         {
+            WinnerTeam = Custom_Team.Coven;
+            MainNeutralWinner = null;
             foreach (var player in PlayerControl.AllPlayerControls)
             {
                 if (player.IsPlayerCoven()) Winners.Add(player);
@@ -105,9 +127,14 @@ class GameEndCheckerForNormal
 
         if (count == 1)
         {
+            WinnerTeam = Custom_Team.Neutral;
             foreach (var player in PlayerControl.AllPlayerControls)
             {
-                if (!player.Data.IsDead && player.IsPlayerNeutral()) Winners.Add(player);
+                if (!player.Data.IsDead && player.IsPlayerNeutral())
+                {
+                    MainNeutralWinner = player;
+                    Winners.Add(player);
+                }
             }
         }
 
