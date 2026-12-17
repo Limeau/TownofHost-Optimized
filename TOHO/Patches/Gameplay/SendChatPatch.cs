@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
 using HarmonyLib;
@@ -168,6 +169,23 @@ public static class ChatCommands
                     idstr += $"{player.PlayerId} - {Main.PlayerNames[player.PlayerId]}\n";
                 }
                 sender.SendChatMessage(idstr);
+                break;
+            case "/say":
+                if (Options.AllowSayCommand.Value && (sender.IsPlayerModerator() || sender.AmOwner || sender.IsPlayerDeveloper()))
+                {
+                    var saystr = $"<size=75%><i>Message from {Main.PlayerNames[sender.PlayerId]}</size></i>";
+                    var subargs = args[new Range(1, args.Length)];
+                    var saymsg = "";
+                    foreach (var arg in subargs)
+                    {
+                        saymsg += arg;
+                        saymsg += " ";
+                    }
+                    foreach (var player in PlayerControl.AllPlayerControls)
+                    {
+                        player.SendChatMessage(saymsg, title: saystr);
+                    }
+                }
                 break;
             case "/m":
                 if (Main.CustomRoles.ContainsKey(sender.PlayerId)) sender.SendChatMessage(Main.CustomRoles[sender.PlayerId].LongDescription, Main.CustomRoles[sender.PlayerId].RoleName);

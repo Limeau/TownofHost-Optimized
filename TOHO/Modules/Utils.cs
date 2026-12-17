@@ -90,6 +90,10 @@ public static class Utils
                 return false;
         }
     }
+
+    public static bool IsPlayerModerator(this PlayerControl player) => false;
+    public static bool IsPlayerVip(this PlayerControl player) => false;
+    public static bool IsPlayerDeveloper(this PlayerControl player) => false;
     
     public static int GetImpostorCount()
     {
