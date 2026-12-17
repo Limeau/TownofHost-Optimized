@@ -35,7 +35,7 @@ public static class Options
     public static BooleanOptionItem ApplyBanList; //x
     public static BooleanOptionItem ApplyModeratorList; //x
     public static BooleanOptionItem AllowSayCommand;
-    public static BooleanOptionItem AllowStartCommand; //x
+    public static BooleanOptionItem AllowStartCommand;
     public static BooleanOptionItem AutoPlayAgain;
     public static BooleanOptionItem NoGameEnd;
     public static NumberOptionItem WaitAutoStart;

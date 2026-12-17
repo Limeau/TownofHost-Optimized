@@ -187,6 +187,12 @@ public static class ChatCommands
                     }
                 }
                 break;
+            case "/start":
+                if (Options.AllowStartCommand.Value && (sender.IsPlayerModerator() || sender.AmOwner))
+                {
+                    GameStartManagerPatch.startButton.ReceiveClickDown();
+                }
+                break;
             case "/m":
                 if (Main.CustomRoles.ContainsKey(sender.PlayerId)) sender.SendChatMessage(Main.CustomRoles[sender.PlayerId].LongDescription, Main.CustomRoles[sender.PlayerId].RoleName);
                 else sender.SendChatMessage("You do not have a custom role assigned.");
