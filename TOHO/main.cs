@@ -120,5 +120,6 @@ public class Main : BasePlugin
         ModifierPkg.SetupCustomRoles();
         AdvancedPkg.SetupCustomRoles();
         ModernPkg.SetupCustomRoles();
+        CommunityRequests.SetupCustomRoles();
     }
 }
