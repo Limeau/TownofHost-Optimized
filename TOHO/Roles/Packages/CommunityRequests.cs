@@ -13,7 +13,7 @@ public static class CommunityRequests
     public static NumberOptionItem ConstableAbilityUses;
     public static void SetupCustomRoles()
     {
-        var constable = new CustomRoles("Limeau.Constable", "Constable", "", "", "", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
+        var constable = new CustomRoles("Limeau.Constable", "Constable", "Call extra meetings!", "The Constable can vote for themselves to immediately start another meeting after the original one. They can only do this so many times per game.", "#16AAFA", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
         ConstableAbilityUses = new NumberOptionItem("Limeau.Constable.AbilityUses", "Ability Uses", OptionTabs.RoleSetting, 3f, 1f, 7f, 1f);
         constable.SetupAdvancedNumberOption(ConstableAbilityUses);
         constable.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
