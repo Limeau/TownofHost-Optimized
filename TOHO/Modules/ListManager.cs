@@ -15,10 +15,6 @@ public static class ListManager
     public static List<string> ModList = [];
     public static List<string> BanList = [];
     public static readonly string LISTS_PATH = Path.Combine(Main.TohoData, "VipModBanLists");
-    public static void LoadLists()
-    {
-        Directory.CreateDirectory(LISTS_PATH);
-    }
     public static void Save()
     {
         File.WriteAllText(Path.Combine(LISTS_PATH, "VipList.json"), JsonSerializer.Serialize(VipList));
@@ -28,6 +24,7 @@ public static class ListManager
     }
     public static void Load()
     {
+        Directory.CreateDirectory(LISTS_PATH);
         VipList = OptionSaver.LoadFile<List<string>>(Path.Combine(LISTS_PATH, "VipList.json"));
         ModList = OptionSaver.LoadFile<List<string>>(Path.Combine(LISTS_PATH, "ModList.json"));
         BanList = OptionSaver.LoadFile<List<string>>(Path.Combine(LISTS_PATH, "BanList.json"));
