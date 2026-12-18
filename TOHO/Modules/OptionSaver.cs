@@ -36,7 +36,7 @@ public static class OptionSaver
         StringValues = LoadFile<Dictionary<string, int>>(Path.Combine(Folder, "strings.json"));
     }
 
-    private static T LoadFile<T>(string fileName) where T : new()
+    public static T LoadFile<T>(string fileName) where T : new()
     {
         string path = Path.Combine(Folder, fileName);
 
