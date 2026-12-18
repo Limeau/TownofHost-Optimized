@@ -58,7 +58,7 @@ public class Main : BasePlugin
         if (!Directory.Exists(TohoData)) Directory.CreateDirectory(TohoData);
 
         OptionSaver.Load();
-        
+        ListManager.Load();
         SetupCustomRoles();
         Options.InitModSettings();
 

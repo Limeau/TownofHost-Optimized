@@ -6,6 +6,7 @@ using HarmonyLib;
 using Hazel;
 using InnerNet;
 using TOHO;
+using TOHO.Modules;
 
 [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.HandleRpc))]
 internal class RPCHandlerPatch
@@ -125,6 +126,40 @@ public static class ChatCommands
                     }
                     PlayerControl.LocalPlayer.RpcSetColor(color);
                     sender.SendChatMessage("Your color was successfully set.");
+                }
+                break;
+            case "/ban":
+                if (sender.AmOwner || sender.IsPlayerModerator())
+                {
+                    if (int.TryParse(args[1], out int playerId))
+                    {
+                        var player = Utils.GetPlayerById(playerId);
+                        ListManager.BanList.Add(player.FriendCode);
+                        ListManager.Save();
+                        AmongUsClient.Instance.KickPlayer(player.Data.OwnerId, true);
+                    }
+                }
+                break;
+            case "/addvip":
+                if (sender.AmOwner)
+                {
+                    if (int.TryParse(args[1], out int playerId))
+                    {
+                        var player = Utils.GetPlayerById(playerId);
+                        ListManager.VipList.Add(player.FriendCode);
+                        ListManager.Save();
+                    }
+                }
+                break;
+            case "/addmod":
+                if (sender.AmOwner)
+                {
+                    if (int.TryParse(args[1], out int playerId))
+                    {
+                        var player = Utils.GetPlayerById(playerId);
+                        ListManager.ModList.Add(player.FriendCode);
+                        ListManager.Save();
+                    }
                 }
                 break;
             case "/kcount":

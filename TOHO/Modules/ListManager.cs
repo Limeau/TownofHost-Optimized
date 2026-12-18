@@ -11,8 +11,8 @@ namespace TOHO.Modules;
 
 public static class ListManager
 {
-    public static Dictionary<string, string> VipList = [];
-    public static Dictionary<string, string> ModList = [];
+    public static List<string> VipList = [];
+    public static List<string> ModList = [];
     public static List<string> BanList = [];
     public static readonly string LISTS_PATH = Path.Combine(Main.TohoData, "VipModBanLists");
     public static void LoadLists()
@@ -28,8 +28,8 @@ public static class ListManager
     }
     public static void Load()
     {
-        VipList = OptionSaver.LoadFile<Dictionary<string, string>>(Path.Combine(LISTS_PATH, "VipList.json"));
-        ModList = OptionSaver.LoadFile<Dictionary<string, string>>(Path.Combine(LISTS_PATH, "ModList.json"));
+        VipList = OptionSaver.LoadFile<List<string>>(Path.Combine(LISTS_PATH, "VipList.json"));
+        ModList = OptionSaver.LoadFile<List<string>>(Path.Combine(LISTS_PATH, "ModList.json"));
         BanList = OptionSaver.LoadFile<List<string>>(Path.Combine(LISTS_PATH, "BanList.json"));
     }
 }

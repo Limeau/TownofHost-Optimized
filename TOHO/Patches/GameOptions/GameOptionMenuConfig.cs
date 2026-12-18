@@ -31,9 +31,9 @@ public static class Options
     public static BooleanOptionItem GradientTagsOpt;
     public static BooleanOptionItem EnableKcount;
     public static BooleanOptionItem KickPlayerFriendCodeInvalid;
-    public static BooleanOptionItem ApplyVipList; //x
-    public static BooleanOptionItem ApplyBanList; //x
-    public static BooleanOptionItem ApplyModeratorList; //x
+    public static BooleanOptionItem ApplyVipList;
+    public static BooleanOptionItem ApplyBanList;
+    public static BooleanOptionItem ApplyModeratorList;
     public static BooleanOptionItem AllowSayCommand;
     public static BooleanOptionItem AllowStartCommand;
     public static BooleanOptionItem AutoPlayAgain;
