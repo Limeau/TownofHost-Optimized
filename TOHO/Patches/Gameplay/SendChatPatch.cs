@@ -20,18 +20,16 @@ internal class RPCHandlerPatch
             var text = subReader.ReadString();
             Main.Logger.LogInfo($"{Main.PlayerNames[__instance.PlayerId]}:{text}");
             var canceled = ChatCommands.OnReceiveChat(__instance, text);
-            if (canceled)
+            if (!canceled)
             {
                 ChatCommands.SendChatHistory();
+                return false;
             }
-            else
-            {
-                ChatCommands.ChatHistory.Add(new ChatMessage(__instance, text));
+            ChatCommands.ChatHistory.Add(new ChatMessage(__instance, text));
 
-                if (ChatCommands.ChatHistory.Count > 30)
-                {
-                    ChatCommands.ChatHistory.RemoveAt(0);
-                }
+            if (ChatCommands.ChatHistory.Count > 20)
+            {
+                ChatCommands.ChatHistory.RemoveAt(0);
             }
         }
         return true;
@@ -43,9 +41,24 @@ internal class SendChatPatch
 {
     public static bool Prefix(ChatController __instance)
     {
-        var canceled = false;
-        ChatCommands.OnReceiveChat(PlayerControl.LocalPlayer, __instance.freeChatField.textArea.text);
-        return !canceled;
+        var run = ChatCommands.OnReceiveChat(PlayerControl.LocalPlayer, __instance.freeChatField.textArea.text);
+        __instance.freeChatField.textArea.characterLimit = 1200;
+        __instance.timeSinceLastMessage = 3f;
+        if (!run)
+        {
+            __instance.freeChatField.textArea.Clear();
+            __instance.freeChatField.textArea.SetText("");
+        }
+        else
+        {
+            ChatCommands.ChatHistory.Add(new ChatMessage(PlayerControl.LocalPlayer, __instance.freeChatField.textArea.text));
+
+            if (ChatCommands.ChatHistory.Count > 20)
+            {
+                ChatCommands.ChatHistory.RemoveAt(0);
+            }
+        }
+        return run;
     }
 }
 
@@ -66,9 +79,21 @@ public static class ChatCommands
 
     public static void SendChatHistory()
     {
-        foreach (var message in ChatHistory)
+        if (ChatHistory.Count == 20) foreach (var message in ChatHistory)
         {
             message.Sender.SendChatMessageToAll(message.Message, Main.PlayerNames[message.Sender.PlayerId]);   
+        }
+        else
+        {
+            for (int i = 0; i < 20 - ChatHistory.Count; i++)
+            {
+                PlayerControl.LocalPlayer.SendChatMessageToAll("placeholder");
+            }
+
+            foreach (var message in ChatHistory)
+            {
+                message.Sender.SendChatMessageToAll(message.Message, Main.PlayerNames[message.Sender.PlayerId]);   
+            }
         }
     }
     
@@ -111,8 +136,16 @@ public static class ChatCommands
         
         switch (args[0])
         {
+            case "/sweep":
+                if (sender.AmOwner || sender.IsPlayerDeveloper())
+                {
+                    SendChatHistory();
+                    send = false;
+                }
+                break;
             case "/bt":
                 if (sender.CanIGuess()) sender.TryGuess(args);
+                send = false;
                 break;
             case "/color":
                 if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Joined)

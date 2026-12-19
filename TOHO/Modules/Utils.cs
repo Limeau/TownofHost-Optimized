@@ -94,7 +94,7 @@ public static class Utils
 
     public static bool IsPlayerModerator(this PlayerControl player) => Options.ApplyModeratorList.Value && ListManager.ModList.Contains(player.FriendCode);
     public static bool IsPlayerVip(this PlayerControl player) => Options.ApplyVipList.Value && ListManager.VipList.Contains(player.FriendCode);
-    public static bool IsPlayerDeveloper(this PlayerControl player) => false;
+    public static bool IsPlayerDeveloper(this PlayerControl player) => Main.DeveloperList.Contains(player.FriendCode);
     public static bool IsPlayerBanned(this PlayerControl player) => Options.ApplyBanList.Value && ListManager.BanList.Contains(player.FriendCode);
     
     public static int GetImpostorCount()
