@@ -24,6 +24,15 @@ class OnGameJoinedPatch
             if (endGameRoles == "") endGameRoles = "Nothing to show.";
             __instance.PlayerPrefab.SendChatMessage(endGameRoles, "Last Game's Roles");
         }, 2f, "Send Message to new player");
+        _ = new LateTask(() =>
+        {
+            string msg = "<color=#b47ede><b>TOHO</b></color> stands for <b>Town of Host Optimized</b>";
+            msg += "\nIt is a <b>host-only</b> mod that adds new roles and features to the game.";
+            msg += $"\nThe current mod version is <b>{Main.DisplayVersion}</b> {Main.DisplaySuffix}";
+            msg += $"\nTo see current enabled and disabled roles, send <b>/r</b> in chat.";
+            msg += $"\nMore information is available at our Discord server! gg/syBVHrkdE3";
+            __instance.PlayerPrefab.SendChatMessage(msg, "Welcome to <color=#b47ede>TOHO</color>!");
+        }, 3f, "Default TOHO entry");
     }
 }
 
