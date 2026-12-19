@@ -48,6 +48,8 @@ class CheckTaskCompletionPatch
 [HarmonyPatch(typeof(LogicGameFlowNormal), nameof(LogicGameFlowNormal.CheckEndCriteria))]
 class GameEndCheckerForNormal
 {
+    public static string WinnerSummary;
+    public static string LoserSummary;
     public static Custom_Team WinnerTeam;
     public static PlayerControl MainNeutralWinner;
     public static List<string> Results = [];
@@ -97,6 +99,8 @@ class GameEndCheckerForNormal
         
         IsGameEnd = false;
 
+        Winners.Clear();
+        
         if (crewWin)
         {
             WinnerTeam = Custom_Team.Crewmate;
@@ -185,6 +189,14 @@ class GameEndCheckerForNormal
                 Main.GhostRoles[player.PlayerId] = Main.AllRoles["Crewmate Ghost"];
                 player.MurderPlayer(player);
             }
+        }
+
+        WinnerSummary = "<b><color=#00ff00>Winners:</color></b>";
+        LoserSummary = "<b><color=#ff0000>Losers:</color></b>";
+        foreach (var player in PlayerControl.AllPlayerControls)
+        {
+            if (GameEndCheckerForNormal.Winners.Contains(player)) WinnerSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
+            else LoserSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
         }
 
         Main.PlayerNames.Clear();
