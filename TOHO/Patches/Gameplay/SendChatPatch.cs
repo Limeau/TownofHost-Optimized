@@ -196,6 +196,7 @@ public static class ChatCommands
                 }
                 break;
             case "/kcount":
+            case "/kc":
                 if (Options.EnableKcount.Value && AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started)
                 {
                     var numImps = 0;
