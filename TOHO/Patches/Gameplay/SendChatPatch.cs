@@ -43,13 +43,7 @@ internal class SendChatPatch
     {
         var run = ChatCommands.OnReceiveChat(PlayerControl.LocalPlayer, __instance.freeChatField.textArea.text);
         __instance.freeChatField.textArea.characterLimit = 1200;
-        __instance.timeSinceLastMessage = 3f;
-        if (!run)
-        {
-            __instance.freeChatField.textArea.Clear();
-            __instance.freeChatField.textArea.SetText("");
-        }
-        else
+        if (run)
         {
             ChatCommands.ChatHistory.Add(new ChatMessage(PlayerControl.LocalPlayer, __instance.freeChatField.textArea.text));
 
@@ -57,8 +51,11 @@ internal class SendChatPatch
             {
                 ChatCommands.ChatHistory.RemoveAt(0);
             }
+            PlayerControl.LocalPlayer.SendChatMessageToAll(__instance.freeChatField.textArea.text, Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]);
         }
-        return run;
+        __instance.timeSinceLastMessage = 3f;
+        __instance.freeChatField.textArea.SetText("");
+        return false;
     }
 }
 
