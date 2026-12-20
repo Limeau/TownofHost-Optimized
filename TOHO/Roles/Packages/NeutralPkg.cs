@@ -150,6 +150,10 @@ public static class NeutralPkg
         {
             a.SetNameWithRole(toAll: true);
         }));
+        workaholic.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            a.SetNameWithRole(toAll: true);
+        }));
 
         var arsonist = new CustomRoles("Limeau.Arsonist", "Arsonist", "Light everyone on fire!", "The Arsonist can use the kill button to douse a player. All doused players will die after the Arsonist presses the Vanish button.", "#c96416", RoleTypes.Phantom, RoleCategories.NeutralKilling);
         arsonist.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
