@@ -49,8 +49,8 @@ class PlayerControlCheckNamePatch
             if (__instance.AmOwner)
             {
                 var ht = "";
-                if (__instance.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size>\n";
-                ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size>\n<color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
+                if (__instance.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+                ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
                 if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", new Color32(180, 126, 222, byte.MaxValue), new Color32(255, 255, 255, byte.MaxValue))}</size>\n{Utils.GradientColorText(Main.PlayerNames[__instance.PlayerId], __instance.CurrentOutfit.ColorId)}";
                 if (playerName != ht) __instance.RpcSetName(ht);
             }
@@ -58,15 +58,15 @@ class PlayerControlCheckNamePatch
             else if (__instance.IsPlayerModerator())
             {
                 var mt = "";
-                if (__instance.IsPlayerDeveloper()) mt += "<size=75%><color=#ff0000>Developer</color></size>\n";
-                mt += $"<size=75%><color=#00ffff>Moderator</color></size>\n<color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
+                if (__instance.IsPlayerDeveloper()) mt += "<size=75%><color=#ff0000>Developer</color></size> - ";
+                mt += $"<size=75%><color=#00ffff>Moderator</color></size> - <color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
                 if (playerName != mt) __instance.RpcSetName(mt);
             }
             else if (__instance.IsPlayerVip())
             {
                 var vt = "";
-                if (__instance.IsPlayerDeveloper()) vt += "<size=75%><color=#ff0000>Developer</color></size>\n";
-                vt += $"<size=75%><color=#ffff00>VIP</color></size>\n<color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
+                if (__instance.IsPlayerDeveloper()) vt += "<size=75%><color=#ff0000>Developer</color></size> - ";
+                vt += $"<size=75%><color=#ffff00>VIP</color></size> - <color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
                 if (playerName != vt) __instance.RpcSetName(vt);
             }
         }
