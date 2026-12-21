@@ -3,14 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
 using Hazel;
+using JetBrains.Annotations;
 using TOHO;
 using UnityEngine.Events;
 
 public static class CommunityRequests
 {
+    public static List<PlayerControl> Glitched = [];
     public static float ConstableUsesLeft;
     public static bool ConstableActive;
     public static NumberOptionItem ConstableAbilityUses;
+    public static NumberOptionItem GlitchDuration;
     public static void SetupCustomRoles()
     {
         var constable = new CustomRoles("Limeau.Constable", "Constable", "Call extra meetings!", "The Constable can vote for themselves to immediately start another meeting after the original one. They can only do this so many times per game.", "#16AAFA", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
@@ -38,5 +41,32 @@ public static class CommunityRequests
                 ConstableActive = false;
             }
         }));
+        
+        var glitch = new CustomRoles("Limeau.Glitch", "Glitch", "Prevent players from calling a meeting!", "The Glitch can shapeshift into someone to temporarily prevent them from calling any meetings.", "#00ff00", RoleTypes.Shapeshifter, RoleCategories.NeutralKilling);
+        GlitchDuration = new NumberOptionItem("Limeau.Glitch.Duration", "Glitch Duration", OptionTabs.RoleSetting, 10f, 5f, 20f, 1f);
+        glitch.SetupAdvancedNumberOption(GlitchDuration);
+        glitch.AddOnShapeshift((UnityAction<PlayerControl, PlayerControl>)((PlayerControl ss, PlayerControl target) =>
+        {
+            if (!Glitched.Contains(target))
+            {
+                Glitched.Add(target);
+                _ = new LateTask(() =>
+                {
+                    Glitched.Remove(target);
+                }, GlitchDuration.Value, "Remove Glitch");
+            }
+        }), isTarget: true, allow: false);
+        glitch.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            Glitched.Clear();
+        }));
+        glitch.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            if (!Glitched.Contains(player)) player.RpcStartMeeting(null);
+        }), allow: false);
+        glitch.AddOnReportDeadBody((UnityAction<PlayerControl, PlayerControl>)((PlayerControl player, PlayerControl info) =>
+        {
+            if (!Glitched.Contains(player)) player.RpcStartMeeting(info.Data);
+        }), allow: false);
     }
 }
