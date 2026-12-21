@@ -38,10 +38,24 @@ public static class NeutralPkg
                 foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName != "Executioner")) rand.Add(player);
                 var rng = new Random();
                 ExeTarget = rand[rng.Next(rand.Count)];
-                string s = Main.PlayerNames[ExeTarget.PlayerId];
-                s += " <color=#818d91>♦</color>";
-                a.RpcSetNameSpecific(ExeTarget, s);
             }
+            string s = Main.PlayerNames[ExeTarget.PlayerId];
+            s += " <color=#818d91>♦</color>";
+            a.RpcSetNameSpecific(ExeTarget, s);
+        }));
+        executioner.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            if (ExeTarget == null || ExeTarget.Data.IsDead)
+            {
+                a.RpcSetNameSpecific(ExeTarget, Main.PlayerNames[ExeTarget.PlayerId]);
+                List<PlayerControl> rand = [];
+                foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName != "Executioner")) rand.Add(player);
+                var rng = new Random();
+                ExeTarget = rand[rng.Next(rand.Count)];
+            }
+            string s = Main.PlayerNames[ExeTarget.PlayerId];
+            s += " <color=#818d91>♦</color>";
+            a.RpcSetNameSpecific(ExeTarget, s);
         }));
         executioner.AddOnEject((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
@@ -60,6 +74,12 @@ public static class NeutralPkg
             foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName != "Lawyer")) rand.Add(player);
             var rng = new Random();
             LawyerTarget = rand[rng.Next(rand.Count)];
+            string s = Main.PlayerNames[LawyerTarget.PlayerId];
+            s += " <color=#58a388>♦</color>";
+            a.RpcSetNameSpecific(LawyerTarget, s);
+        }));
+        lawyer.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
             string s = Main.PlayerNames[LawyerTarget.PlayerId];
             s += " <color=#58a388>♦</color>";
             a.RpcSetNameSpecific(LawyerTarget, s);
