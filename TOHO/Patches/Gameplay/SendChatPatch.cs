@@ -7,6 +7,7 @@ using Hazel;
 using InnerNet;
 using TOHO;
 using TOHO.Modules;
+using TOHO.Patches;
 
 [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.HandleRpc))]
 internal class RPCHandlerPatch
@@ -177,6 +178,8 @@ public static class ChatCommands
                     {
                         var player = Utils.GetPlayerById(playerId);
                         ListManager.VipList.Add(player.FriendCode);
+                        var n = Main.PlayerNames[player.PlayerId];
+                        PlayerControlCheckNamePatch.Postfix(player, ref n);
                         ListManager.Save();
                     }
                 }
@@ -188,6 +191,8 @@ public static class ChatCommands
                     {
                         var player = Utils.GetPlayerById(playerId);
                         ListManager.ModList.Add(player.FriendCode);
+                        var n = Main.PlayerNames[player.PlayerId];
+                        PlayerControlCheckNamePatch.Postfix(player, ref n);
                         ListManager.Save();
                     }
                 }
