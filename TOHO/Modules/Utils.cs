@@ -96,6 +96,13 @@ public static class Utils
     public static bool IsPlayerVip(this PlayerControl player) => Options.ApplyVipList.Value && ListManager.VipList.Contains(player.FriendCode);
     public static bool IsPlayerDeveloper(this PlayerControl player) => Main.DeveloperList.Contains(player.FriendCode);
     public static bool IsPlayerBanned(this PlayerControl player) => Options.ApplyBanList.Value && ListManager.BanList.Contains(player.FriendCode);
+
+    public static bool CanViewRole(PlayerControl seer, PlayerControl target)
+    {
+        if (seer.IsPlayerImpostor() && target.IsPlayerImpostor()) return true;
+        if (seer.IsPlayerCoven() && target.IsPlayerCoven()) return true;
+        return false;
+    }
     
     public static int GetImpostorCount()
     {
