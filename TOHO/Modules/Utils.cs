@@ -250,6 +250,20 @@ public static class Utils
         else seer.RpcSetNameSpecific(player, s);
     }
     
+    public static IEnumerable<T> Shuffle<T>(this IEnumerable<T> collection)
+    {
+        var random = new Random();
+        var list = collection.ToList();
+        int n = list.Count;
+        while (n > 1)
+        {
+            n--;
+            int k = random.Next(n + 1);
+            (list[n], list[k]) = (list[k], list[n]);
+        }
+        return list;
+    }
+    
     public static Dictionary<string, Sprite> CachedSprites = [];
     public static Sprite LoadSprite(string path, float pixelsPerUnit = 1f)
     {

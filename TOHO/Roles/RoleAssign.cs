@@ -181,6 +181,8 @@ public static class ModifierAssign
             var role = kvp.Value;
             Modifiers.Add(role);
         }
+
+        Modifiers.Shuffle();
         
         var srandom = new Random();
         Dictionary<PlayerControl, int> active = [];
@@ -194,7 +196,7 @@ public static class ModifierAssign
 
         foreach (var modifier in Modifiers)
         {
-            var r = srandom.Next(active.Count);
+            var r = srandom.Next(activeL.Count);
             var pc = activeL[r];
 
             active[pc] += 1;
