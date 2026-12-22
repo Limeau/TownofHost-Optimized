@@ -1134,7 +1134,7 @@ public static class Utils
             case 17:
                 return Utils.ColorToHex(new Color32(236, 117, 120, byte.MaxValue));
         }
-        return string.Empty; 
+        return "#ffffff"; 
     }
 }
 
