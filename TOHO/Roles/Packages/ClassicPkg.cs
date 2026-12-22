@@ -160,10 +160,9 @@ public static class ClassicPkg
             "When the Bait is killed, the killer will instantly self report.", "#00ffff", RoleTypes.Crewmate, RoleCategories.Modifier);
         bait.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl reporter, PlayerControl target) =>
         {
-            Main.Logger.LogInfo("lol");
             _ = new LateTask(() =>
             {
-                reporter.CmdReportDeadBody(target.Data);
+                if (target.Data.IsDead) reporter.CmdReportDeadBody(target.Data);
             }, 1f, "Bait Self Report");
         }), isTarget: true);
         
