@@ -957,7 +957,9 @@ public static class Utils
         if (text.Length > 1000)
         {
             var msg = text.Substring(0, 1000);
-            var excess = text.Substring(1000);
+            int lastSpace = msg.LastIndexOf(' ');
+            msg = msg.Substring(0, lastSpace);
+            var excess = text.Substring(lastSpace);
 
             sendTo.RpcSendChatMessage(msg, title);
             sendTo.SendChatMessage(excess, title);
