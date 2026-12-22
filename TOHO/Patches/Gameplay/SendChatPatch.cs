@@ -275,26 +275,22 @@ public static class ChatCommands
                 bool dbfirst = true;
                 foreach (var role in Main.AllRoles)
                 {
-                    if (args.Length <= 1)
-                    {
-                        if (role.Value.Enabled)
-                        {
-                            if (!enfirst) en += ", ";
-                            else enfirst = false;
-                            en += $"<b><color={role.Value.RoleColor}>{role.Value.RoleName}</color></b>";
-                        }
-                        else
-                        {
-                            if (!dbfirst) db += ", ";
-                            else dbfirst = false;
-                            db += $"<i>{role.Value.RoleName}</i>";
-                        }
-                    }
-                    
-                    else if (args[1].ToLower() == role.Key.ToLower())
+                    if (args[1].ToLower() == role.Key.ToLower())
                     {
                         sender.SendChatMessage(role.Value.LongDescription, role.Key);
                         break;
+                    }
+                    if (role.Value.Enabled)
+                    {
+                        if (!enfirst) en += ", ";
+                        else enfirst = false;
+                        en += $"<b><color={role.Value.RoleColor}>{role.Value.RoleName}</color></b>";
+                    }
+                    else
+                    {
+                        if (!dbfirst) db += ", ";
+                        else dbfirst = false;
+                        db += $"<i>{role.Value.RoleName}</i>";
                     }
                 }
 
@@ -302,8 +298,8 @@ public static class ChatCommands
                 
                 if (en.Length > 0)
                 {
-                    sender.SendChatMessage(en, "<color=#00ff00>Enabled Roles</color>");
-                    sender.SendChatMessage(db, "<color=#ff0000>Disabled Roles</color>");
+                    if (args[1].ToLower() == "d" || args[1].ToLower() == "disabled") sender.SendChatMessage(db, "<color=#ff0000>Disabled Roles</color>");
+                    else sender.SendChatMessage(en, "<color=#00ff00>Enabled Roles</color>");
                 }
                 
                 break;
