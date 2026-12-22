@@ -12,7 +12,13 @@ class MeetingHudStartPatch
     {
         foreach (var player in PlayerControl.AllPlayerControls)
         {
-            if (player.OwnerId != AmongUsClient.Instance.HostId) player.SetNameWithRole();
+            player.SetNameWithRole();
+            foreach (var player2 in PlayerControl.AllPlayerControls)
+            {
+                if (player == player2) continue;
+                if (Utils.CanViewRole(player, player2)) player.SetNameWithRole(player2);
+                else player.RpcSetNameSpecific(player2, Main.PlayerNames[player2.PlayerId]); 
+            }
         }
     }
 }

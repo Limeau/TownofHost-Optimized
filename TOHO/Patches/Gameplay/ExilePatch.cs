@@ -53,13 +53,12 @@ class ExileControllerWrapUpPatch
             {
                 if (player == pc) player.GetCustomRole().OnEjectAsTarget(pc);
                 player.GetCustomRole().OnEjectAsSpect(pc);
-
                 player.SetNameWithRole();
                 foreach (var player2 in PlayerControl.AllPlayerControls)
                 {
+                    if (player == player2) continue;
                     if (Utils.CanViewRole(player, player2)) player.SetNameWithRole(player2);
                     else player.RpcSetNameSpecific(player2, Main.PlayerNames[player2.PlayerId]);
-                    if (player == player2) continue;
                 }
             }
             ReportDeadBodyPatch.UnreportableBodies.Clear();
