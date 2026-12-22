@@ -72,6 +72,5 @@ class ExileControllerWrapUpPatch
                 }
             }, 1f, "After Meeting");
         }
-        
     }
 }

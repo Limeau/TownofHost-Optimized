@@ -51,7 +51,7 @@ class PlayerControlCheckNamePatch
                 var ht = "";
                 if (__instance.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
                 ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
-                if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", new Color32(180, 126, 222, byte.MaxValue), new Color32(255, 255, 255, byte.MaxValue))}</size>\n{Utils.GradientColorText(Main.PlayerNames[__instance.PlayerId], __instance.CurrentOutfit.ColorId)}";
+                if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", new Color32(180, 126, 222, byte.MaxValue), new Color32(255, 255, 255, byte.MaxValue))}</size> - {Utils.GradientColorText(Main.PlayerNames[__instance.PlayerId], __instance.CurrentOutfit.ColorId)}";
                 if (playerName != ht) __instance.RpcSetName(ht);
             }
             else if (__instance.IsPlayerBanned()) AmongUsClient.Instance.KickPlayer(__instance.Data.OwnerId, true);

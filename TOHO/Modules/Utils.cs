@@ -198,7 +198,6 @@ public static class Utils
 
             h += $"<color={role.RoleColor}>";
             h += Main.PlayerNames[player.PlayerId];
-            h += "\n";
             h += "<size=70%>";
             h += role.RoleName;
             h += "</color>";
@@ -220,7 +219,6 @@ public static class Utils
             
         s += $"<color={role.RoleColor}>";
         s += Main.PlayerNames[player.PlayerId];
-        s += "\n";
         s += "<size=70%>";
         s += role.RoleName;
         s += "</color>";
