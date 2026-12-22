@@ -155,7 +155,7 @@ public static class ChatCommands
                         sender.SendChatMessage("Could not set your color");
                         break;
                     }
-                    PlayerControl.LocalPlayer.RpcSetColor(color);
+                    sender.RpcSetColor(color);
                     sender.SendChatMessage("Your color was successfully set.");
                 }
                 break;
