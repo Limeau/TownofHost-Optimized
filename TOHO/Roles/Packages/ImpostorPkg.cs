@@ -148,7 +148,7 @@ public static class ImpostorPkg
             WitchCurseList.Clear();
         }));
         
-        var detonator = new CustomRoles("Limeau.Detonator", "Detonator", "Use a player as a Bomb to set off!", "Using your kill button, you can mark a player. Using your Vanish button, you can set the marked player off as a bomb. Everyone near the marked player will die. You cannot kill normally.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
+        var detonator = new CustomRoles("Limeau.Detonator", "Detonator", "Use a player as a Bomb to set off!", "Using your kill button, you can mark a player. Using your Vanish button, you can set the marked player off as a bomb. Everyone near the marked player will die. You cannot kill normally.", "#ff1919", RoleTypes.Phantom, RoleCategories.ImpostorKilling);
         DetonatorBombRange = new NumberOptionItem("Limeau.Detonator.BombRange", "Explosion Radius", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
         detonator.SetupAdvancedNumberOption(DetonatorBombRange);
         detonator.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
