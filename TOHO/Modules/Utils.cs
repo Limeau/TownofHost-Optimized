@@ -195,13 +195,15 @@ public static class Utils
                 return;
             }   
             var h = "";
-
+            
             h += $"<color={role.RoleColor}>";
-            h += Main.PlayerNames[player.PlayerId];
             h += "<size=70%>";
             h += role.RoleName;
             h += "</color>";
             h += k;
+            h += "</size>";
+            h += " ";
+            h += Main.PlayerNames[player.PlayerId];
             
             player.cosmetics.nameText.text = h;
             return;
@@ -218,11 +220,13 @@ public static class Utils
         var s = "";
             
         s += $"<color={role.RoleColor}>";
-        s += Main.PlayerNames[player.PlayerId];
         s += "<size=70%>";
         s += role.RoleName;
         s += "</color>";
         s += k;
+        s += "</size>";
+        s += " ";
+        s += Main.PlayerNames[player.PlayerId];
         
         if (toAll) player.RpcSetNameToAll(s);
         else if (player == seer)
