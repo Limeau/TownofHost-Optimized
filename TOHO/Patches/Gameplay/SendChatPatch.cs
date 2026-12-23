@@ -159,6 +159,23 @@ public static class ChatCommands
                     sender.SendChatMessage("Your color was successfully set.");
                 }
                 break;
+            case "/rn":
+            case "/rename":
+            case "/name":
+                if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Joined)
+                {
+                    var subArgs = message.Substring(args[0].Length + 1);
+                    if (subArgs == "")
+                    {
+                        sender.SendChatMessage("Could not set your name");
+                        break;
+                    }
+                    Main.PlayerNames[sender.PlayerId] = subArgs;
+                    string n = "";
+                    PlayerControlCheckNamePatch.Postfix(sender, ref n);
+                    sender.SendChatMessage("Your name was successfully set.");
+                }
+                break;
             case "/ban":
                 if (sender.AmOwner || sender.IsPlayerModerator())
                 {
