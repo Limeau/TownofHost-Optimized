@@ -152,6 +152,14 @@ public static class Utils
         sender.RpcSetName(target, name, seer);
         sender.SendMessage();
     }
+    public static bool GetKeysDown(params KeyCode[] keys)
+    {
+        if (keys.Any(Input.GetKeyDown) && keys.All(Input.GetKey))
+        {
+            return true;
+        }
+        return false;
+    }
     public static void RpcSetNameToAll(this PlayerControl player, string name)
     {
         var sender = new CustomRpcSender("RpcSetName", SendOption.Reliable, false);
