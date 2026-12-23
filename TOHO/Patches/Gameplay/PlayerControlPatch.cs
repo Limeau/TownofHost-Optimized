@@ -38,9 +38,12 @@ class CheckMurderPatch
             }
         }
 
-        if (c) Main.RealKillers[target.PlayerId] = __instance.PlayerId;
-        
-        return c;
+        if (c)
+        {
+            Main.RealKillers[target.PlayerId] = __instance.PlayerId;
+            __instance.MurderPlayer(target);
+        }
+        return false;
     }
 }
 [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CheckProtect))]
