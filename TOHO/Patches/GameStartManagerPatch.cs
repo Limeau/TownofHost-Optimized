@@ -24,10 +24,12 @@ public static class GameStartManagerPatch
         MainMenuManagerStartPatch.SetButtonColor(__instance.HostViewButton);
 
         var cancelButton = Object.Instantiate(__instance.StartButton, __instance.transform);
+        var immediateButton = Object.Instantiate(__instance.StartButton, __instance.transform);
+        
         cancelButton.name = "CancelButton";
         var cancelLabel = cancelButton.buttonText;
         cancelLabel.DestroyTranslator();
-        cancelLabel.text = "";
+        cancelLabel.text = "Cancel";
         var cancelButtonInactiveRenderer = cancelButton.inactiveSprites.GetComponent<SpriteRenderer>();
         cancelButtonInactiveRenderer.color = new(0.8f, 0f, 0f, 1f);
         var cancelButtonActiveRenderer = cancelButton.activeSprites.GetComponent<SpriteRenderer>();
@@ -37,13 +39,41 @@ public static class GameStartManagerPatch
         { 
             cancelButtonInactiveShine.gameObject.SetActive(false);
         }
-
+        
         cancelButton.transform.localScale = __instance.StartButton.transform.localScale;
+        cancelButton.transform.localPosition = new Vector3(__instance.StartButton.transform.localPosition.x + 2.75f,  __instance.StartButton.transform.localPosition.y, __instance.StartButton.transform.localPosition.z);
         cancelButton.activeTextColor = cancelButton.inactiveTextColor = Color.white;
         cancelButton.OnClick = new();
         cancelButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() =>
         {
             __instance.ResetStartState();
+            cancelButton.gameObject.SetActive(false);
+            immediateButton.gameObject.SetActive(false);
+            __instance.StartButton.gameObject.SetActive(true);
+        }));
+        
+        immediateButton.name = "immediateButton";
+        var immediateLabel = immediateButton.buttonText;
+        immediateLabel.DestroyTranslator();
+        immediateLabel.text = "Start Now";
+        var immediateButtonInactiveRenderer = immediateButton.inactiveSprites.GetComponent<SpriteRenderer>();
+        immediateButtonInactiveRenderer.color = new(0f, 0.8f, 0.8f, 1f);
+        var immediateButtonActiveRenderer = immediateButton.activeSprites.GetComponent<SpriteRenderer>();
+        immediateButtonActiveRenderer.color = Color.cyan;
+        var immediateButtonInactiveShine = immediateButton.inactiveSprites.transform.Find("Shine");
+        if (immediateButtonInactiveShine)
+        { 
+            immediateButtonInactiveShine.gameObject.SetActive(false);
+        }
+
+        immediateButton.transform.localScale = __instance.StartButton.transform.localScale;
+        immediateButton.transform.localPosition = new Vector3(__instance.StartButton.transform.localPosition.x - 2.75f,  __instance.StartButton.transform.localPosition.y, __instance.StartButton.transform.localPosition.z);
+        immediateButton.activeTextColor = immediateButton.inactiveTextColor = Color.white;
+        immediateButton.OnClick = new();
+        immediateButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() =>
+        {
+            GameStartManager.Instance.countDownTimer = 0;
+            immediateButton.gameObject.SetActive(false);
             cancelButton.gameObject.SetActive(false);
             __instance.StartButton.gameObject.SetActive(true);
         }));
@@ -51,12 +81,14 @@ public static class GameStartManagerPatch
         __instance.StartButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() =>
         { 
             __instance.StartButton.gameObject.SetActive(false);
+            immediateButton.gameObject.SetActive(true);
             cancelButton.gameObject.SetActive(true);
         }));
 
         startButton = __instance.StartButton;
         
         cancelButton.gameObject.SetActive(false);
+        immediateButton.gameObject.SetActive(false);
     }
 }
 
