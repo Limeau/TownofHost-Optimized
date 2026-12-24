@@ -92,7 +92,7 @@ class GameEndCheckerForNormal
         if (impcount > (crewcount + neutralcount + covcount) && nkcount == 0 && covcount == 0) impWin = true;
         if (covcount > (crewcount + neutralcount + impcount) && nkcount == 0 && impcount == 0) covWin = true;
         if (impcount == 0 && covcount == 0 && nkcount == 0) crewWin = true;
-        if (nkcount == 1 &&  impcount == 1 && covcount == 0 && nnkcount + crewcount <= 1) nkWin = true;
+        if (nkcount == 1 && impcount == 0 && covcount == 0 && nnkcount + crewcount <= 1) nkWin = true;
         
         if (!IsGameEnd && !crewWin && !impWin && !covWin && !nkWin && count > 1) return false;
 

@@ -19,7 +19,7 @@ public static class ModernPkg
         {
             reporter.MurderPlayer(reporter);
             body.RpcRevive();
-        }), isTarget: true);        
+        }), isTarget: true, allow: false);        
         var firefighter = new CustomRoles("Limeau.Firefighter", "Firefighter", "Put out fires!", "When the Firefighter does a task, any active critical Sabotages will cease.", "#f55a33", RoleTypes.Crewmate, RoleCategories.CrewmateSupport);
         firefighter.AddOnCompleteTask((UnityAction<PlayerControl>)((PlayerControl player) =>
         {
@@ -98,7 +98,7 @@ public static class ModernPkg
             killer.SetCustomRole(revenant);
             target.MurderPlayer(killer);
             Main.RealKillers[target.PlayerId] = target.PlayerId;
-        }), isTarget: true);
+        }), isTarget: true, allow: false);
         
         var vaporizer = new CustomRoles("Limeau.Vaporizer", "Vaporizer", "Vaporize players!", "The Vaporizer can use the kill button to erase a player from a game, effectively killing them without them leaving a body.", "#16FAA2", RoleTypes.Impostor, RoleCategories.NeutralKilling);
         vaporizer.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
@@ -106,7 +106,7 @@ public static class ModernPkg
             target.Vaporize();
             killer.ResetKillCooldown();
             Main.RealKillers[target.PlayerId] = killer.PlayerId;
-        }), isKiller: true);
+        }), isKiller: true, allow: false);
 
         var radar = new CustomRoles("Limeau.Radar", "Radar", "See where the nearest person is!", "The Radar will be alerted on where the nearest player is.", "#00ff00", RoleTypes.Crewmate, RoleCategories.Modifier);
         radar.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>

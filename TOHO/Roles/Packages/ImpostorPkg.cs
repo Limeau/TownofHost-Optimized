@@ -51,7 +51,7 @@ public static class ImpostorPkg
             {
                 foreach (var death in KamikazeDeathList)
                 {
-                    kamikazePlayer.MurderPlayer(death);
+                    death.MurderPlayer(death);
                     Main.RealKillers[death.PlayerId] = kamikazePlayer.PlayerId;
                 }
             }
