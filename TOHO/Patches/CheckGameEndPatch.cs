@@ -64,11 +64,13 @@ class GameEndCheckerForNormal
         var crewWin = false;
         var impWin = false;
         var covWin = false;
+        var nkWin = false;
         var count = 0;
         var crewcount = 0;
         var impcount = 0;
         var neutralcount = 0;
         var nkcount = 0;
+        var nnkcount = 0;
         var covcount = 0;
         foreach (var player in PlayerControl.AllPlayerControls)
         {
@@ -80,17 +82,19 @@ class GameEndCheckerForNormal
                 if (player.IsPlayerNeutral())
                 {
                     if (player.GetCustomRole().Category == RoleCategories.NeutralKilling) nkcount++;
+                    else nnkcount++;
                     neutralcount++;
                 }
                 if (player.IsPlayerCoven()) covcount++;
             }
         }
 
-        if (impcount > (crewcount + neutralcount + covcount)) impWin = true;
-        if (covcount > (crewcount + neutralcount + impcount)) covWin = true;
+        if (impcount > (crewcount + neutralcount + covcount) && nkcount == 0 && covcount == 0) impWin = true;
+        if (covcount > (crewcount + neutralcount + impcount) && nkcount == 0 && impcount == 0) covWin = true;
         if (impcount == 0 && covcount == 0 && nkcount == 0) crewWin = true;
+        if (nkcount == 1 &&  impcount == 1 && covcount == 0 && nnkcount + crewcount <= 1) nkWin = true;
         
-        if (!IsGameEnd && !crewWin && !impWin && !covWin && count > 1) return false;
+        if (!IsGameEnd && !crewWin && !impWin && !covWin && !nkWin && count > 1) return false;
 
         foreach (var kvp in Main.PlayerNames)
         {
@@ -110,7 +114,7 @@ class GameEndCheckerForNormal
                 if (player.IsPlayerCrewmate()) Winners.Add(player);
             }
         }
-        if (impWin)
+        else if (impWin)
         {
             MainNeutralWinner = null;
             WinnerTeam = Custom_Team.Impostor;
@@ -119,7 +123,7 @@ class GameEndCheckerForNormal
                 if (player.IsPlayerImpostor()) Winners.Add(player);
             }
         }
-        if (covWin)
+        else if (covWin)
         {
             WinnerTeam = Custom_Team.Coven;
             MainNeutralWinner = null;
@@ -129,7 +133,20 @@ class GameEndCheckerForNormal
             }
         }
 
-        if (count == 1)
+        else if (nkWin)
+        {
+            WinnerTeam = Custom_Team.Neutral;
+            foreach (var player in PlayerControl.AllPlayerControls)
+            {
+                if (!player.Data.IsDead && player.GetCustomRole().Category == RoleCategories.NeutralKilling)
+                {
+                    MainNeutralWinner = player;
+                    Winners.Add(player);
+                }
+            }
+        }
+
+        else if (count == 1)
         {
             WinnerTeam = Custom_Team.Neutral;
             foreach (var player in PlayerControl.AllPlayerControls)
@@ -150,6 +167,8 @@ class GameEndCheckerForNormal
                 return false;
             }
         }
+        
+        Results.Clear();
 
         foreach (var player in PlayerControl.AllPlayerControls)
         {
