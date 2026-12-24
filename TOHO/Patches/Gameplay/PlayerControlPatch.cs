@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using AmongUs.GameOptions;
 using HarmonyLib;
 using Il2CppSystem.Numerics;
 
@@ -218,7 +219,6 @@ class PlayerControlPatch
     [HarmonyPrefix]
     public static bool CmdCheckVanish_Prefix(PlayerControl __instance)
     {
-        Main.Logger.LogInfo("Calling the vanish");
         var a = __instance.GetCustomRole().OnVanish(__instance);
         
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
@@ -227,8 +227,11 @@ class PlayerControlPatch
             if (!xa && a) a = false;
         }
         
-        if (__instance.AmOwner) __instance.RpcAppear(false);
-        if (!a) return false;
+        if (!a)
+        {
+            if (__instance.AmOwner) __instance.RpcSetRoleBasis(RoleTypes.Phantom);
+            return false;
+        }
 
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
@@ -242,7 +245,7 @@ class PlayerControlPatch
                 if (!xc && c) c = false;
             }
         }
-        
+        if (!c && __instance.AmOwner) __instance.RpcSetRoleBasis(RoleTypes.Phantom);
         return c;
     }
 
