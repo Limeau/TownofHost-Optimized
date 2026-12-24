@@ -128,6 +128,8 @@ public static class ChatCommands
                         break;
                     }
                     sender.RpcSetColor(color);
+                    string n = "";
+                    PlayerControlCheckNamePatch.Postfix(sender, ref n);
                     sender.SendChatMessage("Your color was successfully set.");
                 }
                 break;
