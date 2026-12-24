@@ -264,7 +264,7 @@ public static class ChatCommands
                 bool dbfirst = true;
                 foreach (var role in Main.AllRoles)
                 {
-                    if (args[1].ToLower() == role.Key.ToLower())
+                    if (args.Length > 1 && args[1].ToLower() == role.Key.ToLower())
                     {
                         sender.SendChatMessage(role.Value.LongDescription, role.Key);
                         break;
@@ -285,11 +285,8 @@ public static class ChatCommands
 
                 en.TrimEnd();
                 
-                if (en.Length > 0)
-                {
-                    if (args[1].ToLower() == "d" || args[1].ToLower() == "disabled") sender.SendChatMessage(db, "<color=#ff0000>Disabled Roles</color>");
-                    else sender.SendChatMessage(en, "<color=#00ff00>Enabled Roles</color>");
-                }
+                if (args.Length > 1 && (args[1].ToLower() == "d" || args[1].ToLower() == "disabled")) sender.SendChatMessage(db, "<color=#ff0000>Disabled Roles</color>");
+                else sender.SendChatMessage(en, "<color=#00ff00>Enabled Roles</color>");
                 
                 break;
         }
