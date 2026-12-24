@@ -15,7 +15,6 @@ public static class NeutralPkg
     public static NumberOptionItem VultureBodiesToEat;
     public static NumberOptionItem WerewolfRange;
     public static List<PlayerControl> ArsonistDoused;
-    public static PlayerControl ArsonistPc;
     public static void SetupCustomRoles()
     {
         var executioner = new CustomRoles("Limeau.Executioner", "Executioner", "Get your target ejected!", "The Executioner wins if their assigned target gets ejected during a meeting. If their target dies in another fashion, they will be assigned a new target. The target will be marked with a ♦ symbol.", "#818d91", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
@@ -180,20 +179,18 @@ public static class NeutralPkg
         {
             killer.ResetKillCooldown();
             if (!ArsonistDoused.Contains(target)) ArsonistDoused.Add(target);
-            ArsonistPc = killer;
         }), isKiller: true, allow: false);
         arsonist.AddOnVanish((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
             foreach (var burntToACrisp in ArsonistDoused)
             {
                 burntToACrisp.MurderPlayer(burntToACrisp);
-                if (ArsonistPc != null) Main.RealKillers[burntToACrisp.PlayerId] = ArsonistPc.PlayerId;
+                Main.RealKillers[burntToACrisp.PlayerId] = a.PlayerId;
             }
             ArsonistDoused.Clear();
         }), isTarget: true, allow: false);
         arsonist.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
-            ArsonistPc = null;
             ArsonistDoused.Clear();
         }));
     }

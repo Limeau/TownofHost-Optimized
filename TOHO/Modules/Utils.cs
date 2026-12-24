@@ -152,6 +152,24 @@ public static class Utils
         sender.RpcSetName(target, name, seer);
         sender.SendMessage();
     }
+    
+    public static void RpcResetAbilityCooldown(this PlayerControl player)
+    {
+        if (!AmongUsClient.Instance.AmHost) return;
+        
+        if (player.AmOwner)
+        {
+            player.Data.Role.SetCooldown();
+        }
+        else
+        {
+            MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(player.NetId, (byte)RpcCalls.ProtectPlayer, SendOption.Reliable, player.OwnerId);
+            writer.WriteNetObject(player);
+            writer.Write(0);
+            AmongUsClient.Instance.FinishRpcImmediately(writer);
+        }
+    }
+    
     public static bool GetKeysDown(params KeyCode[] keys)
     {
         if (keys.Any(Input.GetKeyDown) && keys.All(Input.GetKey))

@@ -9,34 +9,6 @@ using TOHO;
 using TOHO.Modules;
 using TOHO.Patches;
 
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.HandleRpc))]
-internal class RPCHandlerPatch
-{
-    public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] byte callId, [HarmonyArgument(1)] MessageReader reader)
-    {
-        var rpcType = (RpcCalls)callId;
-        MessageReader subReader = MessageReader.Get(reader);
-        if (rpcType == RpcCalls.SendChat)
-        {
-            var text = subReader.ReadString();
-            Main.Logger.LogInfo($"{Main.PlayerNames[__instance.PlayerId]}:{text}");
-            var canceled = ChatCommands.OnReceiveChat(__instance, text);
-            if (!canceled)
-            {
-                ChatCommands.SendChatHistory();
-                return false;
-            }
-            ChatCommands.ChatHistory.Add(new ChatMessage(__instance, text));
-
-            if (ChatCommands.ChatHistory.Count > 20)
-            {
-                ChatCommands.ChatHistory.RemoveAt(0);
-            }
-        }
-        return true;
-    }
-}
-
 [HarmonyPatch(typeof(ChatController), nameof(ChatController.SendChat))]
 internal class SendChatPatch
 {

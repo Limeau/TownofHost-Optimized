@@ -1,97 +1,68 @@
-﻿using System;
-using System.Collections.Generic;
-using AmongUs.InnerNet.GameDataMessages;
+﻿using AmongUs.GameOptions;
 using Hazel;
-using InnerNet;
 using TOHO;
-using UnityEngine;
+using HarmonyLib;
 
-public static class RPC
+[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.HandleRpc))]
+internal class RPCHandlerPatch
 {
-    public class PendingMsg
+    public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] byte callId, [HarmonyArgument(1)] MessageReader reader)
     {
-        public uint TargetClientId;
-        public Action<MessageWriter> SerializeBody;
-    }
-
-    private static readonly Queue<PendingMsg> Queue = new();
-    private static float LastFlushTime = -999f;
-    private const float TimeoutSeconds = 3f;
-    private const int SoftMaxBytes = 1100;
-
-    public static void EnqueueGameDataTo(uint targetClientId, Action<MessageWriter> serializeBody)
-    {
-        Queue.Enqueue(new PendingMsg
+        var rpcType = (RpcCalls)callId;
+        MessageReader subReader = MessageReader.Get(reader);
+        if (rpcType == RpcCalls.SendChat)
         {
-            TargetClientId = targetClientId,
-            SerializeBody = serializeBody
-        });
+            var text = subReader.ReadString();
+            Main.Logger.LogInfo($"{Main.PlayerNames[__instance.PlayerId]}:{text}");
+            var canceled = ChatCommands.OnReceiveChat(__instance, text);
+            if (!canceled)
+            {
+                ChatCommands.SendChatHistory();
+                return false;
+            }
+            ChatCommands.ChatHistory.Add(new ChatMessage(__instance, text));
 
-        TryFlush(force: false);
-    }
-
-    public static void EnqueueRpc(uint targetClientId, uint netId, byte rpcCallId, Action<MessageWriter> writeRpcArgs)
-    {
-        EnqueueGameDataTo(targetClientId, writer =>
-        {
-            writer.StartMessage((byte)GameDataTypes.RpcFlag);
-            writer.WritePacked(netId);
-            writer.Write(rpcCallId);
-            writeRpcArgs?.Invoke(writer);
-            writer.EndMessage();
-        });
-    }
-
-    public static void Tick()
-    {
-        if (Time.realtimeSinceStartup - LastFlushTime >= TimeoutSeconds)
-        {
-            if (Queue.Count == 0) return;
-            TryFlush(force: true);
+            if (ChatCommands.ChatHistory.Count > 20)
+            {
+                ChatCommands.ChatHistory.RemoveAt(0);
+            }
         }
+        return true;
     }
-
-    private static void TryFlush(bool force)
+    public static void Postfix(PlayerControl __instance, [HarmonyArgument(0)] byte callId, [HarmonyArgument(1)] MessageReader reader)
     {
-        if (Queue.Count == 0) return;
+        var rpcType = (RpcCalls)callId;
 
-        if (!force && Queue.Count < 2) return;
-
-        int gameId = AmongUsClient.Instance.GameId;
-        var packet = MessageWriter.Get(SendOption.Reliable);
-
-        packet.StartMessage(Tags.PackedGameDataTo);
-        packet.WritePacked(gameId);
-
-        int packedCount = 0;
-        while (Queue.Count > 0)
+        if (rpcType == RpcCalls.CheckVanish)
         {
-            var pending = Queue.Peek();
+            if (VanishPatch.Prefix(__instance)) return;
             
-            int startPos = packet.Length;
+            if (__instance.AmOwner)
+            {
+                try
+                {
+                    HudManager.Instance.AbilityButton.SetFromSettings(__instance.Data.Role.Ability);
+                }
+                catch { }
+                __instance.RpcResetAbilityCooldown();
+                return;
+            }
 
-            packet.StartMessage(Tags.GameDataTo);
-            packet.Write(gameId);
-            packet.WritePacked(pending.TargetClientId);
+            var sender = CustomRpcSender.Create($"Cancel vanish", SendOption.Reliable);
+            sender.StartMessage(__instance.OwnerId);
 
-            pending.SerializeBody(packet);
+            sender.StartRpc(__instance.NetId, RpcCalls.SetRole)
+                .Write((ushort)RoleTypes.Phantom)
+                .Write(true)
+                .EndRpc();
 
-            packet.EndMessage();
+            sender.StartRpc(__instance.NetId, RpcCalls.ProtectPlayer)
+                .WriteNetObject(__instance)
+                .Write(0)
+                .EndRpc();
 
-            if (packet.Length > SoftMaxBytes && packedCount > 0) break;
-
-            Queue.Dequeue();
-            packedCount++;
+            sender.EndMessage();
+            sender.SendMessage();
         }
-
-        packet.EndMessage();
-
-        if (packedCount > 0)
-        {
-            AmongUsClient.Instance.SendOrDisconnect(packet);
-            packet.Recycle();
-            LastFlushTime = Time.realtimeSinceStartup;
-        }
-        else packet.Recycle();
     }
 }

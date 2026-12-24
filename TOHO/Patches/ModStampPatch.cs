@@ -20,7 +20,6 @@ class ModManagerLateUpdatePatch
             if (stamp != null) __instance.ModStamp.sprite = stamp;
         }
 
-        RPC.Tick();
         LateTask.Update(Time.deltaTime);
 
         // AmongUsClient.Instance is null on the main menu.
