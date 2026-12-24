@@ -83,7 +83,7 @@ class ModManagerLateUpdatePatch
             GameEndCheckerForNormal.LoserSummary = "<b><color=#ff0000>Losers:</color></b>";
             foreach (var player in PlayerControl.AllPlayerControls)
             {
-                if (GameEndCheckerForNormal.Winners.Contains(player)) GameEndCheckerForNormal.WinnerSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
+                if (GameEndCheckerForNormal.Winners.Contains(player.PlayerId)) GameEndCheckerForNormal.WinnerSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
                 else GameEndCheckerForNormal.LoserSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
             }
 

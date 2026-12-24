@@ -132,8 +132,8 @@ public static class ClassicPkg
                 "The Jester wins by being ejected from a meeting.", "#ff3385", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
         jester.AddOnEject((UnityAction<PlayerControl>)((PlayerControl a) =>
             {
-                List<PlayerControl> win = [];
-                win.Add(a);
+                List<byte> win = [];
+                win.Add(a.PlayerId);
                 Utils.WinTheGame(win);
             }), true);
         
@@ -149,8 +149,8 @@ public static class ClassicPkg
 
                 if (VectorCount >= VectorVentsRequired.Value)
                 {
-                    List<PlayerControl> win = [];
-                    win.Add(a);
+                    List<byte> win = [];
+                    win.Add(a.PlayerId);
                     VectorCount = 0;
                     Utils.WinTheGame(win);
                 }

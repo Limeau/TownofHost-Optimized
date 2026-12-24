@@ -40,7 +40,10 @@ class CheckTaskCompletionPatch
             }
         }
 
-        if (totalTaskCount == completedTaskCount) Utils.WinTheGame(PlayerControl.AllPlayerControls.ToArray().Where(x => x.GetCustomRoleTeam() == Custom_Team.Crewmate).ToList());
+        var list = PlayerControl.AllPlayerControls.ToArray().Where(x => x.GetCustomRoleTeam() == Custom_Team.Crewmate).ToList();
+        List<byte> listb = [];
+        foreach (var pc in list) listb.Add(pc.PlayerId);
+        if (totalTaskCount == completedTaskCount) Utils.WinTheGame(listb);
         __result = false;
         return false;
     }
@@ -50,10 +53,9 @@ class GameEndCheckerForNormal
 {
     public static string WinnerSummary;
     public static string LoserSummary;
-    public static Custom_Team WinnerTeam;
     public static PlayerControl MainNeutralWinner;
     public static List<string> Results = [];
-    public static List<PlayerControl> Winners = [];
+    public static List<byte> Winners = [];
     public static bool IsGameEnd = false;
     public static bool Prefix()
     {
@@ -101,70 +103,64 @@ class GameEndCheckerForNormal
             Utils.GetPlayerById(kvp.Key).RpcSetNameToAll(kvp.Value);
         }
         
-        Main.Logger.LogInfo("Made it to 1");
-        
         IsGameEnd = false;
 
         Winners.Clear();
         
-        Main.Logger.LogInfo("Made it to 2");
-        
         if (crewWin)
         {
-            WinnerTeam = Custom_Team.Crewmate;
+            Main.Logger.LogInfo($"Crew win");
             MainNeutralWinner = null;
             foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
             {
-                if (player.IsPlayerCrewmate()) Winners.Add(player);
+                if (player.IsPlayerCrewmate()) Winners.Add(player.PlayerId);
             }
         }
         else if (impWin)
         {
+            Main.Logger.LogInfo($"Imp win");
             MainNeutralWinner = null;
-            WinnerTeam = Custom_Team.Impostor;
             foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
             {
-                if (player.IsPlayerImpostor()) Winners.Add(player);
+                if (player.IsPlayerImpostor()) Winners.Add(player.PlayerId);
             }
         }
         else if (covWin)
         {
-            WinnerTeam = Custom_Team.Coven;
+            Main.Logger.LogInfo($"Coven win");
             MainNeutralWinner = null;
             foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
             {
-                if (player.IsPlayerCoven()) Winners.Add(player);
+                if (player.IsPlayerCoven()) Winners.Add(player.PlayerId);
             }
         }
 
         else if (nkWin)
         {
-            WinnerTeam = Custom_Team.Neutral;
+            Main.Logger.LogInfo($"NK win");
             foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
             {
                 if (!player.Data.IsDead && player.GetCustomRole().Category == RoleCategories.NeutralKilling)
                 {
                     MainNeutralWinner = player;
-                    Winners.Add(player);
+                    Winners.Add(player.PlayerId);
                 }
             }
         }
 
         else if (count == 1)
         {
-            WinnerTeam = Custom_Team.Neutral;
+            Main.Logger.LogInfo($"Neutral win by count");
             foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
             {
                 if (!player.Data.IsDead && player.IsPlayerNeutral())
                 {
                     MainNeutralWinner = player;
-                    Winners.Add(player);
+                    Winners.Add(player.PlayerId);
                 }
             }
         }
         
-        Main.Logger.LogInfo("Made it to 3");
-
         foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
             if (!player.GetCustomRole().OnEndGame(player))
@@ -174,23 +170,13 @@ class GameEndCheckerForNormal
             }
         }
         
-        Main.Logger.LogInfo("Made it to 4");
-        
         Results.Clear();
         
-        Main.Logger.LogInfo("Made it to 5");
-
         foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
-            if (Winners.Contains(player))
+            if (Winners.Contains(player.PlayerId))
             {
-                var name = Main.PlayerNames[player.PlayerId];
-                var crole = player.GetCustomRole();
-                var grole = player.GetGhostRole();
-                
-                if (name == null) Main.Logger.LogInfo($"Player {player.PlayerId} name null, winner");
-                if (crole == null) Main.Logger.LogInfo($"Player {player.PlayerId} custom role null, winner");
-                if (grole == null) Main.Logger.LogInfo($"Player {player.PlayerId} ghost role null, winner");
+                Main.Logger.LogInfo($"Player {player.PlayerId} winner");
 
                 var w = "<b>★ ";
                 w += Main.PlayerNames[player.PlayerId];
@@ -207,13 +193,7 @@ class GameEndCheckerForNormal
             }
             else 
             {
-                var name = Main.PlayerNames[player.PlayerId];
-                var crole = player.GetCustomRole();
-                var grole = player.GetGhostRole();
-                
-                if (name == null) Main.Logger.LogInfo($"Player {player.PlayerId} name null, loser");
-                if (crole == null) Main.Logger.LogInfo($"Player {player.PlayerId} custom role null, loser");
-                if (grole == null) Main.Logger.LogInfo($"Player {player.PlayerId} ghost role null, loser");
+                Main.Logger.LogInfo($"Player {player.PlayerId} loser");
                 
                 var w = "<b>";
                 w += Main.PlayerNames[player.PlayerId];
@@ -230,13 +210,11 @@ class GameEndCheckerForNormal
             }
         }
         
-        Main.Logger.LogInfo("Made it to 6");
-
         WinnerSummary = "<b><color=#00ff00>Winners:</color></b>";
         LoserSummary = "<b><color=#ff0000>Losers:</color></b>";
         foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
-            if (Winners.Contains(player)) WinnerSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
+            if (Winners.Contains(player.PlayerId)) WinnerSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
             else LoserSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
         }
 

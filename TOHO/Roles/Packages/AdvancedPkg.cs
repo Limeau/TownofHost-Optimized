@@ -126,7 +126,7 @@ public static class AdvancedPkg
             if (!player.Data.IsDead)
             {
                 GameEndCheckerForNormal.Winners.Clear();
-                GameEndCheckerForNormal.Winners.Add(player);
+                GameEndCheckerForNormal.Winners.Add(player.PlayerId);
             }
         }));
         
@@ -154,9 +154,9 @@ public static class AdvancedPkg
         }), isKiller: true, allow: false);
         jackal.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl player) =>
         {
-            if (GameEndCheckerForNormal.Winners.Contains(player))
+            if (GameEndCheckerForNormal.Winners.Contains(player.PlayerId))
             {
-                GameEndCheckerForNormal.Winners.Add(JackalRecruit);
+                GameEndCheckerForNormal.Winners.Add(JackalRecruit.PlayerId);
             }
         }));
         
@@ -200,10 +200,10 @@ public static class AdvancedPkg
         {
             if (!pc.Data.IsDead)
             {
-                if (GameEndCheckerForNormal.Winners.Contains(pc)) 
+                if (GameEndCheckerForNormal.Winners.Contains(pc.PlayerId)) 
                 {
                     GameEndCheckerForNormal.Winners.Clear();
-                    GameEndCheckerForNormal.Winners.Add(pc);
+                    GameEndCheckerForNormal.Winners.Add(pc.PlayerId);
                 } 
             }
         }));

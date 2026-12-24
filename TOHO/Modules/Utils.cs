@@ -863,7 +863,7 @@ public static class Utils
         player.ResetKillCooldown();
     }
 
-    public static void WinTheGame(List<PlayerControl> winners)
+    public static void WinTheGame(List<byte> winners)
     {
         GameEndCheckerForNormal.IsGameEnd = true;
         GameEndCheckerForNormal.Winners = winners;

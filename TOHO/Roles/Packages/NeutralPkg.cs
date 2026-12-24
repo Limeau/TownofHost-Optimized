@@ -55,8 +55,8 @@ public static class NeutralPkg
         {
             if (a == ExeTarget)
             {
-                List<PlayerControl> win = [];
-                foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName == "Executioner")) win.Add(player);
+                List<byte> win = [];
+                foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName == "Executioner")) win.Add(player.PlayerId);
                 Utils.WinTheGame(win);
             }
         }));
@@ -76,13 +76,13 @@ public static class NeutralPkg
         }));
         lawyer.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl law) =>
         {
-            if (GameEndCheckerForNormal.Winners.Contains(LawyerTarget))
+            if (GameEndCheckerForNormal.Winners.Contains(LawyerTarget.PlayerId))
             {
-                if (!GameEndCheckerForNormal.Winners.Contains(law)) GameEndCheckerForNormal.Winners.Add(law);
+                if (!GameEndCheckerForNormal.Winners.Contains(law.PlayerId)) GameEndCheckerForNormal.Winners.Add(law.PlayerId);
             } 
-            if (!GameEndCheckerForNormal.Winners.Contains(LawyerTarget))
+            if (!GameEndCheckerForNormal.Winners.Contains(LawyerTarget.PlayerId))
             {
-                if (GameEndCheckerForNormal.Winners.Contains(law)) GameEndCheckerForNormal.Winners.Remove(law);
+                if (GameEndCheckerForNormal.Winners.Contains(law.PlayerId)) GameEndCheckerForNormal.Winners.Remove(law.PlayerId);
             } 
         }));
         
@@ -91,7 +91,7 @@ public static class NeutralPkg
         {
             if (!pc.Data.IsDead)
             {
-                if (!GameEndCheckerForNormal.Winners.Contains(pc)) GameEndCheckerForNormal.Winners.Add(pc);
+                if (!GameEndCheckerForNormal.Winners.Contains(pc.PlayerId)) GameEndCheckerForNormal.Winners.Add(pc.PlayerId);
             } 
         }));
 
@@ -108,8 +108,8 @@ public static class NeutralPkg
             PlayerControlPatch.UnreportableBodies.Add(deadBody.PlayerId);
             if (VultureBodies >= VultureBodiesToEat.Value)
             {
-                List<PlayerControl> a = [];
-                a.Add(pc);
+                List<byte> a = [];
+                a.Add(pc.PlayerId);
                 Utils.WinTheGame(a);
             }
         }), isReporter: true, allow: false);
@@ -128,8 +128,8 @@ public static class NeutralPkg
         {
             if (a == InnoTarget)
             {
-                List<PlayerControl> win = [];
-                foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName == "Innocent")) win.Add(player);
+                List<byte> win = [];
+                foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName == "Innocent")) win.Add(player.PlayerId);
                 Utils.WinTheGame(win);
             }
             else InnoTarget = null;
@@ -152,8 +152,8 @@ public static class NeutralPkg
         {
             if (a.AllTasksCompleted())
             {
-                List<PlayerControl> win = [];
-                win.Add(a);
+                List<byte> win = [];
+                win.Add(a.PlayerId);
                 Utils.WinTheGame(win);
             }
         }), isTarget: true);
