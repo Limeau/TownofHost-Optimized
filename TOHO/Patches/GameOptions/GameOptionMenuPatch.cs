@@ -135,6 +135,7 @@ public static class GameSettingMenuPatch
 
     public static void ChangeCustomTab(GameOptionsMenu menu, PassiveButton button)
     {
+        if (AllButton != null) AllButton.gameObject.SetActive(false);
         ModSettingsTab.gameObject.SetActive(false);
         VanillaSettingsTab.gameObject.SetActive(false);
         RoleSettingsTab.gameObject.SetActive(false);
@@ -426,6 +427,7 @@ public static class GameSettingMenuPatch
         }
     }
 
+    public static PassiveButton AllButton;
     public static void SwitchToAdvancedRoleSettings(CustomRoles role)
     {
         var menu = GameSettingMenu.Instance; 
@@ -445,12 +447,11 @@ public static class GameSettingMenuPatch
             obj.gameObject.SetActive(false);
         }
 
-        var newallbutton = Object.Instantiate(advanced.AllButton, advanced.AllButton.transform.parent);
-        
-        newallbutton.OnClick.RemoveAllListeners();
-        newallbutton.OnClick.AddListener((UnityAction)(() =>
+        AllButton = Object.Instantiate(advanced.AllButton, advanced.AllButton.transform.parent);
+        AllButton.OnClick.RemoveAllListeners();
+        AllButton.OnClick.AddListener((UnityAction)(() =>
         {
-            newallbutton.gameObject.SetActive(false);
+            AllButton.gameObject.SetActive(false);
             ChangeCustomTab(RoleSettingsTab, RoleSettingsButton);
             switch (role.GetCustomRoleTeamFromRole())
             {
@@ -486,7 +487,7 @@ public static class GameSettingMenuPatch
                     break;
             }
         }));
-        newallbutton.gameObject.SetActive(true);
+        AllButton.gameObject.SetActive(true);
         
         advanced.roleHeaderText.text = role.RoleName;
         advanced.roleScreenshot.sprite = Utils.LoadSprite(role.ScreenshotPath, 500f);
