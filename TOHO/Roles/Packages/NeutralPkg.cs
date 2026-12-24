@@ -38,9 +38,7 @@ public static class NeutralPkg
                 var rng = new Random();
                 ExeTarget = rand[rng.Next(rand.Count)];
             }
-            string s = Main.PlayerNames[ExeTarget.PlayerId];
-            s += " <color=#818d91>♦</color>";
-            a.RpcSetNameSpecific(ExeTarget, s);
+            a.SendChatMessage($"Reminder: Your target is {Main.PlayerNames[ExeTarget.PlayerId]}", "Executioner Message");
         }));
         executioner.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
@@ -52,9 +50,6 @@ public static class NeutralPkg
                 var rng = new Random();
                 ExeTarget = rand[rng.Next(rand.Count)];
             }
-            string s = Main.PlayerNames[ExeTarget.PlayerId];
-            s += " <color=#818d91>♦</color>";
-            a.RpcSetNameSpecific(ExeTarget, s);
         }));
         executioner.AddOnEject((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
@@ -73,15 +68,11 @@ public static class NeutralPkg
             foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName != "Lawyer")) rand.Add(player);
             var rng = new Random();
             LawyerTarget = rand[rng.Next(rand.Count)];
-            string s = Main.PlayerNames[LawyerTarget.PlayerId];
-            s += " <color=#58a388>♦</color>";
-            a.RpcSetNameSpecific(LawyerTarget, s);
         }));
-        lawyer.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
+        lawyer.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
-            string s = Main.PlayerNames[LawyerTarget.PlayerId];
-            s += " <color=#58a388>♦</color>";
-            a.RpcSetNameSpecific(LawyerTarget, s);
+            a.SendChatMessage($"Reminder: Your target is {Main.PlayerNames[LawyerTarget.PlayerId]}", "Lawyer Message");
+
         }));
         lawyer.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl law) =>
         {
@@ -94,6 +85,7 @@ public static class NeutralPkg
                 if (GameEndCheckerForNormal.Winners.Contains(law)) GameEndCheckerForNormal.Winners.Remove(law);
             } 
         }));
+        
         var opportunist = new CustomRoles("Limeau.Opportunist", "Opportunist", "Stay alive until the end...", "The Opportunist will win if they are alive at the end of the game.", "#81F55D", RoleTypes.Crewmate, RoleCategories.NeutralBenign);
         opportunist.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl pc) =>
         {
