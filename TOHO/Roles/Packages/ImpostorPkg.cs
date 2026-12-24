@@ -65,7 +65,7 @@ public static class ImpostorPkg
                 KamikazeDeathList.Add(target);
                 KamikazeRoundActive = false;
             }
-        }), isTarget: true);
+        }), isTarget: true, allow: false);
         
         var sun = new CustomRoles("Limeau.Sun", "Sun", "Random players die as long as you survive!", "When the Sun is alive, after each meeting, a random player (that is not an Impostor) will die.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
         sun.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl theSun) =>
