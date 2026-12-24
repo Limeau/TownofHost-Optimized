@@ -109,7 +109,11 @@ public static class ClassicPkg
         eraser.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) => EraserAbility = false));
         eraser.AddOnVote((UnityAction<PlayerControl, PlayerControl>)((PlayerControl player, PlayerControl target) =>
         {
-            if (EraserAbility) return;
+            if (EraserAbility)
+            {
+                player.RpcCastVote(target.PlayerId);
+                return;
+            }
             switch (target.GetCustomRoleTeam())
             {
                 case Custom_Team.Impostor:
@@ -121,8 +125,8 @@ public static class ClassicPkg
                     break;
             }
             target.SetCustomRole(Main.CustomRoles[target.PlayerId]);
-            _ = new LateTask(() => EraserAbility = true, 0.01f, "Eraser use");
-        }), isVoter: true, allow: EraserAbility);
+            EraserAbility = true;
+        }), isVoter: true, allow: false);
         
         var jester = new CustomRoles("Limeau.Jester", "Jester", "Get ejected to win",
                 "The Jester wins by being ejected from a meeting.", "#ff3385", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
