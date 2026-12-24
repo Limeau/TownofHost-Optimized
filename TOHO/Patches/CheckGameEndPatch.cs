@@ -72,7 +72,7 @@ class GameEndCheckerForNormal
         var nkcount = 0;
         var nnkcount = 0;
         var covcount = 0;
-        foreach (var player in PlayerControl.AllPlayerControls)
+        foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
             if (!player.Data.IsDead && Main.CustomRoles.TryGetValue(player.PlayerId, out var role))
             {
@@ -96,7 +96,7 @@ class GameEndCheckerForNormal
         
         if (!IsGameEnd && !crewWin && !impWin && !covWin && !nkWin && count > 1) return false;
 
-        foreach (var kvp in Main.PlayerNames)
+        foreach (var kvp in Main.PlayerNames.ToArray().Where(x => x.Key.GetPlayerById() != null).ToList())
         {
             Utils.GetPlayerById(kvp.Key).RpcSetNameToAll(kvp.Value);
         }
@@ -109,7 +109,7 @@ class GameEndCheckerForNormal
         {
             WinnerTeam = Custom_Team.Crewmate;
             MainNeutralWinner = null;
-            foreach (var player in PlayerControl.AllPlayerControls)
+            foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
             {
                 if (player.IsPlayerCrewmate()) Winners.Add(player);
             }
@@ -118,7 +118,7 @@ class GameEndCheckerForNormal
         {
             MainNeutralWinner = null;
             WinnerTeam = Custom_Team.Impostor;
-            foreach (var player in PlayerControl.AllPlayerControls)
+            foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
             {
                 if (player.IsPlayerImpostor()) Winners.Add(player);
             }
@@ -127,7 +127,7 @@ class GameEndCheckerForNormal
         {
             WinnerTeam = Custom_Team.Coven;
             MainNeutralWinner = null;
-            foreach (var player in PlayerControl.AllPlayerControls)
+            foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
             {
                 if (player.IsPlayerCoven()) Winners.Add(player);
             }
@@ -136,7 +136,7 @@ class GameEndCheckerForNormal
         else if (nkWin)
         {
             WinnerTeam = Custom_Team.Neutral;
-            foreach (var player in PlayerControl.AllPlayerControls)
+            foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
             {
                 if (!player.Data.IsDead && player.GetCustomRole().Category == RoleCategories.NeutralKilling)
                 {
@@ -149,7 +149,7 @@ class GameEndCheckerForNormal
         else if (count == 1)
         {
             WinnerTeam = Custom_Team.Neutral;
-            foreach (var player in PlayerControl.AllPlayerControls)
+            foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
             {
                 if (!player.Data.IsDead && player.IsPlayerNeutral())
                 {
@@ -159,7 +159,7 @@ class GameEndCheckerForNormal
             }
         }
 
-        foreach (var player in PlayerControl.AllPlayerControls)
+        foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
             if (!player.GetCustomRole().OnEndGame(player))
             {
@@ -170,7 +170,7 @@ class GameEndCheckerForNormal
         
         Results.Clear();
 
-        foreach (var player in PlayerControl.AllPlayerControls)
+        foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
             if (Winners.Contains(player))
             {
@@ -190,7 +190,7 @@ class GameEndCheckerForNormal
             }
         }
 
-        foreach (var player in PlayerControl.AllPlayerControls)
+        foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
             if (!Winners.Contains(player))
             {
@@ -212,7 +212,7 @@ class GameEndCheckerForNormal
 
         WinnerSummary = "<b><color=#00ff00>Winners:</color></b>";
         LoserSummary = "<b><color=#ff0000>Losers:</color></b>";
-        foreach (var player in PlayerControl.AllPlayerControls)
+        foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
             if (GameEndCheckerForNormal.Winners.Contains(player)) WinnerSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
             else LoserSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
