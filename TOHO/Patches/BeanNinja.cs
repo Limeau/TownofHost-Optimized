@@ -7,8 +7,8 @@ using TOHO;
 using UnityEngine;
 
 [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.LateUpdate))]
-class UpdatePatch 
-{ 
+class UpdatePatch
+{
     private static void Postfix(MainMenuManager __instance)
     {
         var playerParticles = GameObject.Find("PlayerParticles");
@@ -21,6 +21,11 @@ class UpdatePatch
             Vector3 mouse = Camera.main.ScreenToWorldPoint(screenPos);      
             Press(mouse, playerParticles);
         } 
+        if (OperatingSystem.IsWindows() && Input.GetMouseButton(1))
+        {
+            Vector3 mouse = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+            Drag(mouse, playerParticles);
+        }
         if (OperatingSystem.IsWindows() && Input.GetMouseButtonDown(0))
         {
             Vector3 mouse = Camera.main.ScreenToWorldPoint(Input.mousePosition);
@@ -47,6 +52,22 @@ class UpdatePatch
                 {
                     child.gameObject.active = true;
                 }, 5f, "Respawn");
+                break;
+            }
+        }
+    }
+    private static void Drag(Vector3 mouse, GameObject playerParticles)
+    {
+        foreach (int i in Enumerable.Range(0, 100))
+        {
+            var child = playerParticles.transform.GetChild(i);
+
+            if (child == null) continue;
+            
+            if (Vector2.Distance(mouse, child.position) < 0.5f)
+            {
+                if (!child.gameObject.active) return;
+                child.transform.position = new Vector3(mouse.x, mouse.y, child.transform.position.z);
                 break;
             }
         }
