@@ -88,7 +88,7 @@ public static class ImpostorPkg
         cleaner.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer,
             PlayerControl target) =>
         {
-            ReportDeadBodyPatch.UnreportableBodies.Add(target.PlayerId);
+            PlayerControlPatch.UnreportableBodies.Add(target.PlayerId);
         }), isKiller: true);
         
         

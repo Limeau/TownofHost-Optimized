@@ -38,11 +38,11 @@ public static class ModifierPkg
             "The Disregarded's body cannot be reported.", "#d1542e", RoleTypes.Crewmate, RoleCategories.Modifier);
         disregarded.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
         {
-            ReportDeadBodyPatch.UnreportableBodies.Add(pc.PlayerId);
+            PlayerControlPatch.UnreportableBodies.Add(pc.PlayerId);
         }));
         disregarded.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl pc) =>
         {
-            ReportDeadBodyPatch.UnreportableBodies.Add(pc.PlayerId);
+            PlayerControlPatch.UnreportableBodies.Add(pc.PlayerId);
         }));
 
         var fragile = new CustomRoles("Limeau.Fragile", "Fragile",

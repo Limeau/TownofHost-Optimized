@@ -35,7 +35,7 @@ internal class RPCHandlerPatch
 
         if (rpcType == RpcCalls.CheckVanish)
         {
-            if (VanishPatch.Prefix(__instance)) return;
+            if (PlayerControlPatch.CmdCheckVanish_Prefix(__instance)) return;
             
             if (__instance.AmOwner)
             {

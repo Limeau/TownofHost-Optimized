@@ -61,7 +61,7 @@ class ExileControllerWrapUpPatch
                     else player.RpcSetNameSpecific(player2, Main.PlayerNames[player2.PlayerId]);
                 }
             }
-            ReportDeadBodyPatch.UnreportableBodies.Clear();
+            PlayerControlPatch.UnreportableBodies.Clear();
             
             _ = new LateTask(() =>
             {

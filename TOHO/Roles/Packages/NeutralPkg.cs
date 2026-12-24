@@ -14,7 +14,7 @@ public static class NeutralPkg
     public static int VultureBodies;
     public static NumberOptionItem VultureBodiesToEat;
     public static NumberOptionItem WerewolfRange;
-    public static List<PlayerControl> ArsonistDoused;
+    public static List<PlayerControl> ArsonistDoused = [];
     public static void SetupCustomRoles()
     {
         var executioner = new CustomRoles("Limeau.Executioner", "Executioner", "Get your target ejected!", "The Executioner wins if their assigned target gets ejected during a meeting. If their target dies in another fashion, they will be assigned a new target. The target will be marked with a ♦ symbol.", "#818d91", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
@@ -113,7 +113,7 @@ public static class NeutralPkg
         vulture.AddOnReportDeadBody((UnityAction<PlayerControl, PlayerControl>)((PlayerControl pc, PlayerControl deadBody) =>
         {
             VultureBodies++;
-            ReportDeadBodyPatch.UnreportableBodies.Add(deadBody.PlayerId);
+            PlayerControlPatch.UnreportableBodies.Add(deadBody.PlayerId);
             if (VultureBodies >= VultureBodiesToEat.Value)
             {
                 List<PlayerControl> a = [];

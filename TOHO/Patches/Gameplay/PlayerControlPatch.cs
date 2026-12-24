@@ -4,10 +4,12 @@ using Il2CppSystem.Numerics;
 
 namespace TOHO;
 
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CheckMurder))]
-class CheckMurderPatch
+[HarmonyPatch(typeof(PlayerControl))]
+class PlayerControlPatch
 {
-    public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] PlayerControl target)
+    [HarmonyPatch(nameof(PlayerControl.CheckMurder))]
+    [HarmonyPrefix]
+    public static bool CheckMurder_Prefix(PlayerControl __instance, [HarmonyArgument(0)] PlayerControl target)
     {
         var a = target.GetCustomRole().OnMurderAsTarget(__instance, target);
         var b = __instance.GetCustomRole().OnMurderAsKiller(__instance, target);
@@ -45,11 +47,10 @@ class CheckMurderPatch
         }
         return false;
     }
-}
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CheckProtect))]
-class CheckProtectPatch
-{
-    public static bool Prefix(PlayerControl __instance, PlayerControl target)
+    
+    [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CheckProtect))]
+    [HarmonyPrefix]
+    public static bool CheckProtect_Prefix(PlayerControl __instance, PlayerControl target)
     {
         var a = target.GetCustomRole().OnProtectAsTarget(__instance, target);
         var b = __instance.GetCustomRole().OnProtectAsKiller(__instance, target);
@@ -82,11 +83,10 @@ class CheckProtectPatch
 
         return c;
     }
-}
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CheckShapeshift))]
-class CheckShapeshiftPatch
-{
-    public static bool Prefix(PlayerControl __instance, PlayerControl target, bool shouldAnimate)
+
+    [HarmonyPatch(nameof(PlayerControl.CheckShapeshift))]
+    [HarmonyPrefix]
+    public static bool CheckShapeshift_Prefix(PlayerControl __instance, PlayerControl target, bool shouldAnimate)
     {
         var a = __instance.GetCustomRole().OnShapeshift(__instance, target);
         
@@ -113,11 +113,10 @@ class CheckShapeshiftPatch
 
         return c;
     }
-}
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CmdCheckRevertShapeshift))]
-class CheckUnshiftPatch
-{
-    public static bool Prefix(PlayerControl __instance, bool shouldAnimate)
+
+    [HarmonyPatch(nameof(PlayerControl.CmdCheckRevertShapeshift))]
+    [HarmonyPrefix]
+    public static bool RevertShapeshift_Prefix(PlayerControl __instance, bool shouldAnimate)
     {
         var a = __instance.GetCustomRole().OnUnshift(__instance);
         
@@ -144,13 +143,11 @@ class CheckUnshiftPatch
 
         return c;
     }
-}
 
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.ReportDeadBody))]
-class ReportDeadBodyPatch
-{
     public static List<byte> UnreportableBodies = [];
-    public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] NetworkedPlayerInfo target)
+    [HarmonyPatch(nameof(PlayerControl.ReportDeadBody))]
+    [HarmonyPrefix]
+    public static bool ReportDeadBodyPrefix(PlayerControl __instance, [HarmonyArgument(0)] NetworkedPlayerInfo target)
     {
         if (target == null) return true;
         if (UnreportableBodies.Contains(target.PlayerId)) return false;
@@ -186,11 +183,10 @@ class ReportDeadBodyPatch
 
         return c;
     }
-}
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.StartMeeting))]
-class CallMeetingPatch
-{
-    public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] NetworkedPlayerInfo target)
+
+    [HarmonyPatch(nameof(PlayerControl.StartMeeting))]
+    [HarmonyPrefix]
+    public static bool StartMeeting_Prefix(PlayerControl __instance, [HarmonyArgument(0)] NetworkedPlayerInfo target)
     {
         var a = __instance.GetCustomRole().OnCallMeeting(__instance);
 
@@ -217,12 +213,12 @@ class CallMeetingPatch
 
         return c;
     }
-}
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CheckVanish))]
-class VanishPatch
-{
-    public static bool Prefix(PlayerControl __instance)
+
+    [HarmonyPatch(nameof(PlayerControl.CmdCheckVanish))]
+    [HarmonyPrefix]
+    public static bool CmdCheckVanish_Prefix(PlayerControl __instance)
     {
+        Main.Logger.LogInfo("Calling the vanish");
         var a = __instance.GetCustomRole().OnVanish(__instance);
         
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
@@ -231,6 +227,7 @@ class VanishPatch
             if (!xa && a) a = false;
         }
         
+        if (__instance.AmOwner) __instance.RpcAppear(false);
         if (!a) return false;
 
         var c = true;
@@ -245,15 +242,13 @@ class VanishPatch
                 if (!xc && c) c = false;
             }
         }
-
+        
         return c;
     }
-}
 
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CheckAppear))]
-class AppearPatch
-{
-    public static bool Prefix(PlayerControl __instance)
+    [HarmonyPatch(nameof(PlayerControl.CheckAppear))]
+    [HarmonyPrefix]
+    public static bool CheckAppear_Prefix(PlayerControl __instance)
     {
         var a = __instance.GetCustomRole().OnAppear(__instance);
         
@@ -280,12 +275,11 @@ class AppearPatch
 
         return c;
     }
-}
 
-[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CompleteTask))]
-class CompleteTaskPatch
-{
-    public static bool Prefix(PlayerControl __instance)
+
+    [HarmonyPatch(nameof(PlayerControl.CompleteTask))]
+    [HarmonyPrefix]
+    public static bool CompleteTask_Prefix(PlayerControl __instance)
     {
         var a = __instance.GetCustomRole().OnCompleteTask(__instance);
 
@@ -315,10 +309,12 @@ class CompleteTaskPatch
     }
 }
 
-[HarmonyPatch(typeof(Vent), nameof(Vent.EnterVent))]
-class EnterVentPatch
+[HarmonyPatch(typeof(Vent))]
+class VentPatch
 {
-    public static bool Prefix(Vent __instance, [HarmonyArgument(0)] PlayerControl pc)
+    [HarmonyPatch(nameof(Vent.EnterVent))]
+    [HarmonyPrefix]
+    public static bool EnterVent_Prefix(Vent __instance, [HarmonyArgument(0)] PlayerControl pc)
     {
         var a = pc.GetCustomRole().OnEnterVent(pc, __instance);
         
@@ -345,11 +341,10 @@ class EnterVentPatch
 
         return c;
     }
-}
-[HarmonyPatch(typeof(Vent), nameof(Vent.ExitVent))]
-class ExitVentPatch
-{
-    public static bool Prefix(Vent __instance, [HarmonyArgument(0)] PlayerControl pc)
+
+    [HarmonyPatch(nameof(Vent.ExitVent))]
+    [HarmonyPrefix]
+    public static bool ExitVent_Prefix(Vent __instance, [HarmonyArgument(0)] PlayerControl pc)
     {
         var a = pc.GetCustomRole().OnExitVentAsTarget(pc, __instance);
         
