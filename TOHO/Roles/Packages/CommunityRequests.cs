@@ -62,11 +62,11 @@ public static class CommunityRequests
         }));
         glitch.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
         {
-            if (!Glitched.Contains(player)) player.RpcStartMeeting(null);
+            if (!Glitched.Contains(player)) player.RpcCallEmergencyMeeting(null);
         }), allow: false);
         glitch.AddOnReportDeadBody((UnityAction<PlayerControl, PlayerControl>)((PlayerControl player, PlayerControl info) =>
         {
-            if (!Glitched.Contains(player)) player.RpcStartMeeting(info.Data);
+            if (!Glitched.Contains(player)) player.RpcCallEmergencyMeeting(info.Data);
         }), allow: false);
     }
 }
