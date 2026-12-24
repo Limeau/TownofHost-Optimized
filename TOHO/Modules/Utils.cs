@@ -871,7 +871,7 @@ public static class Utils
     
     public static Custom_Team GetCustomRoleTeam(this PlayerControl player)
     {
-        foreach (var modifier in Main.Modifiers[player.PlayerId])
+        if (Main.Modifiers.TryGetValue(player.PlayerId, out var list)) foreach (var modifier in list)
         {
             if (modifier.RoleName == "Admired") return Custom_Team.Crewmate;
             if (modifier.RoleName == "Madmate") return Custom_Team.Impostor;

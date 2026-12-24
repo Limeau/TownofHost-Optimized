@@ -223,7 +223,7 @@ public static class CustomRpcSenderExtensions
         AmongUsClient.Instance.FinishRpcImmediately(messageWriter);
     }
     
-    public static void RpcSetRoleBasis(this PlayerControl player, RoleTypes role)
+    public static void RpcSetRoleBasis(this PlayerControl player, RoleTypes role, bool setName = true)
     {
         player.roleAssigned = false;
         if (!AmongUsClient.Instance.AmHost) return;
@@ -242,7 +242,7 @@ public static class CustomRpcSenderExtensions
         }
         
         if (role.IsKillButton()) player.ResetKillCooldown();
-        player.SetNameWithRole();
+        if (setName) player.SetNameWithRole();
     }
     
     public static void RpcSetName(this CustomRpcSender sender, PlayerControl player, string name, PlayerControl seer = null)

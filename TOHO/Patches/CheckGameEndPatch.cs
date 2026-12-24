@@ -101,9 +101,13 @@ class GameEndCheckerForNormal
             Utils.GetPlayerById(kvp.Key).RpcSetNameToAll(kvp.Value);
         }
         
+        Main.Logger.LogInfo("Made it to 1");
+        
         IsGameEnd = false;
 
         Winners.Clear();
+        
+        Main.Logger.LogInfo("Made it to 2");
         
         if (crewWin)
         {
@@ -158,6 +162,8 @@ class GameEndCheckerForNormal
                 }
             }
         }
+        
+        Main.Logger.LogInfo("Made it to 3");
 
         foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
@@ -168,12 +174,24 @@ class GameEndCheckerForNormal
             }
         }
         
+        Main.Logger.LogInfo("Made it to 4");
+        
         Results.Clear();
+        
+        Main.Logger.LogInfo("Made it to 5");
 
         foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
             if (Winners.Contains(player))
             {
+                var name = Main.PlayerNames[player.PlayerId];
+                var crole = player.GetCustomRole();
+                var grole = player.GetGhostRole();
+                
+                if (name == null) Main.Logger.LogInfo($"Player {player.PlayerId} name null, winner");
+                if (crole == null) Main.Logger.LogInfo($"Player {player.PlayerId} custom role null, winner");
+                if (grole == null) Main.Logger.LogInfo($"Player {player.PlayerId} ghost role null, winner");
+
                 var w = "<b>★ ";
                 w += Main.PlayerNames[player.PlayerId];
                 w += " - ";
@@ -185,15 +203,18 @@ class GameEndCheckerForNormal
                 w += player.GetGhostRole().RoleName;
                 w += "</color>)</b>";
                 Results.Add(w);
-                Main.GhostRoles[player.PlayerId] = Main.AllRoles["Impostor Ghost"];
-                player.MurderPlayer(player);
+                player.RpcSetRoleBasis(RoleTypes.ImpostorGhost, setName: false);
             }
-        }
-
-        foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
-        {
-            if (!Winners.Contains(player))
+            else 
             {
+                var name = Main.PlayerNames[player.PlayerId];
+                var crole = player.GetCustomRole();
+                var grole = player.GetGhostRole();
+                
+                if (name == null) Main.Logger.LogInfo($"Player {player.PlayerId} name null, loser");
+                if (crole == null) Main.Logger.LogInfo($"Player {player.PlayerId} custom role null, loser");
+                if (grole == null) Main.Logger.LogInfo($"Player {player.PlayerId} ghost role null, loser");
+                
                 var w = "<b>";
                 w += Main.PlayerNames[player.PlayerId];
                 w += " - ";
@@ -205,16 +226,17 @@ class GameEndCheckerForNormal
                 w += player.GetGhostRole().RoleName;
                 w += "</color>)</b>";
                 Results.Add(w);
-                Main.GhostRoles[player.PlayerId] = Main.AllRoles["Crewmate Ghost"];
-                player.MurderPlayer(player);
+                player.RpcSetRoleBasis(RoleTypes.CrewmateGhost, setName: false);
             }
         }
+        
+        Main.Logger.LogInfo("Made it to 6");
 
         WinnerSummary = "<b><color=#00ff00>Winners:</color></b>";
         LoserSummary = "<b><color=#ff0000>Losers:</color></b>";
         foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
-            if (GameEndCheckerForNormal.Winners.Contains(player)) WinnerSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
+            if (Winners.Contains(player)) WinnerSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
             else LoserSummary += $"\n<b><color={Main.CustomRoles[player.PlayerId].RoleColor}>{Main.PlayerNames[player.PlayerId]}</b> - {Main.CustomRoles[player.PlayerId].RoleName}</color>";
         }
 
