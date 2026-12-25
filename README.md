@@ -33,16 +33,19 @@
 <p align="left">
   
 > 
-> This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+> TOHO is a Host-Only mod for Among Us, which means that only the host needs to install it for it to affect all other players. It adds dozens of new roles to the game, along with new factions, new features like guessing, and more quality of life improvements. While TOHO is still under beta testing, you are welcome to join our [Discord server](https://discord.gg/VHZY38gSbF) for any inquiries, suggestions, feedback, questions, or chatting about the mod in general.
 </p>
 
 ---
 
 ### Main Features
 <p align="left">
-
-> 
-> This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+:star: <b>Importing Custom Music</b> - Place any .wav file in TOHO_DATA/Music and then press F4 in a lobby 
+:star: <b>VIP/Moderator Lists</b> - Use /addvip [id] or /addmod [id] to make a player VIP or Moderator
+:star: <b>/rn command</b> - rename yourself to anything with /rn [name]
+:star: <b>/color command</b> - switch your color using /color [color]
+:star: <b>Bean Ninja</b> - Drag and kill beans in the Main Menu
+:star: <b>Keyinds</b> - Shift + E + Enter to kill yourself as Host  | Shift + L + Enter to end game immediately | Shift + M + Enter to start or end a meeting
 </p>
 
 ---
@@ -56,21 +59,10 @@
 
 ---
 
-### How to Import Custom Roles
-<p align="left">
-
-> 
-> This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-</p>
-
----
-
 ### Roles
 
 > [!WARNING]
 > This mod is still being worked on and is in Beta stages. Not all roles are complete, and more will be coming out very frequently.
-
-<br>
 
 | Impostor Role                               | Description                                                                                                                                                                                                   |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
