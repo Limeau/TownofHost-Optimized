@@ -106,17 +106,11 @@ public static class ChatCommands
         
         switch (args[0])
         {
-            case "/sweep":
-                if (sender.AmOwner || sender.IsPlayerDeveloper())
-                {
-                    SendChatHistory();
-                    send = false;
-                }
-                break;
             case "/bt":
                 if (sender.CanIGuess()) sender.TryGuess(args);
                 send = false;
                 break;
+            case "/cor":
             case "/color":
                 if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Joined)
                 {
@@ -158,10 +152,23 @@ public static class ChatCommands
                         var player = Utils.GetPlayerById(playerId);
                         ListManager.BanList.Add(player.FriendCode);
                         ListManager.Save();
+                        sender.SendChatMessageToAll($"Banned {Main.PlayerNames[player.PlayerId]}");
                         AmongUsClient.Instance.KickPlayer(player.Data.OwnerId, true);
                     }
                 }
                 break;
+            case "/kick":
+                if (sender.AmOwner || sender.IsPlayerModerator())
+                {
+                    if (int.TryParse(args[1], out int playerId))
+                    {
+                        var player = Utils.GetPlayerById(playerId);
+                        sender.SendChatMessageToAll($"Kicked {Main.PlayerNames[player.PlayerId]}");
+                        AmongUsClient.Instance.KickPlayer(player.Data.OwnerId, false);
+                    }
+                }
+                break;
+            case "/vip":
             case "/addvip":
                 if (sender.AmOwner)
                 {
@@ -172,9 +179,11 @@ public static class ChatCommands
                         var n = Main.PlayerNames[player.PlayerId];
                         PlayerControlCheckNamePatch.Postfix(player, ref n);
                         ListManager.Save();
+                        sender.SendChatMessage($"Added VIP to {Main.PlayerNames[player.PlayerId]}");
                     }
                 }
                 break;
+            case "/mod":
             case "/addmod":
                 if (sender.AmOwner)
                 {
@@ -185,6 +194,7 @@ public static class ChatCommands
                         var n = Main.PlayerNames[player.PlayerId];
                         PlayerControlCheckNamePatch.Postfix(player, ref n);
                         ListManager.Save();
+                        sender.SendChatMessage($"Added Moderator to {Main.PlayerNames[player.PlayerId]}");
                     }
                 }
                 break;
@@ -233,6 +243,7 @@ public static class ChatCommands
                 sender.SendChatMessage(idstr);
                 break;
             case "/say":
+            case "/s":
                 if (Options.AllowSayCommand.Value && (sender.IsPlayerModerator() || sender.AmOwner || sender.IsPlayerDeveloper()))
                 {
                     var saystr = $"<size=75%><i>Message from {Main.PlayerNames[sender.PlayerId]}</size></i>";
@@ -289,7 +300,30 @@ public static class ChatCommands
                 
                 if (args.Length > 1 && (args[1].ToLower() == "d" || args[1].ToLower() == "disabled")) sender.SendChatMessage(db, "<color=#ff0000>Disabled Roles</color>");
                 else sender.SendChatMessage(en, "<color=#00ff00>Enabled Roles</color>");
-                
+                break;
+            
+            case "/h":
+            case "/help":
+                var stringlobby = "";
+                stringlobby += "\n<b>/color [color]</b> - Set your color (Lobby only)\n";
+                stringlobby += "\n<b>/rn [name]</b> - Set your name (Lobby only)\n";
+                stringlobby += "\n<b>/ban [playerId]</b> - Ban a player (Moderator/Host only)\n";
+                stringlobby += "\n<b>/kick [playerId]</b> - Kick a player (Moderator/Host only)\n";
+                stringlobby += "\n<b>/addvip [playerId]</b> - Add VIP to a player (Host only)\n";
+                stringlobby += "\n<b>/addmod [playerId]</b> - Add Moderator to a player (Host only)\n";
+                stringlobby += "\n<b>/start</b> - Start the game (Moderator/Host only)\n";
+
+                var stringggame = "";
+                stringggame += "\n<b>/kcount</b> - Find the # of killers remaining (In-Game)\n";
+                stringggame += "\n<b>/id</b> - Find the player IDs of each player\n";
+                stringggame += "\n<b>/say</b> - Say something to everyone (Moderator/Host only)\n";
+                stringggame += "\n<b>/bt</b> [playerId] [role] - Guess a player (In game only - can only be used by roles that can guess)\n";
+                stringggame += "\n<b>/m</b> - See the description of your role (In-Game)\n";
+                stringggame += "\n<b>/r</b> - See enabled roles\n";
+                stringggame += "\n<b>/r d</b> - See disabled roles\n";
+                stringggame += "\n<b>/r [role]</b> - See the description of a role\n";
+                sender.SendChatMessage(stringlobby, "Lobby Commands");
+                sender.SendChatMessage(stringggame, "In-Game Commands");
                 break;
         }
         
