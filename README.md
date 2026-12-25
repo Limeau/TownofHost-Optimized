@@ -25,45 +25,39 @@
 [![Total Downloads](https://img.shields.io/github/downloads/Limeau/TownofHost-Optimized/total)](../../releases)
 
 ---
-This project is licensed under the GNU General Public License version 3.0. For more details, please refer to the [LICENSE](https://github.com/Limeau/TownofHost-Optimized/blob/main/LICENSE) file.
+### This project is licensed under the GNU General Public License version 3.0. For more details, please refer to the [LICENSE](https://github.com/Limeau/TownofHost-Optimized/blob/main/LICENSE) file.
 ---
-What is TOHO?
+### What is TOHO?
 <p align="left">
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
 <br>
 </p>
 ---
-What is TOHO?
+### Main Features
 <p align="left">
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
 <br>
 </p>
 ---
-Main Features
+### Roles
 <p align="left">
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
 <br>
 </p>
 ---
-Roles
+### In-Game Settings
 <p align="left">
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
 <br>
 </p>
 ---
-In-Game Settings
+### How to Import Custom Roles
 <p align="left">
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
 <br>
 </p>
 ---
-How to Import Custom Roles
-<p align="left">
-> This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-<br>
-</p>
----
-Credit to these mods for their help
+### Credit to these mods for their help
 <p align="left">
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
 <br>
