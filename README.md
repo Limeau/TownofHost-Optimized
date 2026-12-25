@@ -154,6 +154,7 @@
 ### Credit to these mods for their help
 <p align="left">
 The following mods' code was used to help troubleshoot during early development stages:
+  
 - [EHR](https://github.com/Gurge44/EndlessHostRoles)
 - [Project: Lotus](https://github.com/Lotus-AU/LotusContinued)
 - [Older versions of TOHO](https://github.com/Limeau/TownofHost-Optimized/tree/old)
