@@ -40,12 +40,12 @@
 
 ### Main Features
 <p align="left">
-:star: <b>Importing Custom Music</b> - Place any .wav file in TOHO_DATA/Music and then press F4 in a lobby 
-:star: <b>VIP/Moderator Lists</b> - Use /addvip [id] or /addmod [id] to make a player VIP or Moderator
-:star: <b>/rn command</b> - rename yourself to anything with /rn [name]
-:star: <b>/color command</b> - switch your color using /color [color]
-:star: <b>Bean Ninja</b> - Drag and kill beans in the Main Menu
-:star: <b>Keyinds</b> - Shift + E + Enter to kill yourself as Host  | Shift + L + Enter to end game immediately | Shift + M + Enter to start or end a meeting
+:star: <b>Importing Custom Music</b> - Place any .wav file in TOHO_DATA/Music and then press F4 in a lobby <br>
+:star: <b>VIP/Moderator Lists</b> - Use /addvip [id] or /addmod [id] to make a player VIP or Moderator <br>
+:star: <b>/rn command</b> - rename yourself to anything with /rn [name] <br>
+:star: <b>/color command</b> - switch your color using /color [color] <br>
+:star: <b>Bean Ninja</b> - Drag and kill beans in the Main Menu <br>
+:star: <b>Keyinds</b> - Shift + E + Enter to kill yourself as Host  | Shift + L + Enter to end game immediately | Shift + M + Enter to start or end a meeting <br>
 </p>
 
 ---
