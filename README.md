@@ -123,6 +123,26 @@
 | Revenant     | When the Revenant is killed, they will instead kill their killer and take the role of the killer.                                                                                                    |
 | Vaporizer    | The Vaporizer can use the kill button to erase a player from a game, effectively killing them without them leaving a body.                                                                           |
 | Glitch       | The Glitch can shapeshift into someone to temporarily prevent them from calling any meetings.                                                                                                        |
+
+<br>
+
+| Modifier    | Description                                                                                                                                                                                                                            |
+| ----------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Bait        | When the Bait is killed, the killer will instantly self report.                                                                                                                                                                        |
+| Guesser     | The Guesser can use a command to guess a player's role. If they guess correctly, said player dies. If they guess incorrectly, the Guesser will die. An example of this command would be /bt [playerid] [role name], or /bt 3 crewmate. |
+| Reach       | The Reach's kill distance is longer than usual.                                                                                                                                                                                        |
+| Disregarded | The Disregarded's body cannot be reported.                                                                                                                                                                                             |
+| Fragile     | When any action is used against the Fragile, they will die.                                                                                                                                                                            |
+| Beartrap    | When the Beartrap is killed, the killer will be stuck on the body for a certain amount of time decided by the Host.                                                                                                                    |
+| Amender     | When the Amender is killed, their killer's kill cooldown will be increaced or reduced by an amount set by the Host.                                                                                                                    |
+| Flash       | The Flash will have a different speed than everyone else, usually much faster.                                                                                                                                                         |
+| Lucky       | The Lucky has a chance to evade an attack.                                                                                                                                                                                             |
+| Windy       | When the Windy is around another player, their speed will be increased or reduced, depending on the Host's settings.                                                                                                                   |
+| Adrenaline  | Every time the Adrenaline completes a task, they gain a burst of speed for a number of seconds set by the Host.                                                                                                                        |
+| Necroview   | The Necroview can see colors on the names of dead players. Red means they were an Impostor, Cyan means they were a Crewmate, Purple means they were a Coven, and Gray means they were a Neutral.                                       |
+| Egoist      | When the Egoist wins the game, no one else on their team will. They will win alone.                                                                                                                                                    |
+| Radar       | The Radar will be alerted on where the nearest player is.                                                                                                                                                                              |
+| Evader      | The Evader cannot be voted in meetings.                                                                                                                                                                                                |
 ---
 
 ### Credit to these mods for their help
