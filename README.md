@@ -34,7 +34,6 @@
   
 > 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-> 
 <br>
 </p>
 
@@ -45,7 +44,6 @@
 
 > 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-> 
 <br>
 </p>
 
@@ -56,7 +54,6 @@
 
 > 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-> 
 <br>
 </p>
 
@@ -67,7 +64,6 @@
 
 > 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-> 
 <br>
 </p>
 
@@ -78,7 +74,6 @@
 
 > 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-> 
 <br>
 </p>
 
@@ -89,7 +84,6 @@
 
 > 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-> 
 <br>
 </p>
 
