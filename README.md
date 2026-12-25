@@ -104,6 +104,25 @@
 | Firefighter                                 | When the Firefighter does a task, any active critical Sabotages will cease.                                                                                                                                   |
 | Constable                                   | The Constable can vote for themselves to immediately start another meeting after the original one. They can only do this so many times per game.                                                              |
 
+<br>
+
+| Neutral Role | Description                                                                                                                                                                                          |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Jester       | The Jester wins by being ejected from a meeting.                                                                                                                                                     |
+| Vector       | The Vector wins by venting a certain number times.                                                                                                                                                   |
+| Executioner  | The Executioner wins if their assigned target gets ejected during a meeting. If their target dies in another fashion, they will be assigned a new target. The target will be marked with a ♦ symbol. |
+| Lawyer       | The Lawyer will win with their target, no matter what. The target will be marked with a ♦ symbol.                                                                                                    |
+| Opportunist  | The Opportunist will win if they are alive at the end of the game.                                                                                                                                   |
+| Vulture      | The Vulture will win if they eat a certain amount of bodies (set by the host). Use the report button to eat a dead body. After a body is eaten, it cannot be reported.                               |
+| Innocent     | As the Innocent, you can use your kill button on someone to make them kill you. If that player is ejected in the next meeting, you will win the game.                                                |
+| Werewolf     | When the Werewolf kills someone, everyone witin a certain range of the kill (except the Werewolf) will die.                                                                                          |
+| Workaholic   | When the Workaholic completes their tasks, they will win the game alone, whether dead or alive. Everyone will be able to see who the Workaholic is.                                                  |
+| Arsonist     | The Arsonist can use the kill button to douse a player. All doused players will die after the Arsonist presses the Vanish button.                                                                    |
+| God          | The God is able to see everyone's roles. If the God survives until the end of the game, they will win alone. However, every meeting, every player will be informed of the God's presence.            |
+| Jackal       | The Jackal needs to survive until the end and kill everyone to win. The first player the Jackal attempts to murder will be recruited to their team.                                                  |
+| Revenant     | When the Revenant is killed, they will instead kill their killer and take the role of the killer.                                                                                                    |
+| Vaporizer    | The Vaporizer can use the kill button to erase a player from a game, effectively killing them without them leaving a body.                                                                           |
+| Glitch       | The Glitch can shapeshift into someone to temporarily prevent them from calling any meetings.                                                                                                        |
 ---
 
 ### Credit to these mods for their help
