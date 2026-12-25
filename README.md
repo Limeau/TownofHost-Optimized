@@ -48,11 +48,22 @@
 ---
 
 ### Roles
-<p align="left">
-
-> 
-> This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-</p>
+| Impostor Role                               | Description                                                                                                                                                                                                   |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Vampire                                     | When the Vampire kills, their kill will be delayed by a certain amount of time before it takes place.                                                                                                         |
+| Eraser                                      | When the Eraser votes for someone, their role will be erased, meaning they will become a vanilla role. Neutrals will revert to becoming Crewmates, and Coven will not be affected.                            |
+| Bounty Hunter                               | When the Bounty Hunter kills their target, they will not have a full kill cooldown. When they kill someone else, they will have an extremely high kill cooldown. The target will be marked with a red star.   |
+| Kamikaze                                    | The Kamikaze can Shapeshift into a player to add them to a list. After the Kamikaze dies, everyone on the list will also die.                                                                                 |
+| Sun                                         | When the Sun is alive, after each meeting, a random player (that is not an Impostor) will die.                                                                                                                |
+| Cleaner                                     | When the Cleaner makes a kill, the body will not be able to be reported by anyone.                                                                                                                            |
+| Time Thief                                  | When the Time Thief is alive, meetings will slowly have less and less time!                                                                                                                                   |
+| Agent                                       | When a body killed by the Agent is reported, the reporter will become a Madmate.                                                                                                                              |
+| Witch                                       | The Witch can curse a player. When they are cursed, everyone will receive a message in the meeting on who was cursed. After the meeting is over, if you are still alive, everyone who was cursed will die.    |
+| Detonator                                   | Using your kill button, you can mark a player. Using your Vanish button, you can set the marked player off as a bomb. Everyone near the marked player will die. You cannot kill normally.                     |
+| Bane                                        | The Bane can place a temporary landmine anywhere on the map. If any player (except the Bane) steps on the landmine before it expires, they will die.                                                          |
+| Fury                                        | The Fury can use the Vanish button to rage. During rage, they have no kill cooldown and are twice as fast. Everyone will be alerted when the Fury is in Rage.                                                 |
+| Stealth                                     | When the Stealth kills, everyone around the Stealth will be blinded for a set amount of time.                                                                                                                 | 
+| Puppeteer                                   | The Puppeteer can use the kill button to force a player to murder someone else. If the player does not murder someone in time, they will die.                                                                 |
 
 ---
 
