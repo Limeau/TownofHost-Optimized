@@ -149,6 +149,7 @@ public static class ModernPkg
         
         var evader = new CustomRoles("Limeau.Evader", "Evader", "You are immune to ejections!", "The Evader cannot be voted in meetings.", "#e08036", RoleTypes.Crewmate, RoleCategories.Modifier);
         evader.AddOnVote((UnityAction<PlayerControl, PlayerControl>)((PlayerControl voter, PlayerControl target) => { }), isTarget: true, allow: false);
+        evader.SetupScreenshot("TOHO.Resources.RoleScreenshots.Evader.png");
     }
 }
 
