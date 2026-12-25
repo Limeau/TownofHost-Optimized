@@ -47,6 +47,24 @@
 
 ---
 
+### In-Game Settings
+<p align="left">
+
+> 
+> This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+</p>
+
+---
+
+### How to Import Custom Roles
+<p align="left">
+
+> 
+> This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+</p>
+
+---
+
 ### Roles
 | Impostor Role                               | Description                                                                                                                                                                                                   |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -65,23 +83,26 @@
 | Stealth                                     | When the Stealth kills, everyone around the Stealth will be blinded for a set amount of time.                                                                                                                 | 
 | Puppeteer                                   | The Puppeteer can use the kill button to force a player to murder someone else. If the player does not murder someone in time, they will die.                                                                 |
 
----
+<br>
 
-### In-Game Settings
-<p align="left">
-
-> 
-> This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-</p>
-
----
-
-### How to Import Custom Roles
-<p align="left">
-
-> 
-> This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
-</p>
+| Crewmate Role                               | Description                                                                                                                                                                                                   |
+| ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Sheriff                                     | The Sheriff can use their kill button to kill a player. However, if the Sheriff tries to kill a Crewmate, they will die instead.                                                                              |
+| Doctor                                      | The Doctor can see the role that dead players were killed by.                                                                                                                                                 |
+| Guardian                                    | The Guardian cannot be murdered when their tasks are completed.                                                                                                                                               |
+| Knight                                      | The Knight can kill any player in the game, but they can only kill one time.                                                                                                                                  |
+| Medic                                       | The Medic can protect any player in the game, but can only protect one player at a time. A shield only lasts for one attempted kill.                                                                          |
+| Bastion                                     | The Bastion can vent to place a bomb. If anyone uses that vent, they will die. Only one bomb can be placed at a time.                                                                                         |
+| Deputy                                      | The Deputy can use their kill button to reset the kill cooldown of another player, 'handcuffing' them.                                                                                                        |
+| President                                   | The President can use the command '/finish' to immediately end a meeting.                                                                                                                                     |
+| Snitch                                      | The Snitch can finish their tasks to be aware of which players are Impostors. They must call a meeting to receive their information. When the Snitch completes their tasks, Impostors will get an alert.      |
+| Mayor                                       | The Mayor can use their vent button to call a meeting from anywhere in the map. They also have a certain amount of extra votes determined by the Host.                                                        |
+| Avenger                                     | When the Avenger is killed, their killer is cursed and will die after a number of seconds set by the Host. The curse waits until any meeting that is in progress has ended.                                   |
+| Druid                                       | The Druid is a Crewmate with the ability to Shapeshift into other players.                                                                                                                                    |
+| Valkyrie                                    | When the Valkyrie is killed, they will be teleported to another spot on the map. They have a certain amount of time to find their killer and kill them to stay alive.                                         | 
+| Altruist                                    | The Altruist can use the Report button to bring a player back to life. The Altruist themselves will die.                                                                                                      |
+| Firefighter                                 | When the Firefighter does a task, any active critical Sabotages will cease.                                                                                                                                   |
+| Constable                                   | The Constable can vote for themselves to immediately start another meeting after the original one. They can only do this so many times per game.                                                              |
 
 ---
 
