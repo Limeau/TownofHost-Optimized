@@ -31,7 +31,11 @@
 
 ### What is TOHO?
 <p align="left">
+  
+> 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+> 
+
 <br>
 </p>
 
@@ -39,7 +43,11 @@
 
 ### Main Features
 <p align="left">
+
+> 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+> 
+
 <br>
 </p>
 
@@ -47,7 +55,11 @@
 
 ### Roles
 <p align="left">
+
+> 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+> 
+
 <br>
 </p>
 
@@ -55,7 +67,11 @@
 
 ### In-Game Settings
 <p align="left">
+
+> 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+> 
+
 <br>
 </p>
 
@@ -63,7 +79,11 @@
 
 ### How to Import Custom Roles
 <p align="left">
+
+> 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+> 
+
 <br>
 </p>
 
@@ -71,7 +91,11 @@
 
 ### Credit to these mods for their help
 <p align="left">
+
+> 
 > This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+> 
+
 <br>
 </p>
 
