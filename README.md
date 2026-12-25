@@ -155,9 +155,9 @@
 <p align="left">
 The following mods' code was used to help troubleshoot during early development stages:
   
-:star: <b> [EHR](https://github.com/Gurge44/EndlessHostRoles) </b>
-:star: <b> [Project: Lotus](https://github.com/Lotus-AU/LotusContinued) </b>
-:star: <b> [Older versions of TOHO](https://github.com/Limeau/TownofHost-Optimized/tree/old) </b>
+:star: <b> [EHR](https://github.com/Gurge44/EndlessHostRoles) </b><br>
+:star: <b> [Project: Lotus](https://github.com/Lotus-AU/LotusContinued) </b><br>
+:star: <b> [Older versions of TOHO](https://github.com/Limeau/TownofHost-Optimized/tree/old) </b><br>
 
 Town of Host: Optimized is based on [Town of Host: Enhanced](https://github.com/0xDrMoe/TownofHost-Enhanced). The project was forked in July of 2024. 
 </p>
