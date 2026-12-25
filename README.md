@@ -52,9 +52,46 @@
 
 ### In-Game Settings
 <p align="left">
+Ejection Settings<br>
+:star: <b>Show Impostors remaining on ejection</b><br>
+:star: <b>Show Neutrals remaining on ejection</b><br>
+:star: <b>Show Coven remaining on ejection</b><br>
+:star: <b>Confirm Ejections Mode</b> - Show Nothing | Show Team | Show Role<br>
 
-> 
-> This is placeholder text. I havent finished writing this yet. Sucks to be you, you dont get to see all the cool things Im going to write yet.
+Game Settings<br>
+:star: <b>Ghosts dont count toward tasks</b><br>
+:star: <b>Disable Task Win</b><br>
+:star: <b>Disable Sabotages</b><br>
+:star: <b>Disable Door Closures</b><br>
+:star: <b>Enable Auto Start</b><br>
+:star: <b>Enable Comms Camouflage</b><br>
+:star: <b>Enable Random Maps Mode</b><br>
+:star: <b>Crewmates can guess</b><br>
+:star: <b>Impostors can guess</b><br>
+:star: <b>Neutrals can guess</b><br>
+:star: <b>Coven can guess</b><br>
+:star: <b>Default Protect cooldown</b><br>
+:star: <b># of Impostors</b><br>
+:star: <b># of Neutral Killers</b><br>
+:star: <b># of Neutral Non-Killers</b><br>
+:star: <b># of Coven</b><br>
+:star: <b># of Modifiers per player</b><br>
+:star: <b>Sabotage Cooldown (in seconds)</b><br>
+
+Lobby Settings<br>
+:star: <b>Enable Gradient Tags</b><br>
+:star: <b>Enable /kcount command in-game</b><br>
+:star: <b>Kick players with Invalid friend codes</b><br>
+:star: <b>Apply VIP List</b><br>
+:star: <b>Apply Ban List</b><br>
+:star: <b>Apply Moderator List</b><br>
+:star: <b>Allow Moderators to use /start</b><br>
+:star: <b>Allow Moderators to use /say</b><br>
+:star: <b>Automatically restart the lobby after the game ends</b><br>
+:star: <b>No Game End (dev tool)</b><br>
+:star: <b>Amount of time that must pass before Auto-Starting (in seconds)</b><br>
+:star: <b>Players required to Auto-Start</b><br>
+:star: <b>Auto-start Start Timer (in seconds)</b><br>
 </p>
 
 ---
