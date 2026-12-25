@@ -1,5 +1,6 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
+using TOHO;
 
 namespace TOHO;
 
@@ -30,8 +31,7 @@ class LateTask
         Tasks.Add(this);
         if (name != "")
             if (shoudLog)
-                Logger.Info("\"" + name + "\" is created", "LateTask");
-    }
+                Main.Logger.LogInfo($"\"{name}\" is created: LateTask");    }
     public static void Update(float deltaTime)
     {
         var TasksToRemove = new List<LateTask>();
@@ -43,13 +43,13 @@ class LateTask
                 {
                     if (task.name != "")
                         if (task.shouldLog)
-                            Logger.Info($"\"{task.name}\" is finished", "LateTask");
+                            Main.Logger.LogInfo($"\"{task.name}\" is finished: LateTask");
                     TasksToRemove.Add(task);
                 }
             }
             catch (Exception ex)
             {
-                Logger.Error($"{ex.GetType()}: {ex.Message}  in \"{task.name}\"\n{ex.StackTrace}", "LateTask.Error", false);
+                Main.Logger.LogInfo($"\"{task.name}\" had an exception. {ex.Message}");
                 TasksToRemove.Add(task);
             }
         }

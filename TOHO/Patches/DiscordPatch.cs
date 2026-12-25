@@ -1,13 +1,11 @@
-using AmongUs.Data;
+﻿using AmongUs.Data;
 using Discord;
 using InnerNet;
-using System;
 using HarmonyLib;
+using System;
 
 namespace TOHO.Patches
 {
-#if ANDROID
-#else
     // Originally from Town of Us Rewritten, by Det
     [HarmonyPatch(typeof(ActivityManager), nameof(ActivityManager.UpdateActivity))]
     public class DiscordRPC
@@ -16,63 +14,43 @@ namespace TOHO.Patches
         private static string region = "";
         public static void Prefix([HarmonyArgument(0)] Activity activity)
         {
-            if (activity == null) return;
+            if (activity == null || OperatingSystem.IsAndroid()) return;
 
-            var details = $"TOHO v{Main.PluginDisplayVersion + Main.PluginDisplaySuffix}";
+            var details = $"TOHO {Main.DisplayVersion + Main.DisplaySuffix}";
             activity.Details = details;
 
             activity.Assets = new ActivityAssets
             {
-                LargeImage = "https://i.imgur.com/W6HMVgD.png"
+                LargeImage = "https://i.imgur.com/7c1JEZC.png"
             };
-
-            try
-            {
-                if (activity.State != "In Menus")
-                {
-                    if (!DataManager.Settings.Gameplay.StreamerMode)
-                    {
-                        int maxSize = GameOptionsManager.Instance.CurrentGameOptions.MaxPlayers;
-                        if (GameStates.IsLobby)
-                        {
-                            lobbycode = GameCode.IntToGameName(AmongUsClient.Instance.GameId);
-                            region = Utils.GetRegionName();
-                        }
-
-                        if (lobbycode != "" && region != "")
-                        {
-                            if (GameStates.IsNormalGame)
-                                details = $"TOHO - {lobbycode} ({region})";
-
-                            else if (GameStates.IsHideNSeek)
-                                details = $"TOHO Hide & Seek - {lobbycode} ({region})";
-                        }
-
-                        activity.Details = details;
+            if (activity.State != "In Menus") 
+            { 
+                if (!DataManager.Settings.Gameplay.StreamerMode) 
+                { 
+                    if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Joined) 
+                    { 
+                        lobbycode = GameCode.IntToGameName(AmongUsClient.Instance.GameId);
+                        region = Utils.GetRegionName();
+                        details = $"TOHO {Main.DisplayVersion + Main.DisplaySuffix} ({lobbycode} - {region})";
                     }
-                    else
+
+                    
+                    if (lobbycode != "" && region != "")
                     {
-                        if (GameStates.IsNormalGame)
-                            details = $"TOHO v{Main.PluginDisplayVersion + Main.PluginDisplaySuffix}";
-
-                        else if (GameStates.IsHideNSeek)
-                            details = $"TOHO v{Main.PluginDisplayVersion + Main.PluginDisplaySuffix} - Hide & Seek";
-
-                        else details = $"TOHO v{Main.PluginDisplayVersion + Main.PluginDisplaySuffix}";
-
-                        activity.Details = details;
+                        if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started)
+                            details = $"TOHO {Main.DisplayVersion + Main.DisplaySuffix} ({lobbycode} - {region})";
                     }
+
+                    activity.Details = details;
                 }
-            }
-
-            catch (ArgumentException ex)
-            {
-                Logger.Error("Error in updating discord rpc", "DiscordPatch");
-                Logger.Exception(ex, "DiscordPatch");
-                details = $"TOHO v{Main.PluginDisplayVersion + Main.PluginDisplaySuffix}";
-                activity.Details = details;
+                else
+                {
+                    if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Joined) details = $"TOHO {Main.DisplayVersion + Main.DisplaySuffix}";
+                    if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started) details = $"TOHO {Main.DisplayVersion + Main.DisplaySuffix}";
+                    activity.Details = details;
+                        
+                }
             }
         }
     }
-#endif
 }

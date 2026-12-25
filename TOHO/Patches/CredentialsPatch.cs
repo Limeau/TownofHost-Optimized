@@ -1,9 +1,9 @@
+﻿using System;
 using System.Text;
 using HarmonyLib;
 using TMPro;
-using TOHO.Modules;
 using UnityEngine;
-using static TOHO.Translator;
+using Object = UnityEngine.Object;
 
 namespace TOHO;
 
@@ -11,8 +11,7 @@ namespace TOHO;
 class PingTrackerUpdatePatch
 {
     public static PingTracker Instance;
-    private static int DelayUpdate = 0;
-    private static readonly StringBuilder sb = new();
+    private static string sb = string.Empty;
 
     private static bool Prefix(PingTracker __instance)
     {
@@ -20,22 +19,9 @@ class PingTrackerUpdatePatch
         {
             Instance = __instance;
             
-            DelayUpdate--;
-
-            if (DelayUpdate > 0 && sb.Length > 0)
-            {
-                ChangeText(__instance);
-                __instance.aspectPosition.DistanceFromEdge = GetPingPosition();
-                __instance.text.text = sb.ToString();
-                return false;
-            }
-
-            DelayUpdate = GameStates.IsLobby ? 500 : 1000;
-
-            ChangeText(__instance);
-            sb.Clear();
-
-            sb.Append(Main.credentialsText);
+            __instance.text.alignment = TextAlignmentOptions.Center;
+            __instance.text.outlineColor = Color.black;
+            __instance.text.outlineWidth = 0.40f; 
 
             var ping = AmongUsClient.Instance.Ping;
             string pingcolor = "#ff4500";
@@ -43,99 +29,26 @@ class PingTrackerUpdatePatch
             else if (ping < 100) pingcolor = "#7bc690";
             else if (ping < 200) pingcolor = "#f3920e";
             else if (ping < 400) pingcolor = "#ff146e";
-            sb.Append($"\r\n<color={pingcolor}>Ping: {ping} ms</color>\r\n<color=#a54aff>Server: <color=#f34c50>{Utils.GetRegionName()}</color>");
-
-            if (!GameStates.IsModHost)
-            {
-                //CheckIsModHost = true;
-                sb.Append($"\r\n{Utils.ColorString(Color.red, GetString("Warning.NoModHost"))}");
-            }
-
-            if (Main.ShowFPS.Value)
-            {
-                var FPSGame = 1.0f / Time.deltaTime;
-                Color fpscolor = Color.green;
-
-                if (FPSGame < 20f) fpscolor = Color.red;
-                else if (FPSGame < 40f) fpscolor = Color.yellow;
-
-                sb.Append($"\r\n{Utils.ColorString(fpscolor, Utils.ColorString(Color.cyan, GetString("FPSGame")) + ((int)FPSGame).ToString())}");
-            }
-
-            if (Main.ShowTextOverlay.Value)
-            {
-                var sbOverlay = new StringBuilder();
-                if (Options.LowLoadMode.GetBool()) sbOverlay.Append($"\r\n{Utils.ColorString(Color.green, GetString("Overlay.LowLoadMode"))}");
-                if (Options.NoGameEnd.GetBool()) sbOverlay.Append($"\r\n{Utils.ColorString(Color.red, GetString("Overlay.NoGameEnd"))}");
-                if (Options.GuesserMode.GetBool()) sbOverlay.Append($"\r\n{Utils.ColorString(Color.yellow, GetString("Overlay.GuesserMode"))}");
-                if (Options.AllowConsole.GetBool() && PlayerControl.LocalPlayer.FriendCode.GetDevUser().DeBug) sbOverlay.Append($"\r\n{Utils.ColorString(Color.red, GetString("Overlay.AllowConsole"))}");
-                if (DebugModeManager.IsDebugMode) sbOverlay.Append($"\r\n{Utils.ColorString(Color.green, GetString("Overlay.DebugMode"))}");
-
-                if (sbOverlay.Length > 0)
-                    sb.Append(sbOverlay);
-            }
-
-            __instance.aspectPosition.DistanceFromEdge = GetPingPosition();
-            __instance.text.text = sb.ToString();
+            sb = $"\r\n<size=75%><color={Main.ModColor}>TOHO</color> {Main.DisplayVersion}<color=#808080>{Main.DisplaySuffix}</color>\n<color={pingcolor}>Ping: {ping} ms</color>\r\n<color=#a54aff>Server: <color=#f34c50>{Utils.GetRegionName()}</color></size>";
+            
+            __instance.transform.position = GetPingPosition();
+            __instance.text.text = sb;
 
             return false;
         }
-        catch
+        catch (Exception e)
         {
-            DelayUpdate = 0;
-            sb.Clear();
-
+            sb = "";
+            Main.Logger.LogInfo($"{e}");
             return false;
         }
     }
     private static Vector3 GetPingPosition()
     {
-        var settingButtonTransformPosition = DestroyableSingleton<HudManager>.Instance.SettingsButton.transform.localPosition;
-        var offset_x = settingButtonTransformPosition.x - 1.58f;
-        var offset_y = settingButtonTransformPosition.y + 3.2f;
-        Vector3 position;
-        if (!Main.ShowTextOverlay.Value)
-        {
-            offset_y += 0.1f;
-        }
-        if (AmongUsClient.Instance.IsGameStarted)
-        {
-            if (DestroyableSingleton<HudManager>.Instance && !HudManager.Instance.Chat.isActiveAndEnabled)
-            {
-                offset_x += 0.7f; // Additional offsets for chat button if present
-            }
-            else
-            {
-                offset_x += 0.1f;
-            }
-
-            position = new Vector3(offset_x, offset_y, 0f);
-        }
-        else
-        {
-            position = new Vector3(offset_x, offset_y, 0f);
-        }
-
+        var offset_x = 0f;
+        var offset_y = 0.5f;
+        Vector3 position = new Vector3(offset_x, offset_y, 1000f);
         return position;
-    }
-    private static void ChangeText(PingTracker __instance)
-    {
-        __instance.text.alignment = TextAlignmentOptions.Right;
-        __instance.text.outlineColor = Color.black;
-
-        if (Main.ShowTextOverlay.Value || Main.ShowFPS.Value)
-        {
-            var language = DestroyableSingleton<TranslationController>.Instance.currentLanguage.languageID;
-            __instance.text.outlineWidth = language switch
-            {
-                SupportedLangs.Russian or SupportedLangs.Japanese or SupportedLangs.SChinese or SupportedLangs.TChinese => 0.25f,
-                _ => 0.40f,
-            };
-        }
-        else
-        {
-            __instance.text.outlineWidth = 0.40f;
-        }
     }
 }
 [HarmonyPatch(typeof(VersionShower), nameof(VersionShower.Start))]
@@ -144,24 +57,16 @@ class VersionShowerStartPatch
     static TextMeshPro SpecialEventText;
     private static void Postfix(VersionShower __instance)
     {
-        Main.credentialsText = $"<size=100%><b><color={Main.ModColor}>{Main.ModName}</color> <color=#00ac03>v{Main.PluginDisplayVersion}</color></b>{Main.PluginDisplaySuffix}</size>";
+        var credentialsText = $"<size=100%><b><color={Main.ModColor}>{Main.ModName}</color> <color=#1f74ac>{Main.DisplayVersion}</color></b>{Main.DisplaySuffix}</size>";
         var buildtype = "";
 
-        Logger.Info($"v{Main.PluginVersion}, {buildtype}:{ThisAssembly.Git.Branch}:({ThisAssembly.Git.Commit}), link [{ThisAssembly.Git.RepositoryUrl}], dirty: [{ThisAssembly.Git.IsDirty}]", "TOHO version");
+        Main.Logger.LogInfo($"v{Main.DisplayVersion}, {buildtype}:{ThisAssembly.Git.Branch}:({ThisAssembly.Git.Commit}), link [{ThisAssembly.Git.RepositoryUrl}], dirty: [{ThisAssembly.Git.IsDirty}]");
 
         var credentials = Object.Instantiate(__instance.text);
-        credentials.text = Main.credentialsText;
+        credentials.text = credentialsText;
         credentials.alignment = TextAlignmentOptions.Center;
         credentials.transform.position = new Vector3(0f, 2.67f, -2f);
         credentials.fontSize = credentials.fontSizeMax = credentials.fontSizeMin = 2f;
-
-        ErrorText.Create(__instance.text);
-        if (Main.hasArgumentException && ErrorText.Instance != null)
-        {
-            ErrorText.Instance.AddError(ErrorCode.Main_DictionaryError);
-        }
-
-        VersionChecker.Check();
 
         if (SpecialEventText == null && MainMenuManagerStartPatch.TOHOLogo != null)
         {
@@ -175,7 +80,7 @@ class VersionShowerStartPatch
         }
         if (SpecialEventText != null)
         {
-            SpecialEventText.enabled = MainMenuManagerStartPatch.amongUsLogo != null;
+            SpecialEventText.enabled = MainMenuManagerStartPatch.TOHOLogo != null;
         }
         if (Main.IsInitialRelease)
         {
@@ -185,23 +90,5 @@ class VersionShowerStartPatch
                 SpecialEventText.color = col;
             }
         }
-    }
-}
-[HarmonyPatch(typeof(ModManager), nameof(ModManager.LateUpdate))]
-class ModManagerLateUpdatePatch
-{
-    public static void Prefix(ModManager __instance)
-    {
-        __instance.ShowModStamp();
-
-        LateTask.Update(Time.deltaTime);
-        CheckMurderPatch.Update();
-    }
-    public static void Postfix(ModManager __instance)
-    {
-        var offset_y = HudManager.InstanceExists ? 1.8f : 0.9f;
-        __instance.ModStamp.transform.position = AspectPosition.ComputeWorldPosition(
-            __instance.localCamera, AspectPosition.EdgeAlignments.RightTop,
-            new Vector3(0.4f, offset_y, __instance.localCamera.nearClipPlane + 0.1f));
     }
 }

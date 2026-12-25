@@ -1,4 +1,6 @@
 ﻿using HarmonyLib;
+using InnerNet;
+using UnityEngine;
 
 namespace TOHO.Patches;
 
@@ -7,17 +9,14 @@ class ServerUpdatePatch
 {
     static void Postfix(ref int __result)
     {
-        if (GameStates.IsLocalGame)
+        if (AmongUsClient.Instance.NetworkMode == NetworkModes.LocalGame)
         {
-            Logger.Info($"IsLocalGame: {__result}", "VersionServer");
+            Main.Logger.LogInfo($"IsLocalGame: {__result}");
         }
-        if (GameStates.IsOnlineGame)
+        if (AmongUsClient.Instance.NetworkMode == NetworkModes.OnlineGame)
         {
-            // Changing server version for AU mods
-
-            //if (!Main.VersionCheat.Value)
             __result += 25;
-            Logger.Info($"IsOnlineGame: {__result}", "VersionServer");
+            Main.Logger.LogInfo($"IsOnlineGame: {__result}");
         }
     }
 }
@@ -28,5 +27,48 @@ public static class IsVersionModdedPatch
     {
         __result = true;
         return false;
+    }
+}
+
+[HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.CheckName))]
+class PlayerControlCheckNamePatch
+{
+    public static void Postfix(PlayerControl __instance, ref string playerName)
+    {
+        if (!AmongUsClient.Instance.AmHost) return;
+        
+        playerName = __instance.Data.PlayerName ?? playerName;
+        
+        if (!Main.PlayerNames.ContainsKey(__instance.PlayerId))
+        {
+            Main.PlayerNames.Add(__instance.PlayerId, playerName);
+        }
+
+        if (AmongUsClient.Instance.GameState == InnerNet.InnerNetClient.GameStates.Joined)
+        {
+            if (__instance.AmOwner)
+            {
+                var ht = "";
+                if (__instance.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+                ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
+                if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", new Color32(180, 126, 222, byte.MaxValue), new Color32(255, 255, 255, byte.MaxValue))}</size> - {Utils.GradientColorText(Main.PlayerNames[__instance.PlayerId], __instance.CurrentOutfit.ColorId)}";
+                if (playerName != ht) __instance.RpcSetName(ht);
+            }
+            else if (__instance.IsPlayerBanned()) AmongUsClient.Instance.KickPlayer(__instance.Data.OwnerId, true);
+            else if (__instance.IsPlayerModerator())
+            {
+                var mt = "";
+                if (__instance.IsPlayerDeveloper()) mt += "<size=75%><color=#ff0000>Developer</color></size> - ";
+                mt += $"<size=75%><color=#00ffff>Moderator</color></size> - <color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
+                if (playerName != mt) __instance.RpcSetName(mt);
+            }
+            else if (__instance.IsPlayerVip())
+            {
+                var vt = "";
+                if (__instance.IsPlayerDeveloper()) vt += "<size=75%><color=#ff0000>Developer</color></size> - ";
+                vt += $"<size=75%><color=#ffff00>VIP</color></size> - <color={Utils.ColorText(__instance.CurrentOutfit.ColorId)}>{Main.PlayerNames[__instance.PlayerId]}</color>";
+                if (playerName != vt) __instance.RpcSetName(vt);
+            }
+        }
     }
 }
