@@ -178,6 +178,7 @@ Lobby Settings<br>
 | Egoist      | When the Egoist wins the game, no one else on their team will. They will win alone.                                                                                                                                                    |
 | Radar       | The Radar will be alerted on where the nearest player is.                                                                                                                                                                              |
 | Evader      | The Evader cannot be voted in meetings.                                                                                                                                                                                                |
+
 ---
 
 ### Credit to these mods for their help
@@ -189,6 +190,15 @@ The following mods' code was used to help troubleshoot during early development 
 :star: <b> [Older versions of TOHO](https://github.com/Limeau/TownofHost-Optimized/tree/old) </b><br>
 
 Town of Host: Optimized is based on [Town of Host: Enhanced](https://github.com/0xDrMoe/TownofHost-Enhanced). The project was forked in July of 2024. 
+</p>
+
+---
+
+### Credit to these Artists for contributing to the project
+<p>
+
+🎨 <b>thepuffballgd</b> (discord)
+
 </p>
 
 ---
