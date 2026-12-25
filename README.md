@@ -66,6 +66,12 @@
 ---
 
 ### Roles
+
+> [!WARNING]
+> This mod is still being worked on and is in Beta stages. Not all roles are complete, and more will be coming out very frequently.
+
+<br>
+
 | Impostor Role                               | Description                                                                                                                                                                                                   |
 | ------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Vampire                                     | When the Vampire kills, their kill will be delayed by a certain amount of time before it takes place.                                                                                                         |
