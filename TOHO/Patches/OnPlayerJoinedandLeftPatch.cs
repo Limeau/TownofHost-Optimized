@@ -4,6 +4,7 @@ using System.Text.RegularExpressions;
 using HarmonyLib;
 using InnerNet;
 using TOHO;
+using UnityEngine;
 
 
 [HarmonyPatch(typeof(AmongUsClient), nameof(AmongUsClient.OnGameJoined))]
@@ -34,6 +35,13 @@ class OnGameJoinedPatch
             msg += $"\nTo see current enabled and disabled roles, send <b>/r</b> in chat.";
             msg += $"\nMore information is available at our Discord server! gg/syBVHrkdE3";
             PlayerControl.LocalPlayer.SendChatMessage(msg, "Welcome to <color=#b47ede>TOHO</color>!");
+            
+            var ht = "";
+            if (PlayerControl.LocalPlayer.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+            ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
+            if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", new Color32(180, 126, 222, byte.MaxValue), new Color32(255, 255, 255, byte.MaxValue))}</size> - {Utils.GradientColorText(Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId], PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}";
+
+            PlayerControl.LocalPlayer.RpcSetName(ht);
         }, 3f, "Default TOHO entry");
     }
 }
@@ -148,13 +156,29 @@ public static class OnPlayerJoinedPatch
 
         _ = new LateTask(() =>
         {
-            var ht =
-                $"<color={Utils.ColorText(client.Character.CurrentOutfit.ColorId)}>{Main.PlayerNames[client.Character.PlayerId]}</color>";
-            if (Options.GradientTagsOpt.Value)
-                ht =
-                    $"{Utils.GradientColorText(Main.PlayerNames[client.Character.PlayerId], client.Character.CurrentOutfit.ColorId)}";
+            Main.PlayerNames[client.Character.PlayerId] = client.PlayerName;
+            
+            var ht = $"<color={Utils.ColorText(client.Character.CurrentOutfit.ColorId)}>{Main.PlayerNames[client.Character.PlayerId]}</color>";
+            if (Options.GradientTagsOpt.Value) ht = $"{Utils.GradientColorText(Main.PlayerNames[client.Character.PlayerId], client.Character.CurrentOutfit.ColorId)}";
+            
+            if (client.Character.AmOwner)
+            { }
+            else if (client.Character.IsPlayerBanned()) AmongUsClient.Instance.KickPlayer(client.Character.Data.OwnerId, true);
+            else if (client.Character.IsPlayerModerator())
+            {
+                ht = "";
+                if (client.Character.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+                ht += $"<size=75%><color=#00ffff>Moderator</color></size> - <color={Utils.ColorText(client.Character.CurrentOutfit.ColorId)}>{Main.PlayerNames[client.Character.PlayerId]}</color>";
+            }
+            else if (client.Character.IsPlayerVip())
+            {
+                ht = "";
+                if (client.Character.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+                ht += $"<size=75%><color=#ffff00>VIP</color></size> - <color={Utils.ColorText(client.Character.CurrentOutfit.ColorId)}>{Main.PlayerNames[client.Character.PlayerId]}</color>";
+            }
+            
             if (playerName != ht) client.Character.RpcSetName(ht);
-        }, 1f, "Set Player Name");
+        }, 2f, "Set Player Name");
 
         if (AmongUsClient.Instance.AmHost && HasInvalidFriendCode(client.FriendCode) && Options.KickPlayerFriendCodeInvalid.Value)
         {
