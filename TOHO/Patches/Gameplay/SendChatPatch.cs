@@ -122,8 +122,8 @@ public static class ChatCommands
                         break;
                     }
                     sender.RpcSetColor(color);
-                    string n = "";
-                    PlayerControlCheckNamePatch.Postfix(sender, ref n);
+                    var ht = OnPlayerJoinedPatch.NameLobbyString(sender);
+                    sender.RpcSetName(ht);
                     sender.SendChatMessage("Your color was successfully set.");
                 }
                 break;
@@ -139,8 +139,8 @@ public static class ChatCommands
                         break;
                     }
                     Main.PlayerNames[sender.PlayerId] = subArgs;
-                    string n = "";
-                    PlayerControlCheckNamePatch.Postfix(sender, ref n);
+                    var ht = OnPlayerJoinedPatch.NameLobbyString(sender);
+                    sender.RpcSetName(ht);
                     sender.SendChatMessage("Your name was successfully set.");
                 }
                 break;
@@ -176,8 +176,8 @@ public static class ChatCommands
                     {
                         var player = Utils.GetPlayerById(playerId);
                         ListManager.VipList.Add(player.FriendCode);
-                        var n = Main.PlayerNames[player.PlayerId];
-                        PlayerControlCheckNamePatch.Postfix(player, ref n);
+                        var ht = OnPlayerJoinedPatch.NameLobbyString(sender);
+                        sender.RpcSetName(ht);  
                         ListManager.Save();
                         sender.SendChatMessage($"Added VIP to {Main.PlayerNames[player.PlayerId]}");
                     }
@@ -191,8 +191,8 @@ public static class ChatCommands
                     {
                         var player = Utils.GetPlayerById(playerId);
                         ListManager.ModList.Add(player.FriendCode);
-                        var n = Main.PlayerNames[player.PlayerId];
-                        PlayerControlCheckNamePatch.Postfix(player, ref n);
+                        var ht = OnPlayerJoinedPatch.NameLobbyString(sender);
+                        sender.RpcSetName(ht);
                         ListManager.Save();
                         sender.SendChatMessage($"Added Moderator to {Main.PlayerNames[player.PlayerId]}");
                     }

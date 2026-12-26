@@ -157,25 +157,8 @@ public static class OnPlayerJoinedPatch
         _ = new LateTask(() =>
         {
             Main.PlayerNames[client.Character.PlayerId] = client.PlayerName;
-            
-            var ht = $"<color={Utils.ColorText(client.Character.CurrentOutfit.ColorId)}>{Main.PlayerNames[client.Character.PlayerId]}</color>";
-            if (Options.GradientTagsOpt.Value) ht = $"{Utils.GradientColorText(Main.PlayerNames[client.Character.PlayerId], client.Character.CurrentOutfit.ColorId)}";
-            
-            if (client.Character.AmOwner)
-            { }
-            else if (client.Character.IsPlayerBanned()) AmongUsClient.Instance.KickPlayer(client.Character.Data.OwnerId, true);
-            else if (client.Character.IsPlayerModerator())
-            {
-                ht = "";
-                if (client.Character.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
-                ht += $"<size=75%><color=#00ffff>Moderator</color></size> - <color={Utils.ColorText(client.Character.CurrentOutfit.ColorId)}>{Main.PlayerNames[client.Character.PlayerId]}</color>";
-            }
-            else if (client.Character.IsPlayerVip())
-            {
-                ht = "";
-                if (client.Character.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
-                ht += $"<size=75%><color=#ffff00>VIP</color></size> - <color={Utils.ColorText(client.Character.CurrentOutfit.ColorId)}>{Main.PlayerNames[client.Character.PlayerId]}</color>";
-            }
+
+            var ht = NameLobbyString(client.Character);
             
             if (playerName != ht) client.Character.RpcSetName(ht);
         }, 2f, "Set Player Name");
@@ -189,6 +172,33 @@ public static class OnPlayerJoinedPatch
             AmongUsClient.Instance.KickPlayer(client.Id, false);
             Main.Logger.LogInfo($"Kicked a player {client?.PlayerName} because they have an invalid friend code");
         }
+    }
+
+    public static string NameLobbyString(PlayerControl clientCharacter)
+    {
+        var ht = $"<color={Utils.ColorText(clientCharacter.CurrentOutfit.ColorId)}>{Main.PlayerNames[clientCharacter.PlayerId]}</color>";
+        if (Options.GradientTagsOpt.Value) ht = $"{Utils.GradientColorText(Main.PlayerNames[clientCharacter.PlayerId], clientCharacter.CurrentOutfit.ColorId)}";
+
+        if (clientCharacter.AmOwner)
+        {
+            ht = "";
+            if (clientCharacter.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+            ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
+        }
+        else if (clientCharacter.IsPlayerBanned()) AmongUsClient.Instance.KickPlayer(clientCharacter.Data.OwnerId, true);
+        else if (clientCharacter.IsPlayerModerator())
+        {
+            ht = "";
+            if (clientCharacter.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+            ht += $"<size=75%><color=#00ffff>Moderator</color></size> - <color={Utils.ColorText(clientCharacter.CurrentOutfit.ColorId)}>{Main.PlayerNames[clientCharacter.PlayerId]}</color>";
+        }
+        else if (clientCharacter.IsPlayerVip())
+        {
+            ht = "";
+            if (clientCharacter.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+            ht += $"<size=75%><color=#ffff00>VIP</color></size> - <color={Utils.ColorText(clientCharacter.CurrentOutfit.ColorId)}>{Main.PlayerNames[clientCharacter.PlayerId]}</color>";
+        }
+        return ht;
     }
 }
 
