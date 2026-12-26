@@ -11,6 +11,8 @@ class OnGameJoinedPatch
 {
     public static void Postfix(AmongUsClient __instance)
     {
+        Main.PlayerNames.Clear();
+        
         _ = new LateTask(() =>
         {
             string endGameRoles = "";
