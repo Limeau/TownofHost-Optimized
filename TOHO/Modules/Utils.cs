@@ -966,8 +966,8 @@ public static class Utils
         
         return "→";
     }
-    
-    public static void SendChatMessage(this PlayerControl sendTo, string text, string title = "")
+
+    public static void SendChatMessage(this PlayerControl sendTo, string text, string title = "", bool toAll = false)
     {
         if (!AmongUsClient.Instance.AmHost) return;
         if (title == "") title = "<color=#aaaaff>System Message</color>";
@@ -980,44 +980,24 @@ public static class Utils
 
         text = text.Replace("color=", string.Empty);
 
-        if (text.Length > 1000)
+        if (text.Length > 100) text += "\n<size=0%>.</size>";
+        
+        if (text.Length > 981)
         {
-            var msg = text.Substring(0, 1000);
+            var msg = text.Substring(0, 981);
             int lastSpace = msg.LastIndexOf(' ');
             msg = msg.Substring(0, lastSpace);
+            msg += "\n<size=0%>.</size>";
             var excess = text.Substring(lastSpace);
 
-            sendTo.RpcSendChatMessage(msg, title);
-            sendTo.SendChatMessage(excess, title);
+            if (toAll) sendTo.RpcSendChatMessageToAll(msg, title);
+            else sendTo.RpcSendChatMessage(msg, title);
+            sendTo.SendChatMessage(excess, title, toAll);
             return;
         };
-        
-        sendTo.RpcSendChatMessage(text, title);
-    }
-    public static void SendChatMessageToAll(this PlayerControl sender, string text, string title = "")
-    {
-        if (!AmongUsClient.Instance.AmHost) return;
-        if (title == "") title = "<color=#aaaaff>System Message</color>";
-        if (title.Count(x => x == '\u2605') == 2 && !title.Contains('\n'))
-        {
-            if (title.Contains('<') && title.Contains('>') && title.Contains('#'))
-                title = $"{title[..(title.IndexOf('>') + 1)]}\u27a1{title.Replace("\u2605", "")[..(title.LastIndexOf('<') - 2)]}\u2b05";
-            else title = "\u27a1" + title.Replace("\u2605", "") + "\u2b05";
-        }
 
-        text = text.Replace("color=", string.Empty);
-
-        if (text.Length > 1000)
-        {
-            var msg = text.Substring(0, 1000);
-            var excess = text.Substring(1000);
-
-            sender.RpcSendChatMessageToAll(msg, title);
-            sender.SendChatMessageToAll(excess, title);
-            return;
-        };
-        
-        sender.RpcSendChatMessageToAll(text, title);
+        if (toAll) sendTo.RpcSendChatMessageToAll(text, title);
+        else sendTo.RpcSendChatMessage(text, title);
     }
     
     private static string ColorToHex(Color color)

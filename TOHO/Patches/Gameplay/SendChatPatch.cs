@@ -24,7 +24,7 @@ internal class SendChatPatch
             {
                 ChatCommands.ChatHistory.RemoveAt(0);
             }
-            PlayerControl.LocalPlayer.SendChatMessageToAll(__instance.freeChatField.textArea.text, Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]);
+            PlayerControl.LocalPlayer.SendChatMessage(__instance.freeChatField.textArea.text, Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId], toAll: true);
         }
         __instance.timeSinceLastMessage = 3f;
         __instance.freeChatField.textArea.SetText("");
@@ -51,18 +51,18 @@ public static class ChatCommands
     {
         if (ChatHistory.Count == 20) foreach (var message in ChatHistory)
         {
-            message.Sender.SendChatMessageToAll(message.Message, Main.PlayerNames[message.Sender.PlayerId]);   
+            message.Sender.SendChatMessage(message.Message, Main.PlayerNames[message.Sender.PlayerId], toAll: true);   
         }
         else
         {
             for (int i = 0; i < 20 - ChatHistory.Count; i++)
             {
-                PlayerControl.LocalPlayer.SendChatMessageToAll("placeholder");
+                PlayerControl.LocalPlayer.SendChatMessage("placeholder", toAll: true);
             }
 
             foreach (var message in ChatHistory)
             {
-                message.Sender.SendChatMessageToAll(message.Message, Main.PlayerNames[message.Sender.PlayerId]);   
+                message.Sender.SendChatMessage(message.Message, Main.PlayerNames[message.Sender.PlayerId], toAll: true);   
             }
         }
     }
@@ -152,7 +152,7 @@ public static class ChatCommands
                         var player = Utils.GetPlayerById(playerId);
                         ListManager.BanList.Add(player.FriendCode);
                         ListManager.Save();
-                        sender.SendChatMessageToAll($"Banned {Main.PlayerNames[player.PlayerId]}");
+                        sender.SendChatMessage($"Banned {Main.PlayerNames[player.PlayerId]}", toAll: true);
                         AmongUsClient.Instance.KickPlayer(player.Data.OwnerId, true);
                     }
                 }
@@ -163,7 +163,7 @@ public static class ChatCommands
                     if (int.TryParse(args[1], out int playerId))
                     {
                         var player = Utils.GetPlayerById(playerId);
-                        sender.SendChatMessageToAll($"Kicked {Main.PlayerNames[player.PlayerId]}");
+                        sender.SendChatMessage($"Kicked {Main.PlayerNames[player.PlayerId]}", toAll: true);
                         AmongUsClient.Instance.KickPlayer(player.Data.OwnerId, false);
                     }
                 }
@@ -231,7 +231,7 @@ public static class ChatCommands
                     s += "\n";
                     s += $"{numCrew} <color=#00ffff><b>Crewmates</b></color> remaining";
                     
-                    sender.SendChatMessageToAll(s, "Players Remaining");
+                    sender.SendChatMessage(s, "Players Remaining", toAll: true);
                 }
                 break;
             case "/id":
