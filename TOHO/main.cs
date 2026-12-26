@@ -111,7 +111,7 @@ public class Main : BasePlugin
 
         // Betrayal Modifiers
         new CustomRoles("TOHO.Admired", "Admired", "You are on the Crewmate team", "Despite your role, you are on the Crewmate team. You will win with the Crewmates, and no one else.", "#00ffff", RoleTypes.Crewmate,  RoleCategories.Modifier, isHidden: true);
-        new CustomRoles("TOHO.Madmate", "Madmate", "You are on the Impostor team", "Despite your role, you are on the Impostor team. You will win with the Impostors, and no one else.", "#ff1919", RoleTypes.Crewmate,  RoleCategories.Modifier, isHidden: true);
+        new CustomRoles("TOHO.Madmate", "Madmate", "You are on the Impostor team", "Despite your role, you are on the Impostor team. You will win with the Impostors, and no one else.", "#ff1919", RoleTypes.Crewmate,  RoleCategories.Modifier);
         new CustomRoles("TOHO.Covener", "Covener", "You are on the Coven team", "Despite your role, you are on the Coven team. You will win with the Coven, and no one else.", "#9933ff", RoleTypes.Crewmate,  RoleCategories.Modifier, isHidden: true);
         
         ClassicPkg.SetupCustomRoles();
