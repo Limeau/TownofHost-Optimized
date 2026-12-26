@@ -62,6 +62,7 @@ class ModManagerLateUpdatePatch
         // Shift + L + Enter
         if (Utils.GetKeysDown(KeyCode.LeftShift, KeyCode.L, KeyCode.Return) && AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started)
         {
+            GameEndCheckerForNormal.Results.Clear();
             foreach (var player in PlayerControl.AllPlayerControls)
             {
                 var w = "<b>";
