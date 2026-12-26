@@ -36,6 +36,7 @@ class OnGameJoinedPatch
             msg += $"\nMore information is available at our Discord server! gg/syBVHrkdE3";
             PlayerControl.LocalPlayer.SendChatMessage(msg, "Welcome to <color=#b47ede>TOHO</color>!");
             
+            Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId] = PlayerControl.LocalPlayer.Data.PlayerName;
             var ht = "";
             if (PlayerControl.LocalPlayer.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
             ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
