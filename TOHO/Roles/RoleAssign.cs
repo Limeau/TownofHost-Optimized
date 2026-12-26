@@ -196,6 +196,8 @@ public static class ModifierAssign
 
         foreach (var modifier in Modifiers)
         {
+            if (!activeL.Any()) continue;
+            
             var r = srandom.Next(activeL.Count);
             var pc = activeL[r];
 
