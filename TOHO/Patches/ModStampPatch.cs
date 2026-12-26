@@ -36,6 +36,12 @@ class ModManagerLateUpdatePatch
 
     public static void CheckForKeybinds()
     {
+        // Shift + C + Enter
+        if (Utils.GetKeysDown(KeyCode.Return, KeyCode.C, KeyCode.LeftShift))
+        {
+            HudManager.Instance.Chat.SetVisible(true);
+        }
+        
         // Shift + M + Enter
         if (Utils.GetKeysDown(KeyCode.LeftShift, KeyCode.M, KeyCode.Return) && AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Started)
         {
