@@ -1005,13 +1005,13 @@ public static class Utils
             msg += "\n<size=0%>.</size>";
             var excess = text.Substring(lastSpace);
 
-            if (toAll) sendTo.RpcSendChatMessageToAll(msg, title);
+            if (toAll) sendTo.RpcSendChatMessage(msg, title, toAll: true);
             else sendTo.RpcSendChatMessage(msg, title);
             sendTo.SendChatMessage(excess, title, toAll);
             return;
         };
 
-        if (toAll) sendTo.RpcSendChatMessageToAll(text, title);
+        if (toAll) sendTo.RpcSendChatMessage(text, title, toAll: true);
         else sendTo.RpcSendChatMessage(text, title);
     }
     
