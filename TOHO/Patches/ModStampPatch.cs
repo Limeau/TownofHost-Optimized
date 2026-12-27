@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using AmongUs.GameOptions;
 using HarmonyLib;
 using InnerNet;
@@ -8,11 +9,11 @@ using UnityEngine;
 [HarmonyPatch(typeof(ModManager), nameof(ModManager.LateUpdate))]
 class ModManagerLateUpdatePatch
 {
+    public static float LastMessage = 0f;
     public static void Prefix(ModManager __instance)
     {
         if (__instance == null) return;
 
-        // The stamp may not exist yet (or at all) on the main menu.
         if (__instance.ModStamp != null)
         {
             __instance.ShowModStamp();
@@ -21,8 +22,9 @@ class ModManagerLateUpdatePatch
         }
 
         LateTask.Update(Time.deltaTime);
-
-        // AmongUsClient.Instance is null on the main menu.
+        
+        SendMessages();
+        
         if (AmongUsClient.Instance == null || AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started) return;
 
         foreach (var kvp in Main.CustomRoles)
@@ -31,9 +33,20 @@ class ModManagerLateUpdatePatch
             if (player == null || kvp.Value == null) continue;
             kvp.Value.OnFixedUpdate(player);
         }
+        
         CheckForKeybinds();
     }
 
+    public static void SendMessages()
+    {
+        if (Main.MessagesToSend.Any() && Time.deltaTime + 0.5f > LastMessage)
+        {
+            Main.Logger.LogInfo("Logging");
+            Main.MessagesToSend[0].Invoke();
+            Main.MessagesToSend.RemoveAt(0);
+            LastMessage = Time.deltaTime;
+        }
+    }
     public static void CheckForKeybinds()
     {
         // Shift + C + Enter

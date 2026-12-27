@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using HarmonyLib;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace TOHO;
 
@@ -358,36 +359,41 @@ public static class CustomRpcSenderExtensions
 
         player.Data.MarkDirty();
     }
-    
+
     public static void RpcSendChatMessage(this PlayerControl target, string msg, string title, bool toAll = false)
     {
-        if (target.AmOwner || toAll)
+        Main.Logger.LogInfo("logging at customrpc");
+        UnityAction action = (UnityAction)(() =>
         {
-            var tn = target.cosmetics.nameText.text;
-            target.SetName(title);
-            HudManager.Instance.Chat.AddChat(target, msg);
-            target.SetName(tn);
-            return;
-        }
-        
-        var writer = CustomRpcSender.Create("MessagesToSend", SendOption.Reliable);
-        writer.StartMessage(toAll ? -1 : target.OwnerId);
-        writer.StartRpc(target.NetId, (byte)RpcCalls.SetName)
-            .Write(target.Data.NetId)
-            .Write(title)
-            .Write(false)
-            .EndRpc();
-        
-        writer.StartRpc(target.NetId, (byte)RpcCalls.SendChat)
-            .Write(msg)
-            .EndRpc();
-        
-        writer.StartRpc(target.NetId, (byte)RpcCalls.SetName)
-            .Write(target.Data.NetId)
-            .Write(target.Data.PlayerName)
-            .Write(false)
-            .EndRpc();
-        writer.EndMessage();
-        writer.SendMessage();
+            if (target.AmOwner || toAll)
+            {
+                var tn = target.cosmetics.nameText.text;
+                target.SetName(title);
+                HudManager.Instance.Chat.AddChat(target, msg);
+                target.SetName(tn);
+                if (!toAll) return;
+            }
+
+            var writer = CustomRpcSender.Create("MessagesToSend", SendOption.Reliable);
+            writer.StartMessage(toAll ? -1 : target.OwnerId);
+            writer.StartRpc(target.NetId, (byte)RpcCalls.SetName)
+                .Write(target.Data.NetId)
+                .Write(title)
+                .Write(false)
+                .EndRpc();
+
+            writer.StartRpc(target.NetId, (byte)RpcCalls.SendChat)
+                .Write(msg)
+                .EndRpc();
+
+            writer.StartRpc(target.NetId, (byte)RpcCalls.SetName)
+                .Write(target.Data.NetId)
+                .Write(target.Data.PlayerName)
+                .Write(false)
+                .EndRpc();
+            writer.EndMessage();
+            writer.SendMessage();
+        });
+        Main.MessagesToSend.Add(action);
     }
 }

@@ -11,6 +11,7 @@ using BepInEx.Unity.IL2CPP;
 using Hazel;
 using InnerNet;
 using TOHO.Modules;
+using UnityEngine.Events;
 
 namespace TOHO;
 
@@ -28,6 +29,8 @@ public class Main : BasePlugin
     public static Dictionary<byte, List<CustomRoles>> Modifiers = [];
     public static Dictionary<byte, string> PlayerNames = [];
     public static Dictionary<byte, byte> RealKillers = [];
+    
+    public static List<UnityAction> MessagesToSend = [];
     
     public static string ModColor = "#b47ede";
     public static string ModName = "Town of Host Optimized";
