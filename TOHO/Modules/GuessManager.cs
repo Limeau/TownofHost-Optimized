@@ -19,7 +19,7 @@ public static class GuessManager
         if (int.TryParse(args[1], out int playerId))
         {
             var player = Utils.GetPlayerById(playerId);
-            if (Main.AllRoles.ContainsKey(args[2]) && player != null)
+            if (Main.AllRoles.ContainsKey(args[2].ToLower()) && player != null)
             {
                 if (args[2].ToLower() == player.GetCustomRole().RoleName.ToLower())
                 {
