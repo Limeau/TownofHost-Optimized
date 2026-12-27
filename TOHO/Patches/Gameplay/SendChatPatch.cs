@@ -169,7 +169,7 @@ public static class ChatCommands
                 }
                 break;
             case "/dump":
-                Utils.DumpLog();
+                if (sender.AmOwner) Utils.DumpLog();
                 break;
             case "/vip":
             case "/addvip":
@@ -322,6 +322,7 @@ public static class ChatCommands
                 stringggame += "\n<b>/r</b> - See enabled roles\n";
                 stringggame += "\n<b>/r d</b> - See disabled roles\n";
                 stringggame += "\n<b>/r [role]</b> - See the description of a role\n";
+                stringggame += "\n<b>/dump</b> - Dump logs into your TOHO folder\n";
                 sender.SendChatMessage(stringlobby, "Lobby Commands");
                 sender.SendChatMessage(stringggame, "In-Game Commands");
                 break;
