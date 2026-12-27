@@ -257,10 +257,7 @@ public static class ChatCommands
                         saymsg += arg;
                         saymsg += " ";
                     }
-                    foreach (var player in PlayerControl.AllPlayerControls)
-                    {
-                        player.SendChatMessage(saymsg, title: saystr);
-                    }
+                    PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(x => !x.Data.IsDead).SendChatMessage(saymsg, title: saystr, toAll: true);
                 }
                 break;
             case "/start":

@@ -108,9 +108,9 @@ public static class AdvancedPkg
         {
             GuessManager.BlacklistedGuessers.Add(player);
             
+            if (!player.Data.IsDead)  PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(x => !x.Data.IsDead).SendChatMessage("At the start of this meeting, the God is still alive!", "<color=DBAA16>Divine Intervention</color>", toAll: true);
             foreach (var pc in PlayerControl.AllPlayerControls)
             {
-                if (!player.Data.IsDead) pc.SendChatMessage("At the start of this meeting, the God is still alive!", "<color=DBAA16>Divine Intervention</color>");
                 player.SetNameWithRole(pc);
             }
         }));

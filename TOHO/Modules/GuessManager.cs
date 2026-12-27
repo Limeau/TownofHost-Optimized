@@ -1,4 +1,5 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using TOHO;
 
 public static class GuessManager
@@ -25,19 +26,13 @@ public static class GuessManager
                 {
                     player.Vaporize();
                     Main.RealKillers[player.PlayerId] = sender.PlayerId;
-                    foreach (var pc in PlayerControl.AllPlayerControls)
-                    {
-                        pc.SendChatMessage($"{Main.PlayerNames[player.PlayerId]} was guessed");
-                    }
+                    PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(x => !x.Data.IsDead).SendChatMessage($"{Main.PlayerNames[player.PlayerId]} was guessed", toAll: true);
                 }
                 else
                 {
                     sender.Vaporize();
                     Main.RealKillers[sender.PlayerId] = sender.PlayerId;
-                    foreach (var pc in PlayerControl.AllPlayerControls)
-                    {
-                        pc.SendChatMessage($"{Main.PlayerNames[sender.PlayerId]} has misguessed");
-                    }
+                    PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(x => !x.Data.IsDead).SendChatMessage($"{Main.PlayerNames[sender.PlayerId]} has misguessed", toAll: true);
                 }
             }
             else
