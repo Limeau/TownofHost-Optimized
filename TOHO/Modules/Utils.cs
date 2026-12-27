@@ -745,6 +745,21 @@ public static class Utils
     {
         return PlayerControl.AllPlayerControls.ToArray().FirstOrDefault(pc => pc.PlayerId == PlayerId) ?? null;
     }
+    
+    public static void DumpLog()
+    {
+        string f = $"{Main.TohoData}/LOGS/";;
+        string t = DateTime.Now.ToString("yyyy-MM-dd_HH.mm.ss");
+        string filename = $"{f}TOHO-v{Main.DisplayVersion}{Main.DisplaySuffix}-{t}.log";
+        if (!Directory.Exists(f)) Directory.CreateDirectory(f);
+        FileInfo file = new(@$"{Environment.CurrentDirectory}/BepInEx/LogOutput.log");
+        file.CopyTo(@filename);
+        
+        SendChatMessage(PlayerControl.LocalPlayer, "Log dumped in your folder.");
+
+        ProcessStartInfo psi = new("Explorer.exe") { Arguments = "/e,/select," + @filename.Replace("/", "\\") };
+        Process.Start(psi);
+    }
 
     public static CustomRoles GetCustomRole(this PlayerControl player)
     {

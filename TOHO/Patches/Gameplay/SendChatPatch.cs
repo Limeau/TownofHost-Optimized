@@ -168,6 +168,9 @@ public static class ChatCommands
                     }
                 }
                 break;
+            case "/dump":
+                Utils.DumpLog();
+                break;
             case "/vip":
             case "/addvip":
                 if (sender.AmOwner)
