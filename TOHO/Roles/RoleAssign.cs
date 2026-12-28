@@ -40,17 +40,17 @@ public static class RoleAssign
             switch (role.GetCustomRoleTeamFromRole())
             {
                 case Custom_Team.Crewmate:
-                    if (role.Category != RoleCategories.CrewmateVanillaGhost && role.Category != RoleCategories.CrewmateGhosts) Crewmates.Add(role);
+                    if (role.Category != RoleCategories.CrewmateVanillaGhost && role.Category != RoleCategories.CrewmateGhosts) Crewmates.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
                     break;
                 case Custom_Team.Impostor:
-                    if (role.Category != RoleCategories.ImpostorVanillaGhosts && role.Category != RoleCategories.ImpostorGhosts) Impostors.Add(role);
+                    if (role.Category != RoleCategories.ImpostorVanillaGhosts && role.Category != RoleCategories.ImpostorGhosts) Impostors.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
                     break;
                 case Custom_Team.Neutral:
-                    if (role.Category == RoleCategories.NeutralKilling) NKs.Add(role);
-                    else if (role.Category != RoleCategories.NeutralGhosts) NNKs.Add(role);
+                    if (role.Category == RoleCategories.NeutralKilling) NKs.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
+                    else if (role.Category != RoleCategories.NeutralGhosts) NNKs.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
                     break;
                 case Custom_Team.Coven:
-                    if (role.Category != RoleCategories.CovenGhosts) Covens.Add(role);
+                    if (role.Category != RoleCategories.CovenGhosts) Covens.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
                     break;
             }
         }
@@ -64,7 +64,7 @@ public static class RoleAssign
         {
             var i = srandom.Next(Impostors.Count);
             ThisGameRoles.Add(Impostors[i]);
-            Impostors.Remove(Impostors[i]);
+            Impostors.RemoveAll(x => x == Impostors[i]);
             impCount++;
         }
         int nkCount = 0;
@@ -72,7 +72,7 @@ public static class RoleAssign
         {
             var i = srandom.Next(NKs.Count);
             ThisGameRoles.Add(NKs[i]);
-            NKs.Remove(NKs[i]);
+            NKs.RemoveAll(x => x ==NKs[i]);
             nkCount++;
         }
         int nnkCount = 0;
@@ -80,7 +80,7 @@ public static class RoleAssign
         {
             var i = srandom.Next(NNKs.Count);
             ThisGameRoles.Add(NNKs[i]);
-            NNKs.Remove(NNKs[i]);
+            NNKs.RemoveAll(x => x ==NNKs[i]);
             nnkCount++;
         }
         int covCount = 0;
@@ -88,7 +88,7 @@ public static class RoleAssign
         {
             var i = srandom.Next(Covens.Count);
             ThisGameRoles.Add(Covens[i]);
-            Covens.Remove(Covens[i]);
+            Covens.RemoveAll(x => x ==Covens[i]);
             covCount++;
         }
                 
@@ -238,13 +238,13 @@ public static class GhostRoleAssign
                     if (role.Category == RoleCategories.CrewmateVanillaGhost || role.Category == RoleCategories.CrewmateGhosts) Crewmates.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
                     break;
                 case Custom_Team.Impostor:
-                    if (role.Category == RoleCategories.ImpostorVanillaGhosts || role.Category == RoleCategories.ImpostorGhosts) Impostors.Add(role);
+                    if (role.Category == RoleCategories.ImpostorVanillaGhosts || role.Category == RoleCategories.ImpostorGhosts) Impostors.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
                     break;
                 case Custom_Team.Neutral:
-                    if (role.Category == RoleCategories.NeutralGhosts) Neutrals.Add(role);
+                    if (role.Category == RoleCategories.NeutralGhosts) Neutrals.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
                     break;
                 case Custom_Team.Coven:
-                    if (role.Category == RoleCategories.CovenGhosts) Covens.Add(role);
+                    if (role.Category == RoleCategories.CovenGhosts) Covens.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
                     break;
             }
         }
@@ -264,7 +264,7 @@ public static class GhostRoleAssign
                     }
                     var i = srandom.Next(Crewmates.Count);
                     var cm = Crewmates[i];
-                    Crewmates.Remove(cm);
+                    Crewmates.RemoveAll(x => x == cm);
                     Main.GhostRoles.Add(kvp.Key, cm);
                     break;
                 case Custom_Team.Impostor:
@@ -276,7 +276,7 @@ public static class GhostRoleAssign
                     }
                     var n = srandom.Next(Impostors.Count);
                     var im = Impostors[n];
-                    Impostors.Remove(im); 
+                    Impostors.RemoveAll(x => x == im);
                     Main.GhostRoles.Add(kvp.Key, im);
                     break;
                 case Custom_Team.Neutral:
@@ -286,9 +286,9 @@ public static class GhostRoleAssign
                         Main.GhostRoles.Add(kvp.Key, ncm);
                         break;
                     }
-                    var x = srandom.Next(Neutrals.Count);
-                    var nt = Neutrals[x]; 
-                    Neutrals.Remove(nt);                    
+                    var z = srandom.Next(Neutrals.Count);
+                    var nt = Neutrals[z]; 
+                    Neutrals.RemoveAll(x => x == nt);                   
                     Main.GhostRoles.Add(kvp.Key, nt);
                     break;
                 case Custom_Team.Coven:
@@ -300,7 +300,7 @@ public static class GhostRoleAssign
                     }
                     var y = srandom.Next(Covens.Count);
                     var cv = Covens[y]; 
-                    Covens.Remove(cv);               
+                    Covens.RemoveAll(x => x == cv);             
                     Main.GhostRoles.Add(kvp.Key, cv);
                     break;
             }
