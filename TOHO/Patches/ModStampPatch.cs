@@ -94,8 +94,7 @@ class ModManagerLateUpdatePatch
                 w += player.GetGhostRole().RoleName;
                 w += "</color>)</b>";
                 GameEndCheckerForNormal.Results.Add(w);
-                Main.GhostRoles[player.PlayerId] = Main.AllRoles["Crewmate Ghost"];
-                player.MurderPlayer(player);
+                player.RpcSetRoleBasis(RoleTypes.CrewmateGhost, setName: false);
             }
 
             GameEndCheckerForNormal.WinnerSummary = "<b><color=#00ff00>Winners:</color></b>";
