@@ -362,7 +362,6 @@ public static class CustomRpcSenderExtensions
 
     public static void RpcSendChatMessage(this PlayerControl target, string msg, string title, bool toAll = false)
     {
-        Main.Logger.LogInfo("logging at customrpc");
         UnityAction action = (UnityAction)(() =>
         {
             if (target.AmOwner || toAll)

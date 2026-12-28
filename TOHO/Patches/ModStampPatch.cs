@@ -41,7 +41,6 @@ class ModManagerLateUpdatePatch
     {
         if (Main.MessagesToSend.Any() && Time.deltaTime + 0.5f > LastMessage)
         {
-            Main.Logger.LogInfo("Logging");
             Main.MessagesToSend[0].Invoke();
             Main.MessagesToSend.RemoveAt(0);
             LastMessage = Time.deltaTime;
