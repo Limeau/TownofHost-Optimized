@@ -763,7 +763,7 @@ public static class Utils
 
     public static CustomRoles GetCustomRole(this PlayerControl player)
     {
-        if (!Main.CustomRoles.ContainsKey(player.PlayerId)) return null;
+        if (player == null || !Main.CustomRoles.ContainsKey(player.PlayerId)) return null;
         var role = Main.CustomRoles[player.PlayerId];
         if (role != null) return role;
         return null;
