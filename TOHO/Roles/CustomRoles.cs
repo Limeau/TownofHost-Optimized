@@ -38,6 +38,9 @@ public class CustomRoles
         Category = category;
         IsOptionIninialized = false;
         
+        SpawnOption = new NumberOptionItem($"{RoleID}.SpawnChance", "Spawn Chance", OptionTabs.RoleSetting, 5, 5, 100, 5);
+        SetupAdvancedNumberOption(SpawnOption);
+        
         Main.AllRoles.Add(roleName, this);
 
         IsHidden = isHidden;
@@ -49,8 +52,6 @@ public class CustomRoles
     {
         if (IsHidden) return;
         Option = new RoleOptionItem(this, RoleID, $"<color={RoleColor}>{RoleName}</color>", Category);
-        SpawnOption = new NumberOptionItem($"{RoleID}.SpawnChance", "Spawn Chance", OptionTabs.RoleSetting, 5, 5, 100, 5);
-        SetupAdvancedNumberOption(SpawnOption);
         Utils.GetRoleOptionItemFromCategory(Category).Add(Option);
     }
 
