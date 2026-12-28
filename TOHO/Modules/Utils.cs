@@ -770,7 +770,7 @@ public static class Utils
     }
     public static CustomRoles GetGhostRole(this PlayerControl player)
     {
-        if (!Main.GhostRoles.ContainsKey(player.PlayerId)) return null;
+        if (player == null || !Main.GhostRoles.ContainsKey(player.PlayerId)) return null;
         var role = Main.GhostRoles[player.PlayerId];
         if (role != null) return role;
         return null;
@@ -778,49 +778,50 @@ public static class Utils
 
     public static void SetCustomRole(this PlayerControl player, CustomRoles role)
     {
+        if (player == null) return;
         Main.CustomRoles[player.PlayerId] = role;
         player.RpcSetRoleBasis(role.Basis);
     }
     
     public static bool IsPlayerCrewmate(this PlayerControl player)
     {
-        if (player.GetCustomRole().Category == RoleCategories.CrewmateVanilla) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CrewmateVanillaGhost) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CrewmateHindering) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CrewmateInvestigative) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CrewmateKilling) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CrewmatePower) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CrewmateSupport) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CrewmateGhosts) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmateVanilla) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmateVanillaGhost) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmateHindering) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmateInvestigative) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmateKilling) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmatePower) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmateSupport) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmateGhosts) return true;
         return false;
     }
     public static bool IsPlayerImpostor(this PlayerControl player)
     {
-        if (player.GetCustomRole().Category == RoleCategories.ImpostorVanilla) return true;
-        if (player.GetCustomRole().Category == RoleCategories.ImpostorConcealing) return true;
-        if (player.GetCustomRole().Category == RoleCategories.ImpostorGhosts) return true;
-        if (player.GetCustomRole().Category == RoleCategories.ImpostorVanillaGhosts) return true;
-        if (player.GetCustomRole().Category == RoleCategories.ImpostorHindering) return true;
-        if (player.GetCustomRole().Category == RoleCategories.ImpostorKilling) return true;
-        if (player.GetCustomRole().Category == RoleCategories.ImpostorSupport) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorVanilla) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorConcealing) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorGhosts) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorVanillaGhosts) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorHindering) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorKilling) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorSupport) return true;
         return false;
     }
     public static bool IsPlayerNeutral(this PlayerControl player)
     {
-        if (player.GetCustomRole().Category == RoleCategories.NeutralBenign) return true;
-        if (player.GetCustomRole().Category == RoleCategories.NeutralEvil) return true;
-        if (player.GetCustomRole().Category == RoleCategories.NeutralChaos) return true;
-        if (player.GetCustomRole().Category == RoleCategories.NeutralGhosts) return true;
-        if (player.GetCustomRole().Category == RoleCategories.NeutralKilling) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralBenign) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralEvil) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralChaos) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralGhosts) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralKilling) return true;
         return false;
     }
     public static bool IsPlayerCoven(this PlayerControl player)
     {        
-        if (player.GetCustomRole().Category == RoleCategories.CovenUtility) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CovenTrickery) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CovenPower) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CovenKilling) return true;
-        if (player.GetCustomRole().Category == RoleCategories.CovenGhosts) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CovenUtility) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CovenTrickery) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CovenPower) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CovenKilling) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CovenGhosts) return true;
         return false;
     }
     
