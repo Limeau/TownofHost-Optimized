@@ -314,6 +314,7 @@ public static class ChatCommands
             case "/h":
             case "/help":
                 var stringlobby = "";
+                stringlobby += "\n<b>/t [template]</b> - View a template made by the Host (Any time)\n";
                 stringlobby += "\n<b>/color [color]</b> - Set your color (Lobby only)\n";
                 stringlobby += "\n<b>/rn [name]</b> - Set your name (Lobby only)\n";
                 stringlobby += "\n<b>/ban [playerId]</b> - Ban a player (Moderator/Host only)\n";
