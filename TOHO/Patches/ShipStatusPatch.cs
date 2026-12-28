@@ -20,11 +20,16 @@ class UpdateSystemPatch
                 pc.GetCustomRole().OnSabotageAsSpect(player);
             }
         }
-        
+
         if ((MapNames)GameOptionsManager.Instance.CurrentGameOptions.MapId is MapNames.MiraHQ or MapNames.Fungle)
         {
-            var HqHudSystemType = ShipStatus.Instance.Systems[systemType].TryCast<HqHudSystemType>();
-            if (HqHudSystemType != null && HqHudSystemType.IsActive && Options.EnableCommsCamouflage.Value)
+            HqHudSystemType hudSystemType = null;
+            if (ShipStatus.Instance.Systems.ContainsKey(systemType))
+            {
+                hudSystemType = ShipStatus.Instance.Systems[systemType].TryCast<HqHudSystemType>();
+            }
+
+            if (hudSystemType != null && hudSystemType.IsActive && Options.EnableCommsCamouflage.Value)
             {
                 EnableCommsCamo();
             }
@@ -35,8 +40,13 @@ class UpdateSystemPatch
         }
         else
         {
-            var HudOverrideSystemType = ShipStatus.Instance.Systems[systemType].TryCast<HudOverrideSystemType>();
-            if (HudOverrideSystemType != null && HudOverrideSystemType.IsActive && Options.EnableCommsCamouflage.Value)
+            HudOverrideSystemType hudSystemType = null;
+            if (ShipStatus.Instance.Systems.ContainsKey(systemType))
+            {
+                hudSystemType = ShipStatus.Instance.Systems[systemType].TryCast<HudOverrideSystemType>();
+            }
+
+            if (hudSystemType != null && hudSystemType.IsActive && Options.EnableCommsCamouflage.Value)
             {
                 EnableCommsCamo();
             }
