@@ -118,7 +118,7 @@ public static class CoStartGamePatch
         PlayerControlPatch.UnreportableBodies.Clear();
         foreach (var player in  PlayerControl.AllPlayerControls)
         {
-            player.RpcSetName(Main.PlayerNames[player.PlayerId]);
+            player.RpcSetNameToAll(Main.PlayerNames[player.PlayerId]);
         }
         return true;
     }

@@ -35,7 +35,7 @@ class ExileControllerWrapUpPatch
 
             name += "<size=0%>";
 
-            player.RpcSetName(name);
+            player.RpcSetNameToAll(name);
         }
     }
     

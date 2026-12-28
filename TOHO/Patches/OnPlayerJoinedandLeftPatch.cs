@@ -26,24 +26,20 @@ class OnGameJoinedPatch
 
             if (endGameRoles == "") endGameRoles = "Nothing to show.";
             PlayerControl.LocalPlayer.SendChatMessage(endGameRoles, "Last Game's Roles");
-        }, 2f, "Send Message to new player");
-        _ = new LateTask(() =>
-        {
-            string msg = "<color=#b47ede><b>TOHO</b></color> stands for <b>Town of Host Optimized</b>";
-            msg += "\nIt is a <b>host-only</b> mod that adds new roles and features to the game.";
-            msg += $"\nThe current mod version is <b>{Main.DisplayVersion}</b> {Main.DisplaySuffix}";
-            msg += $"\nTo see current enabled and disabled roles, send <b>/r</b> in chat.";
-            msg += $"\nMore information is available at our Discord server! gg/syBVHrkdE3";
-            PlayerControl.LocalPlayer.SendChatMessage(msg, "Welcome to <color=#b47ede>TOHO</color>!");
             
-            Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId] = PlayerControl.LocalPlayer.Data.PlayerName;
-            var ht = "";
-            if (PlayerControl.LocalPlayer.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
-            ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
-            if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", new Color32(180, 126, 222, byte.MaxValue), new Color32(255, 255, 255, byte.MaxValue))}</size> - {Utils.GradientColorText(Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId], PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}";
+            _ = new LateTask(() =>
+            {
+                Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId] = PlayerControl.LocalPlayer.Data.PlayerName;
+                var ht = "";
+                if (PlayerControl.LocalPlayer.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+                ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
+                if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", new Color32(180, 126, 222, byte.MaxValue), new Color32(255, 255, 255, byte.MaxValue))}</size> - {Utils.GradientColorText(Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId], PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}";
 
-            PlayerControl.LocalPlayer.RpcSetName(ht);
-        }, 3f, "Default TOHO entry");
+                PlayerControl.LocalPlayer.RpcSetName(ht);
+            }, 2f, "Default TOHO entry");
+            
+            TemplateManager.SendTemplate("welcome", PlayerControl.LocalPlayer.PlayerId);
+        }, 2f, "Send Message to new player");
     }
 }
 
@@ -121,16 +117,8 @@ public static class OnPlayerJoinedPatch
         _ = new LateTask(() =>
         {
             client.Character.SendChatMessage(endGameRoles, "Last Game's Roles");
+            TemplateManager.SendTemplate("welcome", client.Character.PlayerId);
         }, 2f, "Send Message to new player");
-        _ = new LateTask(() =>
-        {
-            string msg = "<color=#b47ede><b>TOHO</b></color> stands for <b>Town of Host Optimized</b>";
-            msg += "\nIt is a <b>host-only</b> mod that adds new roles and features to the game.";
-            msg += $"\nThe current mod version is <b>{Main.DisplayVersion}</b> {Main.DisplaySuffix}";
-            msg += $"\nTo see current enabled and disabled roles, send <b>/r</b> in chat.";
-            msg += $"\nMore information is available at our Discord server! gg/syBVHrkdE3";
-            client.Character.SendChatMessage(msg, "Welcome to <color=#b47ede>TOHO</color>!");
-        }, 3f, "Default TOHO entry");
         
         _ = new LateTask(() =>
         {
@@ -155,6 +143,15 @@ public static class OnPlayerJoinedPatch
         
         var playerName = client.PlayerName;
 
+        _ = new LateTask(() =>
+        {
+            Main.PlayerNames[client.Character.PlayerId] = client.PlayerName;
+
+            var ht = NameLobbyString(client.Character);
+            
+            if (playerName != ht) client.Character.RpcSetName(ht);
+        }, 4f, "Set Player Name");
+        
         if (AmongUsClient.Instance.AmHost && HasInvalidFriendCode(client.FriendCode) && Options.KickPlayerFriendCodeInvalid.Value)
         {
             if (AmongUsClient.Instance.NetworkMode == NetworkModes.LocalGame) return;
@@ -168,27 +165,27 @@ public static class OnPlayerJoinedPatch
 
     public static string NameLobbyString(PlayerControl clientCharacter)
     {
-        var ht = $"<color={Utils.ColorText(clientCharacter.CurrentOutfit.ColorId)}>{Main.PlayerNames[clientCharacter.PlayerId]}</color>";
-        if (Options.GradientTagsOpt.Value) ht = $"{Utils.GradientColorText(Main.PlayerNames[clientCharacter.PlayerId], clientCharacter.CurrentOutfit.ColorId)}";
+        var ht = $"<color={Utils.ColorText(clientCharacter.CurrentOutfit?.ColorId ?? -1)}>{Main.PlayerNames[clientCharacter.PlayerId]}</color>";
+        if (Options.GradientTagsOpt.Value) ht = $"{Utils.GradientColorText(Main.PlayerNames[clientCharacter.PlayerId], clientCharacter.CurrentOutfit?.ColorId ?? -1)}";
 
         if (clientCharacter.AmOwner)
         {
             ht = "";
             if (clientCharacter.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
-            ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
+            ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(clientCharacter.CurrentOutfit?.ColorId ?? -1)}>{Main.PlayerNames[clientCharacter.PlayerId]}</color>";
         }
         else if (clientCharacter.IsPlayerBanned()) AmongUsClient.Instance.KickPlayer(clientCharacter.Data.OwnerId, true);
         else if (clientCharacter.IsPlayerModerator())
         {
             ht = "";
             if (clientCharacter.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
-            ht += $"<size=75%><color=#00ffff>Moderator</color></size> - <color={Utils.ColorText(clientCharacter.CurrentOutfit.ColorId)}>{Main.PlayerNames[clientCharacter.PlayerId]}</color>";
+            ht += $"<size=75%><color=#00ffff>Moderator</color></size> - <color={Utils.ColorText(clientCharacter.CurrentOutfit?.ColorId ?? -1)}>{Main.PlayerNames[clientCharacter.PlayerId]}</color>";
         }
         else if (clientCharacter.IsPlayerVip())
         {
             ht = "";
             if (clientCharacter.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
-            ht += $"<size=75%><color=#ffff00>VIP</color></size> - <color={Utils.ColorText(clientCharacter.CurrentOutfit.ColorId)}>{Main.PlayerNames[clientCharacter.PlayerId]}</color>";
+            ht += $"<size=75%><color=#ffff00>VIP</color></size> - <color={Utils.ColorText(clientCharacter.CurrentOutfit?.ColorId ?? -1)}>{Main.PlayerNames[clientCharacter.PlayerId]}</color>";
         }
         return ht;
     }

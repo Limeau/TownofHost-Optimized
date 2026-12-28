@@ -1,26 +1,12 @@
 using System.Collections.Generic;
 using AmongUs.GameOptions;
 using HarmonyLib;
-using Il2CppSystem.Numerics;
-using InnerNet;
 
 namespace TOHO;
 
 [HarmonyPatch(typeof(PlayerControl))]
 class PlayerControlPatch
 {
-    [HarmonyPatch(nameof(PlayerControl.FixedUpdate))]
-    [HarmonyPostfix]
-    public static void Postfix(PlayerControl __instance)
-    {
-        if (!Main.PlayerNames.ContainsKey(__instance.PlayerId))
-        {
-            Main.PlayerNames[__instance.PlayerId] = __instance.Data.PlayerName;
-            var ht = OnPlayerJoinedPatch.NameLobbyString(__instance);
-            
-            if (__instance.Data.PlayerName != ht && AmongUsClient.Instance.GameState == InnerNetClient.GameStates.Joined) __instance.RpcSetName(ht);
-        }
-    }
 
     [HarmonyPatch(nameof(PlayerControl.CheckMurder))]
     [HarmonyPrefix]
