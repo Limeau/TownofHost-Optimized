@@ -155,15 +155,6 @@ public static class OnPlayerJoinedPatch
         
         var playerName = client.PlayerName;
 
-        _ = new LateTask(() =>
-        {
-            Main.PlayerNames[client.Character.PlayerId] = client.PlayerName;
-
-            var ht = NameLobbyString(client.Character);
-            
-            if (playerName != ht) client.Character.RpcSetName(ht);
-        }, 2f, "Set Player Name");
-
         if (AmongUsClient.Instance.AmHost && HasInvalidFriendCode(client.FriendCode) && Options.KickPlayerFriendCodeInvalid.Value)
         {
             if (AmongUsClient.Instance.NetworkMode == NetworkModes.LocalGame) return;
