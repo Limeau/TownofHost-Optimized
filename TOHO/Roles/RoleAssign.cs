@@ -179,7 +179,7 @@ public static class ModifierAssign
         foreach (var kvp in Main.AllRoles.Where(x => x.Value.Enabled && x.Value.Category == RoleCategories.Modifier))
         {
             var role = kvp.Value;
-            Modifiers.Add(role);
+            Modifiers.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
         }
 
         Modifiers.Shuffle();
@@ -194,9 +194,13 @@ public static class ModifierAssign
             Main.Modifiers[player.PlayerId] = [];
         }
 
+        List<CustomRoles> assignedModifiers = [];
         foreach (var modifier in Modifiers)
         {
             if (!activeL.Any()) continue;
+            if (assignedModifiers.Contains(modifier)) continue;
+            
+            assignedModifiers.Add(modifier);
             
             var r = srandom.Next(activeL.Count);
             var pc = activeL[r];
