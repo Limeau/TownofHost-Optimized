@@ -24,6 +24,7 @@ public class CustomRoles
     public List<StringOptionItem> SubStringOptions = [];
     
     public RoleOptionItem Option;
+    public NumberOptionItem SpawnOption;
     public bool Enabled;
 
     public CustomRoles(string roleID, string roleName, string shortDescription, string longDescription, string roleColor, RoleTypes basis, RoleCategories category, bool isHidden = false)
@@ -48,8 +49,8 @@ public class CustomRoles
     {
         if (IsHidden) return;
         Option = new RoleOptionItem(this, RoleID, $"<color={RoleColor}>{RoleName}</color>", Category);
-        var spawn = new NumberOptionItem($"{RoleID}.SpawnChance", "Spawn Chance", OptionTabs.RoleSetting, Option.SpawnChance, 0, 100, 5, ((object value) => Option.SpawnChance = Convert.ToInt32(value)));
-        SetupAdvancedNumberOption(spawn);
+        SpawnOption = new NumberOptionItem($"{RoleID}.SpawnChance", "Spawn Chance", OptionTabs.RoleSetting, 5, 5, 100, 5);
+        SetupAdvancedNumberOption(SpawnOption);
         Utils.GetRoleOptionItemFromCategory(Category).Add(Option);
     }
 
@@ -57,15 +58,36 @@ public class CustomRoles
     {
         foreach (var option in SubBooleanOptions)
         {
-            option.obj.SetActive(false);
+            try
+            {
+                option.obj.SetActive(false);
+            }
+            catch (Exception e)
+            {
+                Main.Logger.LogInfo("StopAdvancedOptions failed: " + e.Message);
+            }
         }
         foreach (var option in SubNumberOptions)
         {
-            option.obj.SetActive(false);
+            try
+            {
+                option.obj.SetActive(false);
+            }
+            catch (Exception e)
+            {
+                Main.Logger.LogInfo("StopAdvancedOptions failed: " + e.Message);
+            }
         }
         foreach (var option in SubStringOptions)
         {
-            option.obj.SetActive(false);
+            try
+            {
+                option.obj.SetActive(false);
+            }
+            catch (Exception e)
+            {
+                Main.Logger.LogInfo("StopAdvancedOptions failed: " + e.Message);
+            }
         }
     }
     public void StartAdvancedOptions(float y)

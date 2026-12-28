@@ -20,7 +20,6 @@ public class RoleOptionItem
     public ToggleOption Toggle;
 
     public bool Value;
-    public int SpawnChance = 0;
     public Action<object> OnValueChanged;
     public bool DefaultValue;
     
@@ -46,9 +45,7 @@ public class RoleOptionItem
         Value = value;
         Role.Enabled = value;
         OnValueChanged?.Invoke(Value);
-        if (value == false) SpawnChance = 0;
-        else if (SpawnChance == 0) SpawnChance = 5;
-        OptionSaver.RoleValues[Id] = SpawnChance;
+        OptionSaver.RoleValues[Id] = value;
         OptionSaver.Save();
     }
 }

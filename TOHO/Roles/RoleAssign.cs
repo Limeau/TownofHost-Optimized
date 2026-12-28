@@ -40,17 +40,17 @@ public static class RoleAssign
             switch (role.GetCustomRoleTeamFromRole())
             {
                 case Custom_Team.Crewmate:
-                    if (role.Category != RoleCategories.CrewmateVanillaGhost && role.Category != RoleCategories.CrewmateGhosts) Crewmates.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
+                    if (role.Category != RoleCategories.CrewmateVanillaGhost && role.Category != RoleCategories.CrewmateGhosts) Crewmates.AddRange(Enumerable.Repeat(role, Convert.ToInt32(role.SpawnOption.Value)));
                     break;
                 case Custom_Team.Impostor:
-                    if (role.Category != RoleCategories.ImpostorVanillaGhosts && role.Category != RoleCategories.ImpostorGhosts) Impostors.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
+                    if (role.Category != RoleCategories.ImpostorVanillaGhosts && role.Category != RoleCategories.ImpostorGhosts) Impostors.AddRange(Enumerable.Repeat(role, Convert.ToInt32(role.SpawnOption.Value)));
                     break;
                 case Custom_Team.Neutral:
-                    if (role.Category == RoleCategories.NeutralKilling) NKs.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
-                    else if (role.Category != RoleCategories.NeutralGhosts) NNKs.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
+                    if (role.Category == RoleCategories.NeutralKilling) NKs.AddRange(Enumerable.Repeat(role, Convert.ToInt32(role.SpawnOption.Value)));
+                    else if (role.Category != RoleCategories.NeutralGhosts) NNKs.AddRange(Enumerable.Repeat(role, Convert.ToInt32(role.SpawnOption.Value)));
                     break;
                 case Custom_Team.Coven:
-                    if (role.Category != RoleCategories.CovenGhosts) Covens.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
+                    if (role.Category != RoleCategories.CovenGhosts) Covens.AddRange(Enumerable.Repeat(role, Convert.ToInt32(role.SpawnOption.Value)));
                     break;
             }
         }
@@ -179,7 +179,7 @@ public static class ModifierAssign
         foreach (var kvp in Main.AllRoles.Where(x => x.Value.Enabled && x.Value.Category == RoleCategories.Modifier))
         {
             var role = kvp.Value;
-            Modifiers.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
+            Modifiers.AddRange(Enumerable.Repeat(role, Convert.ToInt32(role.SpawnOption.Value)));
         }
 
         Modifiers.Shuffle();
@@ -239,16 +239,16 @@ public static class GhostRoleAssign
             switch (role.GetCustomRoleTeamFromRole())
             {
                 case Custom_Team.Crewmate:
-                    if (role.Category == RoleCategories.CrewmateVanillaGhost || role.Category == RoleCategories.CrewmateGhosts) Crewmates.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
+                    if (role.Category == RoleCategories.CrewmateVanillaGhost || role.Category == RoleCategories.CrewmateGhosts) Crewmates.AddRange(Enumerable.Repeat(role, Convert.ToInt32(role.SpawnOption.Value)));
                     break;
                 case Custom_Team.Impostor:
-                    if (role.Category == RoleCategories.ImpostorVanillaGhosts || role.Category == RoleCategories.ImpostorGhosts) Impostors.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
+                    if (role.Category == RoleCategories.ImpostorVanillaGhosts || role.Category == RoleCategories.ImpostorGhosts) Impostors.AddRange(Enumerable.Repeat(role, Convert.ToInt32(role.SpawnOption.Value)));
                     break;
                 case Custom_Team.Neutral:
-                    if (role.Category == RoleCategories.NeutralGhosts) Neutrals.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
+                    if (role.Category == RoleCategories.NeutralGhosts) Neutrals.AddRange(Enumerable.Repeat(role, Convert.ToInt32(role.SpawnOption.Value)));
                     break;
                 case Custom_Team.Coven:
-                    if (role.Category == RoleCategories.CovenGhosts) Covens.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
+                    if (role.Category == RoleCategories.CovenGhosts) Covens.AddRange(Enumerable.Repeat(role, Convert.ToInt32(role.SpawnOption.Value)));
                     break;
             }
         }
