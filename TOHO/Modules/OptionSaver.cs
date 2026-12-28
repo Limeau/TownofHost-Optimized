@@ -14,7 +14,7 @@ public static class OptionSaver
     public static string Folder = Path.Combine(Main.TohoData, "Options");
 
     public static Dictionary<string, bool> BoolValues = [];
-    public static Dictionary<string, bool> RoleValues = [];
+    public static Dictionary<string, int> RoleValues = [];
     public static Dictionary<string, float> NumberValues = [];
     public static Dictionary<string, int> StringValues = [];
 
@@ -31,7 +31,7 @@ public static class OptionSaver
         Directory.CreateDirectory(Folder);
 
         BoolValues = LoadFile<Dictionary<string, bool>>(Path.Combine(Folder, "bools.json"));
-        RoleValues = LoadFile<Dictionary<string, bool>>(Path.Combine(Folder, "roles.json"));
+        RoleValues = LoadFile<Dictionary<string, int>>(Path.Combine(Folder, "roles.json"));
         NumberValues = LoadFile<Dictionary<string, float>>(Path.Combine(Folder, "floats.json"));
         StringValues = LoadFile<Dictionary<string, int>>(Path.Combine(Folder, "strings.json"));
     }
@@ -64,8 +64,16 @@ public static class OptionSaver
     public static void SetInitialRoleValue(this RoleOptionItem option)
     {
         if (option == null) return;
-        if (RoleValues.ContainsKey(option.Id)) option.SetValue(RoleValues[option.Id]);
-        else option.SetValue(option.DefaultValue);
+        if (RoleValues.ContainsKey(option.Id))
+        {
+            option.SpawnChance = RoleValues[option.Id];
+            option.SetValue(RoleValues[option.Id] > 0 ? true : false);
+        }
+        else
+        {
+            option.SpawnChance = 0;
+            option.SetValue(option.DefaultValue);
+        }
     }
     
     public static void SetInitialNumberValue(this NumberOptionItem option)

@@ -235,7 +235,7 @@ public static class GhostRoleAssign
             switch (role.GetCustomRoleTeamFromRole())
             {
                 case Custom_Team.Crewmate:
-                    if (role.Category == RoleCategories.CrewmateVanillaGhost || role.Category == RoleCategories.CrewmateGhosts) Crewmates.Add(role);
+                    if (role.Category == RoleCategories.CrewmateVanillaGhost || role.Category == RoleCategories.CrewmateGhosts) Crewmates.AddRange(Enumerable.Repeat(role, role.Option.SpawnChance));
                     break;
                 case Custom_Team.Impostor:
                     if (role.Category == RoleCategories.ImpostorVanillaGhosts || role.Category == RoleCategories.ImpostorGhosts) Impostors.Add(role);

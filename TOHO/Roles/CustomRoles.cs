@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using AmongUs.GameOptions;
 using UnityEngine.Events;
 using Hazel;
@@ -47,6 +48,8 @@ public class CustomRoles
     {
         if (IsHidden) return;
         Option = new RoleOptionItem(this, RoleID, $"<color={RoleColor}>{RoleName}</color>", Category);
+        var spawn = new NumberOptionItem($"{RoleID}.SpawnChance", "Spawn Chance", OptionTabs.RoleSetting, Option.SpawnChance, 0, 100, 5, ((object value) => Option.SpawnChance = Convert.ToInt32(value)));
+        SetupAdvancedNumberOption(spawn);
         Utils.GetRoleOptionItemFromCategory(Category).Add(Option);
     }
 
