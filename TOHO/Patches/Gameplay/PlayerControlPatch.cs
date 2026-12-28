@@ -46,6 +46,9 @@ class PlayerControlPatch
             Main.RealKillers[target.PlayerId] = __instance.PlayerId;
             __instance.MurderPlayer(target);
         }
+        
+        Main.Logger.LogInfo($"Action attempted (Murder): {__instance.PlayerId} (Target: {target.PlayerId}), returns {c}");
+        
         return false;
     }
     
@@ -81,6 +84,7 @@ class PlayerControlPatch
                 if (!xc && c) c = false;
             }
         }
+        Main.Logger.LogInfo($"Action attempted (Protect): {__instance.PlayerId} (Target: {target.PlayerId}), returns {c}");
 
         return c;
     }
@@ -111,6 +115,7 @@ class PlayerControlPatch
                 if (!xc && c) c = false;
             }
         }
+        Main.Logger.LogInfo($"Action attempted (Shapeshift): {__instance.PlayerId} (Target: {target.PlayerId}), returns {c}");
 
         return c;
     }
@@ -142,6 +147,8 @@ class PlayerControlPatch
             }
         }
 
+        Main.Logger.LogInfo($"Action attempted (Unshift): {__instance.PlayerId}, returns {c}");
+        
         return c;
     }
 
@@ -182,6 +189,8 @@ class PlayerControlPatch
             }
         }
 
+        Main.Logger.LogInfo($"Action attempted (Report Body): {__instance.PlayerId} (Target: {target.PlayerId}), returns {c}");
+        
         return c;
     }
 
@@ -211,6 +220,8 @@ class PlayerControlPatch
                 if (!xc && c) c = false;
             }
         }
+        
+        Main.Logger.LogInfo($"Action attempted (Start Meeting): {__instance.PlayerId}, returns {c}");
 
         return c;
     }
@@ -246,6 +257,9 @@ class PlayerControlPatch
             }
         }
         if (!c && __instance.AmOwner) __instance.RpcSetRoleBasis(RoleTypes.Phantom);
+        
+        Main.Logger.LogInfo($"Action attempted (Vanish): {__instance.PlayerId}, returns {c}");
+
         return c;
     }
 
@@ -275,6 +289,7 @@ class PlayerControlPatch
                 if (!xc && c) c = false;
             }
         }
+        Main.Logger.LogInfo($"Action attempted (Appear): {__instance.PlayerId}, returns {c}");
 
         return c;
     }
@@ -307,6 +322,8 @@ class PlayerControlPatch
                 if (!xc && c) c = false;
             }
         }
+      
+        Main.Logger.LogInfo($"Action attempted (Complete Task): {__instance.PlayerId}, returns {c}");
 
         return c;
     }
@@ -341,6 +358,8 @@ class VentPatch
                 if (!xc && c) c = false;
             }
         }
+        
+        Main.Logger.LogInfo($"Action attempted (Enter Vent): {pc.PlayerId}, returns {c}");
 
         return c;
     }
@@ -371,6 +390,8 @@ class VentPatch
                 if (!xc && c) c = false;
             }
         }
+        
+        Main.Logger.LogInfo($"Action attempted (Exit Vent): {pc.PlayerId}, returns {c}");
 
         return c;
     }
