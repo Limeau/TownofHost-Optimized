@@ -18,8 +18,8 @@ public static class ImpostorPkg
     public static NumberOptionItem DetonatorBombRange;
     public static void SetupCustomRoles()
     {
-        BountyMinCd = new NumberOptionItem("Limeau.BountyHunter.MinCd", "Kill cooldown after killing Bounty", OptionTabs.RoleSetting, 10f, 1f, 30f, 1f);
-        BountyMaxCd = new NumberOptionItem("Limeau.BountyHunter.MaxCd", "Kill cooldown after killing another player", OptionTabs.RoleSetting, 45f, 20f, 90f, 1f);
+        BountyMinCd = new NumberOptionItem("Limeau.BountyHunter.MinCd", "Kill cooldown after killing Bounty", OptionTabs.RoleSetting, 10f, 1f, 30f, 1f,  suffix: NumberOptionSuffixes.Seconds);
+        BountyMaxCd = new NumberOptionItem("Limeau.BountyHunter.MaxCd", "Kill cooldown after killing another player", OptionTabs.RoleSetting, 45f, 20f, 90f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         
         var bountyhunter = new CustomRoles("Limeau.BountyHunter", "Bounty Hunter", "Kill your bounty and keep a low kill cooldown!", "When the Bounty Hunter kills their target, they will not have a full kill cooldown. When they kill someone else, they will have an extremely high kill cooldown. The target will be marked with a red star.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
         bountyhunter.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl hunter) =>
@@ -150,7 +150,7 @@ public static class ImpostorPkg
         }));
         
         var detonator = new CustomRoles("Limeau.Detonator", "Detonator", "Use a player as a Bomb to set off!", "Using your kill button, you can mark a player. Using your Vanish button, you can set the marked player off as a bomb. Everyone near the marked player will die. You cannot kill normally.", "#ff1919", RoleTypes.Phantom, RoleCategories.ImpostorKilling);
-        DetonatorBombRange = new NumberOptionItem("Limeau.Detonator.BombRange", "Explosion Radius", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
+        DetonatorBombRange = new NumberOptionItem("Limeau.Detonator.BombRange", "Explosion Radius", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f,  suffix: NumberOptionSuffixes.Multiplier);
         detonator.SetupAdvancedNumberOption(DetonatorBombRange);
         detonator.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {

@@ -53,8 +53,8 @@ public static class AdvancedPkg
         valkyrie.SetupAdvancedNumberOption(ValkyrieTimer);
         
         var stealth = new CustomRoles("Limeau.Stealth", "Stealth", "Hide your kills from everyone in the room!", "When the Stealth kills, everyone around the Stealth will be blinded for a set amount of time.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorConcealing);
-        StealthRange = new NumberOptionItem("Limeau.Stealth.Range", "Range of blindness", OptionTabs.RoleSetting, 1.5f, 0.5f, 5f, 0.5f);
-        StealthBlindTimer = new NumberOptionItem("Limeau.Stealth.BlindTimer", "Time that blindness lasts", OptionTabs.RoleSetting, 5f, 2f, 15f, 1f);
+        StealthRange = new NumberOptionItem("Limeau.Stealth.Range", "Range of blindness", OptionTabs.RoleSetting, 1.5f, 0.5f, 5f, 0.5f,  suffix: NumberOptionSuffixes.Multiplier);
+        StealthBlindTimer = new NumberOptionItem("Limeau.Stealth.BlindTimer", "Time that blindness lasts", OptionTabs.RoleSetting, 5f, 2f, 15f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         stealth.SetupAdvancedNumberOption(StealthRange);
         stealth.SetupAdvancedNumberOption(StealthBlindTimer);
         stealth.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>

@@ -27,7 +27,7 @@ public static class ModifierPkg
         var reach = new CustomRoles("Limeau.Reach", "Reach", "You have a longer kill distance",
             "The Reach's kill distance is longer than usual.", "#2ed1be", RoleTypes.Crewmate, RoleCategories.Modifier);
         ReachDistance = new NumberOptionItem("Limeau.Reach.Distance", "Kill Distance", OptionTabs.RoleSetting, 3f, 2f,
-            5f, 1f);
+            5f, 1f,  suffix: NumberOptionSuffixes.Multiplier);
         reach.SetupAdvancedNumberOption(ReachDistance);
         reach.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
         {
@@ -59,7 +59,7 @@ public static class ModifierPkg
             "When the Beartrap is killed, the killer will be stuck on the body for a certain amount of time decided by the Host.",
             "#4e86d4", RoleTypes.Crewmate, RoleCategories.Modifier);
         BeartrapTimer =
-            new NumberOptionItem("Limeau.Beartrap.Timer", "Trap Timer", OptionTabs.RoleSetting, 5f, 3f, 15f, 1f);
+            new NumberOptionItem("Limeau.Beartrap.Timer", "Trap Timer", OptionTabs.RoleSetting, 5f, 3f, 15f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         beartrap.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
             var tmpSpeed = CustomGameOptionsManager.PlayerOptions[killer].GetFloat(FloatOptionNames.PlayerSpeedMod);
@@ -71,7 +71,7 @@ public static class ModifierPkg
             "When the Amender is killed, their killer's kill cooldown will be increaced or reduced by an amount set by the Host.",
             "#B8E0E0", RoleTypes.Crewmate, RoleCategories.Modifier);
         AmenderCooldownChange = new NumberOptionItem("Limeau.Amender.CooldownChange", "Change killer cooldown by",
-            OptionTabs.RoleSetting, 5f, -15f, 15f, 1f);
+            OptionTabs.RoleSetting, 5f, -15f, 15f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         amender.SetupAdvancedNumberOption(AmenderCooldownChange);
         amender.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
@@ -81,14 +81,14 @@ public static class ModifierPkg
         var flash = new CustomRoles("Limeau.Flash", "Flash", "You have higher speed",
             "The Flash will have a different speed than everyone else, usually much faster.", "#D2ED13",
             RoleTypes.Crewmate, RoleCategories.Modifier);
-        FlashSpeed = new NumberOptionItem("Limeau.Flash.Speed", "Speed", OptionTabs.RoleSetting, 3f, 2f, 5f, 0.25f);
+        FlashSpeed = new NumberOptionItem("Limeau.Flash.Speed", "Speed", OptionTabs.RoleSetting, 3f, 2f, 5f, 0.25f, suffix: NumberOptionSuffixes.Seconds);
         flash.SetupAdvancedNumberOption(FlashSpeed);
         flash.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) => { pc.SetSpeed(FlashSpeed.Value); }));
 
         var lucky = new CustomRoles("Limeau.Lucky", "Lucky", "You have a chance to evade a kill!",
             "The Lucky has a chance to evade an attack.", "#02CF4D", RoleTypes.Crewmate, RoleCategories.Modifier);
         LuckyChance = new NumberOptionItem("Limeau.Lucky.Chance", "Chance to evade an attack", OptionTabs.RoleSetting,
-            20f, 5f, 35f, 5f);
+            20f, 5f, 35f, 5f,  suffix: NumberOptionSuffixes.Percent);
         lucky.SetupAdvancedNumberOption(LuckyChance);
         lucky.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
@@ -104,9 +104,9 @@ public static class ModifierPkg
         var windy = new CustomRoles("Limeau.Windy", "Windy", "Your speed is different around others!",
             "When the Windy is around another player, their speed will be increased or reduced, depending on the Host's settings.",
             "#47E2ED", RoleTypes.Crewmate, RoleCategories.Modifier);
-        WindySpeed = new NumberOptionItem("Limeau.Windy.Speed", "Speed change", OptionTabs.RoleSetting, 20f, 5f, 35f, 5f);
+        WindySpeed = new NumberOptionItem("Limeau.Windy.Speed", "Speed change", OptionTabs.RoleSetting, 20f, 5f, 35f, 5f,  suffix: NumberOptionSuffixes.Multiplier);
         windy.SetupAdvancedNumberOption(WindySpeed);
-        WindyRange = new NumberOptionItem("Limeau.Windy.Range", "Range to do a speed change", OptionTabs.RoleSetting, 1.5f, 2.5f, 0.5f, 0.5f);
+        WindyRange = new NumberOptionItem("Limeau.Windy.Range", "Range to do a speed change", OptionTabs.RoleSetting, 1.5f, 2.5f, 0.5f, 0.5f,  suffix: NumberOptionSuffixes.Multiplier);
         windy.SetupAdvancedNumberOption(WindySpeed);
         windy.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
         {
@@ -124,8 +124,8 @@ public static class ModifierPkg
         var adrenaline = new CustomRoles("Andries.Adrenaline", "Adrenaline", "Finishing a task makes you run faster",
             "Every time the Adrenaline completes a task, they gain a burst of speed for a number of seconds set by the Host.",
             "#FF7043", RoleTypes.Crewmate, RoleCategories.Modifier);
-        AdrenalineBoost = new NumberOptionItem("Andries.Adrenaline.Boost", "Speed added", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
-        AdrenalineDuration = new NumberOptionItem("Andries.Adrenaline.Duration", "Boost duration", OptionTabs.RoleSetting, 5f, 2f, 15f, 1f);
+        AdrenalineBoost = new NumberOptionItem("Andries.Adrenaline.Boost", "Speed added", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f,  suffix: NumberOptionSuffixes.Multiplier);
+        AdrenalineDuration = new NumberOptionItem("Andries.Adrenaline.Duration", "Boost duration", OptionTabs.RoleSetting, 5f, 2f, 15f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         adrenaline.SetupAdvancedNumberOption(AdrenalineBoost);
         adrenaline.SetupAdvancedNumberOption(AdrenalineDuration);
         adrenaline.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>

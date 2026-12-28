@@ -84,13 +84,13 @@ public static class Options
         GameSettingMenuPatch.BoolModSettings.Add(NeutralsCanGuess);
         GameSettingMenuPatch.BoolModSettings.Add(CovenCanGuess);
 
-        StartingAngelCooldown = new NumberOptionItem("Game.ProtectCd", "Default Protect Cooldown", OptionTabs.ModSettingsGame, 20f, 5f, 60f, 1f);
-        NumImpostors = new NumberOptionItem("Game.NumImps", "# of Impostors", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f);
-        NumNeutralKillers = new NumberOptionItem("Game.NumNks", "# of Neutral Killers", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f);
-        NumNeutralNonKillers = new NumberOptionItem("Game.NumNnks", "# of Neutral Non-Killers", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f);
-        NumCoven = new NumberOptionItem("Game.NumCoven", "# of Coven", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f);
-        ModifiersPerPlayer = new NumberOptionItem("Game.NumModifiers", "# of Modifiers per player", OptionTabs.ModSettingsGame, 1f, 0f, 15f, 1f);
-        SabotageCooldown = new NumberOptionItem("Game.SabotageCd", "Sabotage Cooldown (in seconds)", OptionTabs.ModSettingsGame, 10f, 1f, 30f, 1f);
+        StartingAngelCooldown = new NumberOptionItem("Game.ProtectCd", "Default Protect Cooldown", OptionTabs.ModSettingsGame, 20f, 5f, 60f, 1f, suffix: NumberOptionSuffixes.Seconds);
+        NumImpostors = new NumberOptionItem("Game.NumImps", "# of Impostors", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f, suffix: NumberOptionSuffixes.Multiplier);
+        NumNeutralKillers = new NumberOptionItem("Game.NumNks", "# of Neutral Killers", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f, suffix: NumberOptionSuffixes.Multiplier);
+        NumNeutralNonKillers = new NumberOptionItem("Game.NumNnks", "# of Neutral Non-Killers", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f, suffix: NumberOptionSuffixes.Multiplier);
+        NumCoven = new NumberOptionItem("Game.NumCoven", "# of Coven", OptionTabs.ModSettingsGame, 2f, 0f, 15f, 1f, suffix: NumberOptionSuffixes.Multiplier);
+        ModifiersPerPlayer = new NumberOptionItem("Game.NumModifiers", "# of Modifiers per player", OptionTabs.ModSettingsGame, 1f, 0f, 15f, 1f,  suffix: NumberOptionSuffixes.Multiplier);
+        SabotageCooldown = new NumberOptionItem("Game.SabotageCd", "Sabotage Cooldown (in seconds)", OptionTabs.ModSettingsGame, 10f, 1f, 30f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         GameSettingMenuPatch.NumberModSettings.Add(StartingAngelCooldown);
         GameSettingMenuPatch.NumberModSettings.Add(NumImpostors);
         GameSettingMenuPatch.NumberModSettings.Add(NumNeutralKillers);
@@ -121,9 +121,9 @@ public static class Options
         GameSettingMenuPatch.BoolModSettings.Add(AutoPlayAgain);
         GameSettingMenuPatch.BoolModSettings.Add(NoGameEnd);
 
-        WaitAutoStart = new NumberOptionItem("Lobby.WaitAutoStart", "Amount of time that must pass before Auto-Starting (in seconds)", OptionTabs.ModSettingsLobby, 300f, 60f, 600f, 10f);
+        WaitAutoStart = new NumberOptionItem("Lobby.WaitAutoStart", "Amount of time that must pass before Auto-Starting (in seconds)", OptionTabs.ModSettingsLobby, 300f, 60f, 600f, 10f, suffix: NumberOptionSuffixes.Seconds);
         PlayerAutoStart = new NumberOptionItem("Lobby.PlayerAutoStart", "Players required to Auto-Start", OptionTabs.ModSettingsLobby, 15f, 1f, 15f, 1f);
-        AutoStartTimer = new NumberOptionItem("Lobby.AutoStartTimer", "Auto-start Start Timer (in seconds)", OptionTabs.ModSettingsLobby, 5f, 1f, 30f, 1f);
+        AutoStartTimer = new NumberOptionItem("Lobby.AutoStartTimer", "Auto-start Start Timer (in seconds)", OptionTabs.ModSettingsLobby, 5f, 1f, 30f, 1f, suffix: NumberOptionSuffixes.Seconds);
         GameSettingMenuPatch.NumberModSettings.Add(WaitAutoStart);
         GameSettingMenuPatch.NumberModSettings.Add(PlayerAutoStart);
         GameSettingMenuPatch.NumberModSettings.Add(AutoStartTimer);

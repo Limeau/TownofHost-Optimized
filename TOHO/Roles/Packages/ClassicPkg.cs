@@ -18,7 +18,7 @@ public static class ClassicPkg
     public static void SetupCustomRoles()
     {
         var sheriff = new CustomRoles("Limeau.Sheriff", "Sheriff", "Kill evils as a Crewmate", "The Sheriff can use their kill button to kill a player. However, if the Sheriff tries to kill a Crewmate, they will die instead.", "#f5bf42", RoleTypes.Impostor, RoleCategories.CrewmateKilling);
-        SheriffCooldown = new NumberOptionItem("Limeau.Sheriff.Cooldown", "Kill cooldown", OptionTabs.RoleSetting, 20f, 1f, 60f, 1f);
+        SheriffCooldown = new NumberOptionItem("Limeau.Sheriff.Cooldown", "Kill cooldown", OptionTabs.RoleSetting, 20f, 1f, 60f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         sheriff.SetupAdvancedNumberOption(SheriffCooldown);
         sheriff.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
@@ -86,8 +86,8 @@ public static class ClassicPkg
             }
         }));
 
-        VampireCooldown = new NumberOptionItem("Limeau.Vampire.Cooldown", "Kill cooldown", OptionTabs.RoleSetting, 20f, 1f, 60f, 1f);
-        VampireTimer = new NumberOptionItem("Limeau.Vampire.Timer", "Delay Timer", OptionTabs.RoleSetting, 10f, 1f, 20f, 1f);
+        VampireCooldown = new NumberOptionItem("Limeau.Vampire.Cooldown", "Kill cooldown", OptionTabs.RoleSetting, 20f, 1f, 60f, 1f,  suffix: NumberOptionSuffixes.Seconds);
+        VampireTimer = new NumberOptionItem("Limeau.Vampire.Timer", "Delay Timer", OptionTabs.RoleSetting, 10f, 1f, 20f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         var vampire = new CustomRoles("Limeau.Vampire", "Vampire", "Kill with a delay", "When the Vampire kills, their kill will be delayed by a certain amount of time before it takes place.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
         vampire.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
@@ -140,8 +140,8 @@ public static class ClassicPkg
         
         var vector = new CustomRoles("Limeau.Vector", "Vector", "Vent enough times to win",
                 "The Vector wins by venting a certain number times.", "#E38214", RoleTypes.Engineer, RoleCategories.NeutralEvil);
-        VectorVentsRequired = new NumberOptionItem("Limeau.Vector.VentsRequired", "Vents required to win", OptionTabs.RoleSetting, 50f, 5f, 100f, 5f);
-        VectorCooldown = new NumberOptionItem("Limeau.Vector.Cooldown", "Vent cooldown", OptionTabs.RoleSetting, 1f, 0f, 10f, 1f);
+        VectorVentsRequired = new NumberOptionItem("Limeau.Vector.VentsRequired", "Vents required to win", OptionTabs.RoleSetting, 50f, 5f, 100f, 5f,  suffix: NumberOptionSuffixes.Multiplier);
+        VectorCooldown = new NumberOptionItem("Limeau.Vector.Cooldown", "Vent cooldown", OptionTabs.RoleSetting, 1f, 0f, 10f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         vector.SetupAdvancedNumberOption(VectorVentsRequired);
         vector.SetupAdvancedNumberOption(VectorCooldown);
         vector.AddOnEnterVent((UnityAction<PlayerControl, Vent>)((PlayerControl a, Vent vent) =>

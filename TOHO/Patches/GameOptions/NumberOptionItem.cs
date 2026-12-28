@@ -24,7 +24,9 @@ public class NumberOptionItem
     public float MaxValue;
     public float Step;
     
-    public NumberOptionItem(string id, string name, OptionTabs tab, float defaultValue, float minValue, float maxValue, float step, Action<object> onValueChanged = null)
+    public NumberOptionSuffixes OptionSuffix;
+    
+    public NumberOptionItem(string id, string name, OptionTabs tab, float defaultValue, float minValue, float maxValue, float step, Action<object> onValueChanged = null, NumberOptionSuffixes suffix = NumberOptionSuffixes.Flat)
     {
         Id = id;
         OptionName = name;
@@ -35,6 +37,8 @@ public class NumberOptionItem
         MaxValue = maxValue;
         OnValueChanged = onValueChanged;
         Step = step;
+        
+        OptionSuffix = suffix;
         
         this.SetInitialNumberValue();
     }
@@ -58,4 +62,12 @@ public class NumberOptionItem
         }
         else return 0;
     }
+}
+
+public enum NumberOptionSuffixes
+{
+    Flat,
+    Percent,
+    Multiplier,
+    Seconds
 }

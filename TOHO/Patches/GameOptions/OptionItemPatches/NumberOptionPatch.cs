@@ -17,7 +17,23 @@ public static class NumberOptionPatch
 
             if (number != __instance) continue;
 
-            __instance.ValueText.text = $"{__instance.GetFloat()}";
+            var suffix = "";
+            switch (option.OptionSuffix)
+            {
+                case NumberOptionSuffixes.Flat:
+                    break;
+                case NumberOptionSuffixes.Percent:
+                    suffix = "%";
+                    break;
+                case NumberOptionSuffixes.Seconds:
+                    suffix = "s";
+                    break;
+                case NumberOptionSuffixes.Multiplier:
+                    suffix = "x";
+                    break;
+            }
+            
+            __instance.ValueText.text = $"{__instance.GetFloat()}{suffix}";
             option.SetValue(__instance.GetFloat());
             return;
         }
@@ -34,7 +50,23 @@ public static class NumberOptionPatch
 
                 if (number != __instance) continue;
 
-                __instance.ValueText.text = $"{__instance.GetFloat()}";
+                var suffix = "";
+                switch (option.OptionSuffix)
+                {
+                    case NumberOptionSuffixes.Flat:
+                        break;
+                    case NumberOptionSuffixes.Percent:
+                        suffix = "%";
+                        break;
+                    case NumberOptionSuffixes.Seconds:
+                        suffix = "s";
+                        break;
+                    case NumberOptionSuffixes.Multiplier:
+                        suffix = "x";
+                        break;
+                }
+                
+                __instance.ValueText.text = $"{__instance.GetFloat()}{suffix}";
                 option.SetValue(__instance.GetFloat());
                 return;
             }

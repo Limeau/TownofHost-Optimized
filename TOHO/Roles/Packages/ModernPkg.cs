@@ -48,8 +48,8 @@ public static class ModernPkg
         }), isTarget: true);
         
         var bane = new CustomRoles("Limeau.Bane", "Bane", "Kill players by placing landmines!", "The Bane can place a temporary landmine anywhere on the map. If any player (except the Bane) steps on the landmine before it expires, they will die.", "#ff1919", RoleTypes.Phantom, RoleCategories.ImpostorHindering);
-        BaneTrapTime = new NumberOptionItem("Limeau.Bane.TrapTime", "Trap Time", OptionTabs.RoleSetting, 10f, 5f, 25f, 1f);
-        BaneTrapRadius = new NumberOptionItem("Limeau.Bane.Radius", "Trap Radius", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
+        BaneTrapTime = new NumberOptionItem("Limeau.Bane.TrapTime", "Trap Time", OptionTabs.RoleSetting, 10f, 5f, 25f, 1f,  suffix: NumberOptionSuffixes.Seconds);
+        BaneTrapRadius = new NumberOptionItem("Limeau.Bane.Radius", "Trap Radius", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f,  suffix: NumberOptionSuffixes.Multiplier);
         bane.AddOnVanish((UnityAction<PlayerControl>)((PlayerControl player) =>
         {
             if (BaneTrap != new Vector2(0, 0)) return;
@@ -70,7 +70,7 @@ public static class ModernPkg
         }));
         
         var fury = new CustomRoles("Limeau.Fury", "Fury", "Go on a killing spree!", "The Fury can use the Vanish button to rage. During rage, they have no kill cooldown and are twice as fast. Everyone will be alerted when the Fury is in Rage.", "#ff1919", RoleTypes.Phantom, RoleCategories.ImpostorKilling);
-        FuryRageTime = new NumberOptionItem("Limeau.Fury.RageTime", "Rage Time", OptionTabs.RoleSetting, 5f, 3f, 15f, 2f);
+        FuryRageTime = new NumberOptionItem("Limeau.Fury.RageTime", "Rage Time", OptionTabs.RoleSetting, 5f, 3f, 15f, 2f,  suffix: NumberOptionSuffixes.Seconds);
         fury.SetupAdvancedNumberOption(FuryRageTime);
         fury.AddOnVanish((UnityAction<PlayerControl>)((PlayerControl player) =>
         {

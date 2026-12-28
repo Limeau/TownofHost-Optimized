@@ -143,7 +143,24 @@ public static class OptionManager
             text.text = option.OptionName;
 
             number.Value = option.Value;
-            number.ValueText.text = $"{number.Value}";
+
+            var suffix = "";
+            switch (option.OptionSuffix)
+            {
+                case NumberOptionSuffixes.Flat:
+                    break;
+                case NumberOptionSuffixes.Percent:
+                    suffix = "%";
+                    break;
+                case NumberOptionSuffixes.Seconds:
+                    suffix = "s";
+                    break;
+                case NumberOptionSuffixes.Multiplier:
+                    suffix = "x";
+                    break;
+            }
+            
+            number.ValueText.text = $"{number.Value}{suffix}";
             if (option.OptionTab != OptionTabs.RoleSetting) GameSettingMenuPatch.ModSettingObjects.Add(option.obj);
         }, 0.01f);
         

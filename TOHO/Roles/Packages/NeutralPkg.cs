@@ -135,7 +135,7 @@ public static class NeutralPkg
             else InnoTarget = null;
         }));
 
-        WerewolfRange = new NumberOptionItem("Limeau.Werewolf.Range", "Explosion Radius", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f);
+        WerewolfRange = new NumberOptionItem("Limeau.Werewolf.Range", "Explosion Radius", OptionTabs.RoleSetting, 1f, 0.25f, 2f, 0.25f,  suffix: NumberOptionSuffixes.Multiplier);
         var werewolf = new CustomRoles("Limeau.Werewolf", "Werewolf", "Murder players in bursts", "When the Werewolf kills someone, everyone witin a certain range of the kill (except the Werewolf) will die.", "#4233CC", RoleTypes.Impostor, RoleCategories.NeutralKilling);
         werewolf.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {

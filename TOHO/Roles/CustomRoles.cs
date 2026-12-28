@@ -38,7 +38,7 @@ public class CustomRoles
         Category = category;
         IsOptionIninialized = false;
         
-        SpawnOption = new NumberOptionItem($"{RoleID}.SpawnChance", "Spawn Chance", OptionTabs.RoleSetting, 5, 5, 100, 5);
+        SpawnOption = new NumberOptionItem($"{RoleID}.SpawnChance", "Spawn Chance", OptionTabs.RoleSetting, 5, 5, 100, 5, suffix: NumberOptionSuffixes.Percent);
         SetupAdvancedNumberOption(SpawnOption);
         
         Main.AllRoles.Add(roleName, this);

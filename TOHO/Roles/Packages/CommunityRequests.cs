@@ -43,7 +43,7 @@ public static class CommunityRequests
         }));
         
         var glitch = new CustomRoles("Limeau.Glitch", "Glitch", "Prevent players from calling a meeting!", "The Glitch can shapeshift into someone to temporarily prevent them from calling any meetings.", "#00ff00", RoleTypes.Shapeshifter, RoleCategories.NeutralKilling);
-        GlitchDuration = new NumberOptionItem("Limeau.Glitch.Duration", "Glitch Duration", OptionTabs.RoleSetting, 10f, 5f, 20f, 1f);
+        GlitchDuration = new NumberOptionItem("Limeau.Glitch.Duration", "Glitch Duration", OptionTabs.RoleSetting, 10f, 5f, 20f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         glitch.SetupAdvancedNumberOption(GlitchDuration);
         glitch.AddOnShapeshift((UnityAction<PlayerControl, PlayerControl>)((PlayerControl ss, PlayerControl target) =>
         {

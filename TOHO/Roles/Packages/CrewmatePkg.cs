@@ -164,7 +164,7 @@ public static class CrewmatePkg
         var avenger = new CustomRoles("Andries.Avenger", "Avenger", "Take your killer down with you",
             "When the Avenger is killed, their killer is cursed and will die after a number of seconds set by the Host. The curse waits until any meeting that is in progress has ended.",
             "#C2185B", RoleTypes.Crewmate, RoleCategories.CrewmateKilling);
-        AvengerDelay = new NumberOptionItem("Andries.Avenger.Delay", "Seconds until the curse kills", OptionTabs.RoleSetting, 20f, 5f, 60f, 5f);
+        AvengerDelay = new NumberOptionItem("Andries.Avenger.Delay", "Seconds until the curse kills", OptionTabs.RoleSetting, 20f, 5f, 60f, 5f,  suffix: NumberOptionSuffixes.Seconds);
         avenger.SetupAdvancedNumberOption(AvengerDelay);
         avenger.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
