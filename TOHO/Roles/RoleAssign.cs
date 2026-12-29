@@ -72,7 +72,7 @@ public static class RoleAssign
         {
             var i = srandom.Next(NKs.Count);
             ThisGameRoles.Add(NKs[i]);
-            NKs.RemoveAll(x => x ==NKs[i]);
+            NKs.RemoveAll(x => x == NKs[i]);
             nkCount++;
         }
         int nnkCount = 0;
@@ -80,7 +80,7 @@ public static class RoleAssign
         {
             var i = srandom.Next(NNKs.Count);
             ThisGameRoles.Add(NNKs[i]);
-            NNKs.RemoveAll(x => x ==NNKs[i]);
+            NNKs.RemoveAll(x => x == NNKs[i]);
             nnkCount++;
         }
         int covCount = 0;
@@ -88,7 +88,7 @@ public static class RoleAssign
         {
             var i = srandom.Next(Covens.Count);
             ThisGameRoles.Add(Covens[i]);
-            Covens.RemoveAll(x => x ==Covens[i]);
+            Covens.RemoveAll(x => x == Covens[i]);
             covCount++;
         }
                 
@@ -100,7 +100,7 @@ public static class RoleAssign
         {
             var i = srandom.Next(Crewmates.Count);
             ThisGameRoles.Add(Crewmates[i]);
-            Crewmates.Remove(Crewmates[i]);
+            Crewmates.RemoveAll(x => x == Crewmates[i]);
             togo--;
         }
         
