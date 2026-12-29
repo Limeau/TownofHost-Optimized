@@ -94,7 +94,7 @@ class CastVotePatch
 [HarmonyPatch(typeof(MeetingHud))]
 class CheckForEndVotingPatch
 {
-    public static MeetingHud.VoterState[] CustomVoterStates = [];
+    public static List<MeetingHud.VoterState> CustomVoterStates = [];
 
     [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.CheckForEndVoting))]
     [HarmonyPrefix]
@@ -107,7 +107,7 @@ class CheckForEndVotingPatch
         bool tie = false;
         NetworkedPlayerInfo exiled = null;
         
-        Dictionary<byte, int> Votes = [];
+        Dictionary<byte, int> votes = [];
         
         var states = __instance.playerStates.Where(x => x != null && x.DidVote).Select(x => new MeetingHud.VoterState
         {
@@ -119,13 +119,13 @@ class CheckForEndVotingPatch
         {
             if (state.VotedForId == 252 || state.VotedForId >= 254) continue;
             
-            if (Votes.ContainsKey(state.VotedForId)) Votes[state.VotedForId]++;
-            else Votes[state.VotedForId] = 1;
+            if (votes.ContainsKey(state.VotedForId)) votes[state.VotedForId]++;
+            else votes[state.VotedForId] = 1;
         }
         
         byte ejected = 253;
         int count = 0;
-        foreach (var entry in Votes)
+        foreach (var entry in votes)
         {
             if (entry.Value > count)
             {

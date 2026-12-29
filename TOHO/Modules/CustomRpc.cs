@@ -312,12 +312,11 @@ public static class CustomRpcSenderExtensions
         }
         if (player == null) return;
 
-        CheckForEndVotingPatch.CustomVoterStates.AddItem(new()
+        CheckForEndVotingPatch.CustomVoterStates.Add(new()
         {
             VoterId = player.PlayerId,
             VotedForId = suspectIdx
         });
-        Main.Logger.LogInfo("RpcAddVote");
     }
     public static void RpcSetoutfit(this PlayerControl player, NetworkedPlayerInfo.PlayerOutfit Outfit) 
     { 

@@ -145,7 +145,7 @@ public static class CrewmatePkg
             "The Mayor can use their vent button to call a meeting from anywhere in the map. They also have a certain amount of extra votes determined by the Host.",
             "#5E8724", RoleTypes.Engineer, RoleCategories.CrewmatePower);
 
-        MayorVotes = new NumberOptionItem("Limeau.Mayor.Votes", "Amount of votes for Mayor", OptionTabs.RoleSetting, 3f, 1f, 7f, 1f);
+        MayorVotes = new NumberOptionItem("Limeau.Mayor.Votes", "Additional votes for Mayor", OptionTabs.RoleSetting, 3f, 1f, 7f, 1f);
         mayor.SetupAdvancedNumberOption(MayorVotes);
         
         mayor.AddOnEnterVent((UnityAction<PlayerControl, Vent>)((PlayerControl player, Vent vent) =>
@@ -155,10 +155,11 @@ public static class CrewmatePkg
         }), isTarget: true);
         mayor.AddOnVote((UnityAction<PlayerControl, PlayerControl>)((PlayerControl player, PlayerControl target) =>
         {
-            int val = Convert.ToInt32(MayorVotes.Value) - 1;
-            if (val > 0) foreach (int i in Enumerable.Range(0, val))
+            var mv = MayorVotes.Value;
+            while (mv >= 1)
             {
                 player.RpcAddVote(target.PlayerId);
+                mv -= 1;
             }
         }), isVoter: true);
 
