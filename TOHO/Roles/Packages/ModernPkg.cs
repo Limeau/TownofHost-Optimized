@@ -20,7 +20,7 @@ public static class ModernPkg
             reporter.MurderPlayer(reporter);
             body.RpcRevive();
         }), isTarget: true, allow: false); 
-        altruist.SetupScreenshot("TOHO.Resources.RoleScreenshots.Altruist.png");
+        altruist.SetupScreenshot();
         
         var firefighter = new CustomRoles("Limeau.Firefighter", "Firefighter", "Put out fires!", "When the Firefighter does a task, any active critical Sabotages will cease.", "#f55a33", RoleTypes.Crewmate, RoleCategories.CrewmateSupport);
         firefighter.AddOnCompleteTask((UnityAction<PlayerControl>)((PlayerControl player) =>
@@ -151,7 +151,7 @@ public static class ModernPkg
         
         var evader = new CustomRoles("Limeau.Evader", "Evader", "You are immune to ejections!", "The Evader cannot be voted in meetings.", "#e08036", RoleTypes.Crewmate, RoleCategories.Modifier);
         evader.AddOnVote((UnityAction<PlayerControl, PlayerControl>)((PlayerControl voter, PlayerControl target) => { }), isTarget: true, allow: false);
-        evader.SetupScreenshot("TOHO.Resources.RoleScreenshots.Evader.png");
+        evader.SetupScreenshot();
     }
 }
 

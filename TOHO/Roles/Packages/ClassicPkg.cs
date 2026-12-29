@@ -137,7 +137,7 @@ public static class ClassicPkg
                 win.Add(a.PlayerId);
                 Utils.WinTheGame(win);
             }), true);
-        jester.SetupScreenshot("TOHO.Resources.RoleScreenshots.Jester.png");
+        jester.SetupScreenshot();
         
         var vector = new CustomRoles("Limeau.Vector", "Vector", "Vent enough times to win",
                 "The Vector wins by venting a certain number times.", "#E38214", RoleTypes.Engineer, RoleCategories.NeutralEvil);

@@ -110,7 +110,7 @@ public static class CrewmatePkg
         var snitch = new CustomRoles("Limeau.Snitch", "Snitch", "Find the Impostors alone",
             "The Snitch can finish their tasks to be instantly aware of which players are Impostors. They must call a meeting to receive their information. Be careful, because when the Snitch completes their tasks, Impostors will get an alert!",
             "#7FDB5A", RoleTypes.Crewmate, RoleCategories.CrewmateInvestigative);
-        snitch.SetupScreenshot();
+        snitch.SetupScreenshot($"TOHO.Resources.RoleScreenshots.Snitch-v2.png");
         snitch.AddOnCompleteTask((UnityAction<PlayerControl>)((PlayerControl player) =>
         {
             if (player.AllTasksCompleted())

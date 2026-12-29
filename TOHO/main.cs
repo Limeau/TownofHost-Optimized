@@ -35,7 +35,7 @@ public class Main : BasePlugin
     public static string ModColor = "#b47ede";
     public static string ModName = "Town of Host Optimized";
     public static string DisplayVersion = "v4.0.0";
-    public static string DisplaySuffix = " Beta 5";
+    public static string DisplaySuffix = " Beta 6";
 
     public static List<string> DeveloperList = ["tighttune#4221"];
     public static List<BooleanOptionItem> AllBooleanOptionItems;
@@ -91,13 +91,13 @@ public class Main : BasePlugin
     public static void SetupCustomRoles()
     {
         new CustomRoles("Innersloth.Crewmate", "Crewmate", "Find and eject the Impostors", "The Crewmate wins at the end of the game if all of the Impostors, Neutral Killers, and Coven are no longer living.", "#00ffff", RoleTypes.Crewmate, RoleCategories.CrewmateVanilla)
-            .SetupScreenshot("TOHO.Resources.RoleScreenshots.Crewmate.png");
+            .SetupScreenshot();
         new CustomRoles("Innersloth.Engineer", "Engineer", "Use the vents", "The Engineer has the ability to use the vents at all times except during Comms sabotages.", "#E6731E", RoleTypes.Engineer, RoleCategories.CrewmateVanilla);
         new CustomRoles("Innersloth.Scientist", "Scientist", "Access player vitals", "The Scientist can access portable vitals anywhere, allowing them to see if players are currently living or dead.", "#2A27F5", RoleTypes.Scientist, RoleCategories.CrewmateVanilla)
-            .SetupScreenshot("TOHO.Resources.RoleScreenshots.Scientist.png");
+            .SetupScreenshot();
         new CustomRoles("Innersloth.Tracker", "Tracker", "Track players' location", "The Tracker can pick one player to track, and for a duration of time will know where they are on the map.", "#827153", RoleTypes.Tracker, RoleCategories.CrewmateVanilla);
         new CustomRoles("Innersloth.Noisemaker", "Noisemaker", "Alert players when you die", "When the Noisemaker is killed, all players will receive an alert that tells the players where the Noisemaker's body is.", "#24cf69", RoleTypes.Noisemaker, RoleCategories.CrewmateVanilla)
-            .SetupScreenshot("TOHO.Resources.RoleScreenshots.Noisemaker.png");
+            .SetupScreenshot();
         new CustomRoles("Innersloth.Detective", "Detective", "Take notes & discover Impostors", "The Detective can use the Interrogate button to try and find an Impostor, and take notes on players.", "#D3DFE3", RoleTypes.Detective, RoleCategories.CrewmateVanilla);
         new CustomRoles("Innersloth.Judge", "Judge", "Take control of a meeting", "Once the Judge completes a certain amount of tasks, they can eject a player during a meeting single handedly.", "#7F8385", RoleTypes.Judge, RoleCategories.CrewmateVanilla);
         new CustomRoles("Innersloth.Impostor", "Impostor", "Stay hidden and kill all Crewmates", "The Impostor wins at the end of the game if the Impostor team outnumbers the Crewmates, and all other killers (Neutral Killers and Coven) are dead.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorVanilla)
