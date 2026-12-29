@@ -225,7 +225,7 @@ public class CustomRoles
             VoteAction = onVote;
             VoteBool = allow;
         }
-        if (isTarget)
+        else if (isTarget)
         {
             VoteAsTargetAction = onVote;
             VoteAsTargetBool = allow;
