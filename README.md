@@ -45,7 +45,8 @@
 :star: <b>/rn command</b> - rename yourself to anything with /rn [name] <br>
 :star: <b>/color command</b> - switch your color using /color [color] <br>
 :star: <b>Bean Ninja</b> - Drag and kill beans in the Main Menu <br>
-:star: <b>Keyinds</b> - Shift + E + Enter to kill yourself as Host  | Shift + L + Enter to end game immediately | Shift + M + Enter to start or end a meeting <br>
+:star: <b>Keyinds</b> - Shift + E + Enter to kill yourself as Host  | Shift + L + Enter to end game immediately | Shift + C + Enter to open chat | Shift + M + Enter to start or end a meeting <br>
+:star: <b>Templates</b> - Custom premade messages that you can create for players to see, using <b>template.txt</b> <br>
 </p>
 
 ---
@@ -138,6 +139,7 @@ Lobby Settings<br>
 | Altruist                                    | The Altruist can use the Report button to bring a player back to life. The Altruist themselves will die.                                                                                                      |
 | Firefighter                                 | When the Firefighter does a task, any active critical Sabotages will cease.                                                                                                                                   |
 | Constable                                   | The Constable can vote for themselves to immediately start another meeting after the original one. They can only do this so many times per game.                                                              |
+| Dictator                                    | The Dictator can vote for someone to instantly end the meeting and eject that player. If that player was on the same team as the Dictator, or the host decides so in the settings, the Dictator will die.     |
 
 <br>
 
@@ -178,6 +180,7 @@ Lobby Settings<br>
 | Egoist      | When the Egoist wins the game, no one else on their team will. They will win alone.                                                                                                                                                    |
 | Radar       | The Radar will be alerted on where the nearest player is.                                                                                                                                                                              |
 | Evader      | The Evader cannot be voted in meetings.                                                                                                                                                                                                |
+| Madmate     | Despite your role, you are on the Impostor team. You will win with the Impostors, and no one else.                                                                                                                                     |
 
 ---
 
