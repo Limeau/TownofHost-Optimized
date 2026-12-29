@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Collections.Generic;
+using UnityEngine;
 using System.Linq;
 using HarmonyLib;
 using InnerNet;
@@ -85,7 +86,62 @@ class CastVotePatch
                 if (!xc && c) c = false;
             }
         }
-
+        
         return c;
+    }
+}
+
+[HarmonyPatch(typeof(MeetingHud))]
+class CheckForEndVotingPatch
+{
+    public static MeetingHud.VoterState[] CustomVoterStates = [];
+
+    [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.CheckForEndVoting))]
+    [HarmonyPrefix]
+    public static bool Prefix(MeetingHud __instance)
+    {
+        if (!__instance.playerStates.All(ps => ps.AmDead || ps.DidVote)) return false;
+
+        _ = new LateTask(() => { 
+        
+        bool tie = false;
+        NetworkedPlayerInfo exiled = null;
+        
+        Dictionary<byte, int> Votes = [];
+        
+        var states = __instance.playerStates.Where(x => x != null && x.DidVote).Select(x => new MeetingHud.VoterState
+        {
+            VoterId = x.PlayerId,
+            VotedForId = x.VotedForId
+        }).Concat(CustomVoterStates).ToArray();
+        
+        foreach (var state in states)
+        {
+            if (state.VotedForId == 252 || state.VotedForId >= 254) continue;
+            
+            if (Votes.ContainsKey(state.VotedForId)) Votes[state.VotedForId]++;
+            else Votes[state.VotedForId] = 1;
+        }
+        
+        byte ejected = 253;
+        int count = 0;
+        foreach (var entry in Votes)
+        {
+            if (entry.Value > count)
+            {
+                tie = false;
+                ejected = entry.Key;
+            }
+            if (entry.Value == count)
+            {
+                tie = true;
+            }
+        }
+
+        if (!tie || ejected != 253) exiled = ejected.GetPlayerById()?.Data;
+        __instance.RpcVotingComplete(states, exiled, tie, false, 0);
+        CustomVoterStates = [];
+        }, 1f, "End voting");
+        return false;
     }
 }

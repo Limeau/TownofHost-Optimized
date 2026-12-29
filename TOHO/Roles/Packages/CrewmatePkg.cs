@@ -101,7 +101,7 @@ public static class CrewmatePkg
                     if (pva.VotedForId < 253) MeetingHud.Instance.RpcClearVote(pva.PlayerId);
                 }
                 List<MeetingHud.VoterState> statesList = [];
-                MeetingHud.Instance.RpcVotingComplete(statesList.ToArray(), null, true, false, byte.MaxValue);
+                MeetingHud.Instance.RpcVotingComplete(statesList.ToArray(), null, true, false, 0);
                 MeetingHud.Instance.RpcClose();
                 allow = false;
             }
@@ -158,7 +158,7 @@ public static class CrewmatePkg
             int val = Convert.ToInt32(MayorVotes.Value) - 1;
             if (val > 0) foreach (int i in Enumerable.Range(0, val))
             {
-                player.RpcCastVote(target.PlayerId);
+                player.RpcAddVote(target.PlayerId);
             }
         }), isVoter: true);
 

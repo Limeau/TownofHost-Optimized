@@ -60,7 +60,7 @@ class ModManagerLateUpdatePatch
             if (MeetingHud.Instance)
             {
                 List<MeetingHud.VoterState> statesList = [];
-                MeetingHud.Instance.RpcVotingComplete(statesList.ToArray(), null, true, false, byte.MaxValue);
+                MeetingHud.Instance.RpcVotingComplete(statesList.ToArray(), null, true, false, 0);
                 MeetingHud.Instance.RpcClose();
             }
             else

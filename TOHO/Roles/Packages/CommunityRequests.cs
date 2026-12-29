@@ -85,7 +85,7 @@ public static class CommunityRequests
             });
             MeetingHud.VoterState[] states = [.. statesList];
             
-            MeetingHud.Instance.RpcVotingComplete(states, info.Data, false, false, byte.MaxValue);
+            MeetingHud.Instance.RpcVotingComplete(states, info.Data, false, false, 0);
         }), allow: false);
     }
 }

@@ -279,7 +279,7 @@ public static class CustomRpcSenderExtensions
             .EndRpc();
         sender.SendMessage();
     }
-    
+
     public static void RpcCastVote(this PlayerControl player, byte suspectIdx)
     {
         if (!MeetingHud.Instance)
@@ -302,6 +302,22 @@ public static class CustomRpcSenderExtensions
                 .EndRpc();
             writer.SendMessage();
         }
+    }
+    
+    public static void RpcAddVote(this PlayerControl player, byte suspectIdx)
+    {
+        if (!MeetingHud.Instance)
+        {
+            return;
+        }
+        if (player == null) return;
+
+        CheckForEndVotingPatch.CustomVoterStates.AddItem(new()
+        {
+            VoterId = player.PlayerId,
+            VotedForId = suspectIdx
+        });
+        Main.Logger.LogInfo("RpcAddVote");
     }
     public static void RpcSetoutfit(this PlayerControl player, NetworkedPlayerInfo.PlayerOutfit Outfit) 
     { 
