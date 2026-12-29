@@ -116,8 +116,9 @@ public static class CoStartGamePatch
         if (Options.RandomMapsMode.Value) GameOptionsManager.Instance.CurrentGameOptions.SetByte(ByteOptionNames.MapId, (byte)new System.Random().Next(6));
         RoleAssign.RoleSet = false;
         PlayerControlPatch.UnreportableBodies.Clear();
-        foreach (var player in  PlayerControl.AllPlayerControls)
+        foreach (var player in PlayerControl.AllPlayerControls)
         {
+            if (!Main.PlayerNames.ContainsKey(player.PlayerId)) Main.PlayerNames[player.PlayerId] = player.Data.PlayerName;
             player.RpcSetNameToAll(Main.PlayerNames[player.PlayerId]);
         }
         return true;

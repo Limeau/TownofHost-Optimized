@@ -68,5 +68,21 @@ public static class CommunityRequests
         {
             if (!Glitched.Contains(player)) player.RpcCallEmergencyMeeting(info.Data);
         }), allow: false);
+        
+        var dictator = new CustomRoles("Limeau.Dictator", "Dictator", "Expel players immediately with your vote!", "The Dictator can vote for someone to instantly end the meeting and eject that player. If that player was on the same team as the Dictator, the Dictator will also die.", "#f5c542", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
+        dictator.AddOnVote((UnityAction<PlayerControl, PlayerControl>)((PlayerControl player, PlayerControl info) =>
+        {
+            if (player.GetCustomRoleTeam() == info.GetCustomRoleTeam()) player.Vaporize();
+            
+            List<MeetingHud.VoterState> statesList = [];
+            statesList.Add(new()
+            {
+                VoterId = player.PlayerId,
+                VotedForId = info.PlayerId
+            });
+            MeetingHud.VoterState[] states = [.. statesList];
+            
+            MeetingHud.Instance.RpcVotingComplete(states, info.Data, false, false, byte.MaxValue);
+        }), allow: false);
     }
 }
