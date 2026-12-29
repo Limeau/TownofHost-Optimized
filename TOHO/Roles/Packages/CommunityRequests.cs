@@ -14,6 +14,7 @@ public static class CommunityRequests
     public static bool ConstableActive;
     public static NumberOptionItem ConstableAbilityUses;
     public static NumberOptionItem GlitchDuration;
+    public static BooleanOptionItem DictatorAlwaysDies;
     public static void SetupCustomRoles()
     {
         var constable = new CustomRoles("Limeau.Constable", "Constable", "Call extra meetings!", "The Constable can vote for themselves to immediately start another meeting after the original one. They can only do this so many times per game.", "#16AAFA", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
@@ -69,10 +70,12 @@ public static class CommunityRequests
             if (!Glitched.Contains(player)) player.RpcCallEmergencyMeeting(info.Data);
         }), allow: false);
         
-        var dictator = new CustomRoles("Limeau.Dictator", "Dictator", "Expel players immediately with your vote!", "The Dictator can vote for someone to instantly end the meeting and eject that player. If that player was on the same team as the Dictator, the Dictator will also die.", "#f5c542", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
+        var dictator = new CustomRoles("Limeau.Dictator", "Dictator", "Expel players immediately with your vote!", "The Dictator can vote for someone to instantly end the meeting and eject that player. If that player was on the same team as the Dictator, or the host decides so in the settings, the Dictator will also die.", "#f5c542", RoleTypes.Crewmate, RoleCategories.CrewmatePower);
+        DictatorAlwaysDies = new BooleanOptionItem("Limeau.Dictator.AlwaysDies", "Always die when using ability", OptionTabs.RoleSetting, true);
+        dictator.SetupAdvancedBooleanOption(DictatorAlwaysDies);
         dictator.AddOnVote((UnityAction<PlayerControl, PlayerControl>)((PlayerControl player, PlayerControl info) =>
         {
-            if (player.GetCustomRoleTeam() == info.GetCustomRoleTeam()) player.Vaporize();
+            if (player.GetCustomRoleTeam() == info.GetCustomRoleTeam() || DictatorAlwaysDies.Value) player.Vaporize();
             
             List<MeetingHud.VoterState> statesList = [];
             statesList.Add(new()
