@@ -185,6 +185,23 @@ public static class Utils
         sender.SendMessage();
     }
 
+    public static List<String> TriviaList = 
+    [
+    "You shouldn't be seeing this question. If you are, it's a bug, go report it.",
+    "What was the first role to be added to TOHO?"
+    ];
+    public static string GetTriviaAnswer(int id)
+    {
+        var s = "Congratulations, you answered a question that doesn't even exist correctly. Smart-ass.";
+        switch (id)
+        {
+            case 1:
+                s = "Valkyrie";
+                break;
+        }
+        return s.ToLower();
+    }
+    
     public static void AddModifier(this PlayerControl player, CustomRoles modifier)
     {
         if (modifier.Category != RoleCategories.Modifier) return;

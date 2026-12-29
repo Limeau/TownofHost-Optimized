@@ -46,7 +46,7 @@ public class ChatMessage
 public static class ChatCommands
 {
     public static List<ChatMessage> ChatHistory = [];
-
+    public static int ActiveTriviaQuestionId = 0;
     public static void SendChatHistory()
     {
         if (ChatHistory.Count == 20) foreach (var message in ChatHistory)
@@ -106,6 +106,20 @@ public static class ChatCommands
         
         switch (args[0])
         {
+            case "/trivia":
+                if (ActiveTriviaQuestionId != 0) sender.SendChatMessage("Don't interrupt me! I already gave you a question, try answering that first!");
+                ActiveTriviaQuestionId = new System.Random().Next(1, Utils.TriviaList.Count);
+                sender.SendChatMessage($"<b>Trivia has begun! Here is the question:</b>\nUse /answer [answer] to try and answer the question.\n\n{Utils.TriviaList[ActiveTriviaQuestionId]}", toAll: true);
+                break;
+            case "/answer":
+                var subArgstrivia = message.Substring(args[0].Length + 1);
+                if (subArgstrivia.ToLower() == Utils.GetTriviaAnswer(ActiveTriviaQuestionId))
+                {
+                    sender.SendChatMessage($"Correct! The correct answer was <b>{subArgstrivia}</b>", toAll: true);
+                    ActiveTriviaQuestionId = 0;
+                }
+                else if (ActiveTriviaQuestionId != 0) sender.SendChatMessage("Incorrect!");
+                break;
             case "/t":
                 var subArgstemp = message.Substring(args[0].Length + 1);
                 if (subArgstemp == "")
