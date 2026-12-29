@@ -106,6 +106,7 @@ public static class ClassicPkg
         var eraser = new CustomRoles("Limeau.Eraser", "Eraser", "Erase someone's role",
             "When the Eraser votes for someone, their role will be erased, meaning they will become a vanilla role. Neutrals will revert to becoming Crewmates, and Coven will not be affected.",
             "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorHindering);
+        eraser.SetupScreenshot();
         eraser.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) => EraserAbility = false));
         eraser.AddOnVote((UnityAction<PlayerControl, PlayerControl>)((PlayerControl player, PlayerControl target) =>
         {

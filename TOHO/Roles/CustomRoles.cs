@@ -146,8 +146,9 @@ public class CustomRoles
         SubStringOptions.Add(option);
     }
 
-    public void SetupScreenshot(string path)
+    public void SetupScreenshot(string path = null)
     {
+        if (path == null) path = $"TOHO.Resources.RoleScreenshots.{RoleName}.png";
         ScreenshotPath = path;
     }
 

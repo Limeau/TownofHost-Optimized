@@ -72,6 +72,7 @@ public static class AdvancedPkg
 
         var puppet_target = new CustomRoles("Limeau.PuppeteerTarget", "Puppeteer Target", "Target of the Puppeteer", "Target of the Puppeteer", "#ff1919", RoleTypes.Impostor, RoleCategories.NeutralEvil, isHidden: true);
         var puppeteer = new CustomRoles("Limeau.Puppeteer", "Puppeteer", "Use other players to your advantage!", "The Puppeteer can use the kill button to force a player to murder someone else. If the player does not murder someone in time, they will die.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
+        puppeteer.SetupScreenshot();
         puppeteer.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
             killer.ResetKillCooldown();
