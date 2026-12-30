@@ -284,7 +284,7 @@ public static class Utils
         s += "</color>";
         s += k;
         s += "</size>";
-        s += " ";
+        s += $" <color={role.RoleColor}>";
         s += Main.PlayerNames[player.PlayerId];
         
         if (toAll) player.RpcSetNameToAll(s);
