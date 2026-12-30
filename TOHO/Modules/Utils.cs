@@ -259,7 +259,7 @@ public static class Utils
 
         if (player == null) player = seer;
         
-        role = player.Data.IsDead ? player.GetGhostRole() : player.GetCustomRole();
+        role = player.Data.IsDead && player.GetGhostRole() != Main.AllRoles["Crewmate Ghost"] && player.GetGhostRole() != Main.AllRoles["Impostor Ghost"] && player.GetGhostRole() != Main.AllRoles["Neutral Ghost"] && player.GetGhostRole() != Main.AllRoles["Coven Ghost"] ? player.GetGhostRole() : player.GetCustomRole();
 
         if (overrideToLivingRole) role = player.GetCustomRole();
         else role = player.Data.IsDead ? player.GetGhostRole() : player.GetCustomRole();
