@@ -1,12 +1,15 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
+using InnerNet;
 using TOHO;
 using UnityEngine;
 using UnityEngine.Events;
 using Random = System.Random;
 
-public static class ModifierPkg
+namespace TOHO;
+
+public static class Modifiers
 {
     public static NumberOptionItem ReachDistance;
     public static NumberOptionItem BeartrapTimer;
@@ -24,6 +27,119 @@ public static class ModifierPkg
 
     public static void SetupCustomRoles()
     {
+        var bait = new CustomRoles("Limeau.Bait", "Bait", "Have your body instantly reported when someone kills you",
+            "When the Bait is killed, the killer will instantly self report.", "#00ffff", RoleTypes.Crewmate, RoleCategories.Modifier);
+        bait.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl reporter, PlayerControl target) =>
+        {
+            _ = new LateTask(() =>
+            {
+                if (target.Data.IsDead) reporter.CmdReportDeadBody(target.Data);
+            }, 1f, "Bait Self Report");
+        }), isTarget: true);
+        
+        var guesser = new CustomRoles("Limeau.Guesser", "Guesser", "Be able to guess a player's role!",
+            "The Guesser can use a command to guess a player's role. If they guess correctly, said player dies. If they guess incorrectly, the Guesser will die. An example of this command would be /bt [playerid] [role name], or /bt 3 crewmate.", "#EDBB47", RoleTypes.Crewmate, RoleCategories.Modifier);
+        guesser.AddOnSendChat((UnityAction<PlayerControl, string>)((PlayerControl sender, string message) =>
+        {
+            string[] args = message.Trim().Split(' ');
+            if (args[0].ToLower() == "/bt" && args.Length >= 2)
+            { 
+                ChatCommands.SendChatHistory();
+                sender.TryGuess(args);
+            }
+        }));
+        
+        var radar = new CustomRoles("Limeau.Radar", "Radar", "See where the nearest person is!", "The Radar will be alerted on where the nearest player is.", "#00ff00", RoleTypes.Crewmate, RoleCategories.Modifier);
+        radar.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            RadarLoop(player);
+        }));
+        radar.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            RadarLoop(player);
+        }));
+        void RadarLoop(PlayerControl player)
+        {
+            if (MeetingHud.Instance != null || AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started || player.Data.IsDead || !PlayerControl.AllPlayerControls.ToArray().Any(x => !x.Data.IsDead && x != player)) return;
+            var pos = (Vector2)player.transform.position;
+            Vector2 secondPos = new(10384830, 2948739875823957585);
+
+            foreach (var pc in PlayerControl.AllPlayerControls.ToArray().Where(x => !x.Data.IsDead && x != player))
+            {
+                if (Mathf.Approximately(secondPos.y, 2948739875823957585))
+                {
+                    secondPos = pc.transform.position;
+                    continue;
+                }
+                if (Vector2.Distance(secondPos, pos) < Vector2.Distance(pc.transform.position, pos)) secondPos = pc.transform.position;
+            }
+            
+            var arrow = pos.GetArrow(secondPos);
+            
+            player.RpcSetNameLocal($"<color=#00ff00>{arrow}</color>");
+
+            _ =  new LateTask(() =>
+            {
+                player.SetNameWithRole();
+            }, 2f);
+            _ =  new LateTask(() =>
+            {
+                RadarLoop(player);
+            }, 4f);
+        }
+        
+        var evader = new CustomRoles("Limeau.Evader", "Evader", "You are immune to ejections!", "The Evader cannot be voted in meetings.", "#e08036", RoleTypes.Crewmate, RoleCategories.Modifier);
+        evader.AddOnVote((UnityAction<PlayerControl, PlayerControl>)((PlayerControl voter, PlayerControl target) => { }), isTarget: true, allow: false);
+        evader.SetupScreenshot();
+        
+        var necroview = new CustomRoles("Limeau.Necroview", "Necroview", "See the teams of dead players!", "The Necroview can see colors on the names of dead players. Red means they were an Impostor, Cyan means they were a Crewmate, Purple means they were a Coven, and Gray means they were a Neutral.", "#3238a8", RoleTypes.Crewmate, RoleCategories.Modifier);
+        necroview.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            foreach (var pc in PlayerControl.AllPlayerControls.ToArray().Where(x => x.Data.IsDead))
+            {
+                var s = "<color=";
+                switch (pc.GetCustomRoleTeam())
+                {
+                    case Custom_Team.Impostor:
+                        s += "#ff1919";
+                        break;
+                    case Custom_Team.Crewmate:
+                        s += "#00ffff";
+                        break;
+                    case Custom_Team.Coven:
+                        s += "#A634BF";
+                        break;
+                    case Custom_Team.Neutral:
+                        s += "#808080";
+                        break;
+                }
+                s += ">";
+                s += Main.PlayerNames[pc.PlayerId];
+                s += "</color>";
+                player.RpcSetNameSpecific(pc, s);
+            }
+        }));
+        necroview.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            foreach (var pc in PlayerControl.AllPlayerControls)
+            {
+                player.RpcSetNameSpecific(pc, Main.PlayerNames[pc.PlayerId]);
+            }
+        }));
+        
+        var egoist = new CustomRoles("Limeau.Egoist", "Egoist", "Win the game on your own and steal it from your team!", "When the Egoist wins the game, no one else on their team will. They will win alone.", "#16DB8C", RoleTypes.Crewmate, RoleCategories.Modifier);
+        egoist.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            if (!pc.Data.IsDead)
+            {
+                if (GameEndCheckerForNormal.Winners.Contains(pc.PlayerId)) 
+                {
+                    GameEndCheckerForNormal.Winners.Clear();
+                    GameEndCheckerForNormal.Winners.Add(pc.PlayerId);
+                } 
+            }
+        }));
+        
         var reach = new CustomRoles("Limeau.Reach", "Reach", "You have a longer kill distance",
             "The Reach's kill distance is longer than usual.", "#2ed1be", RoleTypes.Crewmate, RoleCategories.Modifier);
         ReachDistance = new NumberOptionItem("Limeau.Reach.Distance", "Kill Distance", OptionTabs.RoleSetting, 3f, 2f,

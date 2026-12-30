@@ -1,0 +1,136 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using AmongUs.GameOptions;
+using TOHO;
+using UnityEngine.Events;
+
+public static class NeutralEvil
+{
+    public static PlayerControl ExeTarget;
+    
+    public static int VectorCount;
+    public static NumberOptionItem VectorVentsRequired;
+    public static NumberOptionItem VectorCooldown;
+    
+    public static int VultureBodies;
+    public static NumberOptionItem VultureBodiesToEat;
+    public static void SetupCustomRoles()
+    {
+        var executioner = new CustomRoles("Limeau.Executioner", "Executioner", "Get your target ejected!", "The Executioner wins if their assigned target gets ejected during a meeting. If their target dies in another fashion, they will be assigned a new target. The target will be marked with a ♦ symbol.", "#818d91", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
+        executioner.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            List<PlayerControl> rand = [];
+            foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName != "Executioner")) rand.Add(player);
+            var rng = new Random();
+            ExeTarget = rand[rng.Next(rand.Count)];
+            string s = Main.PlayerNames[ExeTarget.PlayerId];
+            s += " <color=#58a388>♦</color>";
+            a.RpcSetNameSpecific(ExeTarget, s);
+        }));
+        executioner.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            if (ExeTarget == null || ExeTarget.Data.IsDead)
+            {
+                a.RpcSetNameSpecific(ExeTarget, Main.PlayerNames[ExeTarget.PlayerId]);
+                List<PlayerControl> rand = [];
+                foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName != "Executioner")) rand.Add(player);
+                var rng = new Random();
+                ExeTarget = rand[rng.Next(rand.Count)];
+            }
+            a.SendChatMessage($"Reminder: Your target is {Main.PlayerNames[ExeTarget.PlayerId]}", "Executioner Message");
+        }));
+        executioner.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            if (ExeTarget == null || ExeTarget.Data.IsDead)
+            {
+                a.RpcSetNameSpecific(ExeTarget, Main.PlayerNames[ExeTarget.PlayerId]);
+                List<PlayerControl> rand = [];
+                foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName != "Executioner")) rand.Add(player);
+                var rng = new Random();
+                ExeTarget = rand[rng.Next(rand.Count)];
+            }
+        }));
+        executioner.AddOnEject((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            if (a == ExeTarget)
+            {
+                List<byte> win = [];
+                foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => Main.CustomRoles[x.PlayerId].RoleName == "Executioner")) win.Add(player.PlayerId);
+                Utils.WinTheGame(win);
+            }
+        }));
+
+        
+        var jester = new CustomRoles("Limeau.Jester", "Jester", "Get ejected to win",
+            "The Jester wins by being ejected from a meeting.", "#ff3385", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
+        jester.AddOnEject((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            List<byte> win = [];
+            win.Add(a.PlayerId);
+            Utils.WinTheGame(win);
+        }), true);
+        jester.SetupScreenshot();
+        
+        var vector = new CustomRoles("Limeau.Vector", "Vector", "Vent enough times to win",
+            "The Vector wins by venting a certain number times.", "#E38214", RoleTypes.Engineer, RoleCategories.NeutralEvil);
+        VectorVentsRequired = new NumberOptionItem("Limeau.Vector.VentsRequired", "Vents required to win", OptionTabs.RoleSetting, 50f, 5f, 100f, 5f,  suffix: NumberOptionSuffixes.Multiplier);
+        VectorCooldown = new NumberOptionItem("Limeau.Vector.Cooldown", "Vent cooldown", OptionTabs.RoleSetting, 1f, 0f, 10f, 1f,  suffix: NumberOptionSuffixes.Seconds);
+        vector.SetupAdvancedNumberOption(VectorVentsRequired);
+        vector.SetupAdvancedNumberOption(VectorCooldown);
+        vector.AddOnEnterVent((UnityAction<PlayerControl, Vent>)((PlayerControl a, Vent vent) =>
+        {
+            VectorCount++;
+
+            if (VectorCount >= VectorVentsRequired.Value)
+            {
+                List<byte> win = [];
+                win.Add(a.PlayerId);
+                VectorCount = 0;
+                Utils.WinTheGame(win);
+            }
+        }), true);
+        vector.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            a.SetEngineerCooldown(VectorCooldown.Value);
+        }));
+        
+        VultureBodiesToEat = new NumberOptionItem("Limeau.Vulture.BodiesToEat", "Bodies needed to win the game", OptionTabs.RoleSetting, 3f, 1f, 5f, 1f);
+        var vulture = new CustomRoles("Limeau.Vulture", "Vulture", "Eat dead bodies", "The Vulture will win if they eat a certain amount of bodies (set by the host). Use the report button to eat a dead body. After a body is eaten, it cannot be reported.", "#81F55D", RoleTypes.Crewmate, RoleCategories.NeutralEvil);
+        vulture.SetupAdvancedNumberOption(VultureBodiesToEat);
+        vulture.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) =>
+        {
+            VultureBodies = 0;
+        }));
+        vulture.AddOnReportDeadBody((UnityAction<PlayerControl, PlayerControl>)((PlayerControl pc, PlayerControl deadBody) =>
+        {
+            VultureBodies++;
+            PlayerControlPatch.UnreportableBodies.Add(deadBody.PlayerId);
+            if (VultureBodies >= VultureBodiesToEat.Value)
+            {
+                List<byte> a = [];
+                a.Add(pc.PlayerId);
+                Utils.WinTheGame(a);
+            }
+        }), isReporter: true, allow: false);
+        
+        var workaholic = new CustomRoles("Limeau.Workaholic", "Workaholic", "Complete your tasks, doesn't matter if you live or die!", "When the Workaholic completes their tasks, they will win the game alone, whether dead or alive. Everyone will be able to see who the Workaholic is.", "#c91646", RoleTypes.Engineer, RoleCategories.NeutralEvil);
+        workaholic.AddOnCompleteTask((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            if (a.AllTasksCompleted())
+            {
+                List<byte> win = [];
+                win.Add(a.PlayerId);
+                Utils.WinTheGame(win);
+            }
+        }), isTarget: true);
+        workaholic.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            a.SetNameWithRole(toAll: true);
+        }));
+        workaholic.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            a.SetNameWithRole(toAll: true);
+        }));
+    }
+}

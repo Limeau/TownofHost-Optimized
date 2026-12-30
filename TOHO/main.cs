@@ -120,13 +120,25 @@ public class Main : BasePlugin
         new CustomRoles("TOHO.Madmate", "Madmate", "You are on the Impostor team", "Despite your role, you are on the Impostor team. You will win with the Impostors, and no one else.", "#ff1919", RoleTypes.Crewmate,  RoleCategories.Modifier);
         new CustomRoles("TOHO.Covener", "Covener", "You are on the Coven team", "Despite your role, you are on the Coven team. You will win with the Coven, and no one else.", "#9933ff", RoleTypes.Crewmate,  RoleCategories.Modifier, isHidden: true);
         
-        ClassicPkg.SetupCustomRoles();
-        CrewmatePkg.SetupCustomRoles();
-        ImpostorPkg.SetupCustomRoles();
-        NeutralPkg.SetupCustomRoles();
-        ModifierPkg.SetupCustomRoles();
-        AdvancedPkg.SetupCustomRoles();
-        ModernPkg.SetupCustomRoles();
-        CommunityRequests.SetupCustomRoles();
+        CrewmateGhosts.SetupCustomRoles();
+        CrewmateHindering.SetupCustomRoles();
+        CrewmateInvestigative.SetupCustomRoles();
+        CrewmateKilling.SetupCustomRoles();
+        CrewmatePower.SetupCustomRoles();
+        CrewmateSupport.SetupCustomRoles();
+        
+        ImpostorConcealing.SetupCustomRoles();
+        ImpostorGhosts.SetupCustomRoles();
+        ImpostorHindering.SetupCustomRoles();
+        ImpostorKilling.SetupCustomRoles();
+        ImpostorSupport.SetupCustomRoles();
+        
+        NeutralBenign.SetupCustomRoles();
+        NeutralChaos.SetupCustomRoles();
+        NeutralEvil.SetupCustomRoles();
+        NeutralGhosts.SetupCustomRoles();
+        NeutralKilling.SetupCustomRoles();
+        
+        TOHO.Modifiers.SetupCustomRoles();
     }
 }

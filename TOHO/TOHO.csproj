@@ -41,4 +41,13 @@
 			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 	</ItemGroup>
+
+	<ItemGroup>
+	  <Folder Include="Roles\Crewmate\Ghosts\" />
+	  <Folder Include="Roles\Crewmate\Hindering\" />
+	  <Folder Include="Roles\Crewmate\Investigative\" />
+	  <Folder Include="Roles\Crewmate\Killing\" />
+	  <Folder Include="Roles\Crewmate\Power\" />
+	  <Folder Include="Roles\Crewmate\Support\" />
+	</ItemGroup>
 </Project>

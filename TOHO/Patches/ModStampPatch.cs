@@ -107,7 +107,7 @@ class ModManagerLateUpdatePatch
 
             Main.PlayerNames.Clear();
         
-            GameOptionsManager.Instance.CurrentGameOptions.SetInt(Int32OptionNames.VotingTime, GameOptionsManager.Instance.CurrentGameOptions.GetInt(Int32OptionNames.VotingTime) + ImpostorPkg.TimeThiefTime);
+            GameOptionsManager.Instance.CurrentGameOptions.SetInt(Int32OptionNames.VotingTime, GameOptionsManager.Instance.CurrentGameOptions.GetInt(Int32OptionNames.VotingTime) + ImpostorSupport.TimeThiefTime);
         
             GameManager.Instance.RpcEndGame(GameOverReason.ImpostorsByKill, false);
         }
