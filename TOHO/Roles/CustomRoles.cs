@@ -12,7 +12,7 @@ public class CustomRoles
     public string RoleID;
     public string RoleName;
     public string ShortDescription;
-    public List<string> ScreenshotPath;
+    public List<string> ScreenshotPath = [];
     public string LongDescription;
     public string RoleColor;
     public RoleTypes Basis;
