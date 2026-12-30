@@ -169,6 +169,7 @@ public static class ImpostorKilling
         
         
         var witch = new CustomRoles("Limeau.Witch", "Witch", "Curse players for them to meet their Doom!", "Using your kill button, you can curse a player. When they are cursed, everyone will receive a message in the meeting on who was cursed. After the meeting is over, if you are still alive, everyone who was cursed will die. You cannot kill normally.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
+        witch.SetupScreenshot();
         witch.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
             killer.ResetKillCooldown();

@@ -65,6 +65,15 @@ public static class NeutralKilling
         }), isTarget: true, allow: false);
         
         var glitch = new CustomRoles("Limeau.Glitch", "Glitch", "Prevent players from calling a meeting!", "The Glitch can shapeshift into someone to temporarily prevent them from calling any meetings.", "#00ff00", RoleTypes.Shapeshifter, RoleCategories.NeutralKilling);
+        glitch.SetupScreenshot("TOHO.Resources.RoleScreenshots.glitch1.png");
+        glitch.SetupScreenshot("TOHO.Resources.RoleScreenshots.glitch2.png");
+        glitch.SetupScreenshot("TOHO.Resources.RoleScreenshots.glitch3.png");
+        glitch.SetupScreenshot("TOHO.Resources.RoleScreenshots.glitch4.png");
+        glitch.SetupScreenshot("TOHO.Resources.RoleScreenshots.glitch5.png");
+        glitch.SetupScreenshot("TOHO.Resources.RoleScreenshots.glitch6.png");
+        glitch.SetupScreenshot("TOHO.Resources.RoleScreenshots.glitch7.png");
+        glitch.SetupScreenshot("TOHO.Resources.RoleScreenshots.glitch8.png");
+        glitch.SetupScreenshot("TOHO.Resources.RoleScreenshots.glitch9.png");
         GlitchDuration = new NumberOptionItem("Limeau.Glitch.Duration", "Glitch Duration", OptionTabs.RoleSetting, 10f, 5f, 20f, 1f,  suffix: NumberOptionSuffixes.Seconds);
         glitch.SetupAdvancedNumberOption(GlitchDuration);
         glitch.AddOnShapeshift((UnityAction<PlayerControl, PlayerControl>)((PlayerControl ss, PlayerControl target) =>
