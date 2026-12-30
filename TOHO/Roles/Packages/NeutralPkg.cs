@@ -72,17 +72,16 @@ public static class NeutralPkg
         lawyer.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
             a.SendChatMessage($"Reminder: Your target is {Main.PlayerNames[LawyerTarget.PlayerId]}", "Lawyer Message");
-
         }));
         lawyer.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl law) =>
         {
-            if (GameEndCheckerForNormal.Winners.Contains(LawyerTarget.PlayerId))
-            {
-                if (!GameEndCheckerForNormal.Winners.Contains(law.PlayerId)) GameEndCheckerForNormal.Winners.Add(law.PlayerId);
-            } 
-            if (!GameEndCheckerForNormal.Winners.Contains(LawyerTarget.PlayerId))
+            if (LawyerTarget == null || !GameEndCheckerForNormal.Winners.Contains(LawyerTarget.PlayerId))
             {
                 if (GameEndCheckerForNormal.Winners.Contains(law.PlayerId)) GameEndCheckerForNormal.Winners.Remove(law.PlayerId);
+            } 
+            else if (GameEndCheckerForNormal.Winners.Contains(LawyerTarget.PlayerId))
+            {
+                if (!GameEndCheckerForNormal.Winners.Contains(law.PlayerId)) GameEndCheckerForNormal.Winners.Add(law.PlayerId);
             } 
         }));
         
