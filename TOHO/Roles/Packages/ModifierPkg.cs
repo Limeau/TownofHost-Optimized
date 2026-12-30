@@ -115,6 +115,7 @@ public static class ModifierPkg
         }));
         windy.AddOnFixedUpdate((UnityAction<PlayerControl>)((PlayerControl pc) =>
         {
+            if (MeetingHud.Instance) return;
             var accomp = false;
             if (PlayerControl.AllPlayerControls.ToArray().Where(x => !x.Data.IsDead && x != pc && Vector2.Distance(x.transform.position, pc.transform.position) <= WindyRange.Value).ToList().Any()) accomp = true;
             if (accomp && !Mathf.Approximately(CustomGameOptionsManager.PlayerOptions[pc].GetFloat(FloatOptionNames.KillCooldown) + WindySpeed.Value, WindyAccompaniedSpeed)) pc.SetSpeed(WindyAccompaniedSpeed);

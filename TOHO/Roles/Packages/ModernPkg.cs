@@ -61,7 +61,7 @@ public static class ModernPkg
         }), isTarget: true, allow: false);
         bane.AddOnFixedUpdate((UnityAction<PlayerControl>)((PlayerControl player) =>
         {
-            if (BaneTrap == new Vector2(0, 0)) return;
+            if (MeetingHud.Instance || BaneTrap == new Vector2(0, 0)) return;
             foreach (var pc in PlayerControl.AllPlayerControls.ToArray().Where(x => x != player && Vector2.Distance(x.transform.position, BaneTrap) <= BaneTrapRadius.Value))
             {
                 pc.MurderPlayer(pc);
