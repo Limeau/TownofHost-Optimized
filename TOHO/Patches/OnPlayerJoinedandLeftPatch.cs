@@ -13,6 +13,7 @@ class OnGameJoinedPatch
     public static void Postfix(AmongUsClient __instance)
     {
         Main.PlayerNames.Clear();
+        CovenManager.NecronomiconHolder = byte.MaxValue;
         
         _ = new LateTask(() =>
         {

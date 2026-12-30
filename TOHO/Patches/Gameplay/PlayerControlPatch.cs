@@ -12,6 +12,14 @@ class PlayerControlPatch
     [HarmonyPrefix]
     public static bool CheckMurder_Prefix(PlayerControl __instance, [HarmonyArgument(0)] PlayerControl target)
     {
+        if (__instance.IsPlayerCoven() && target.IsPlayerCoven() && CovenManager.NecronomiconHolder == __instance.PlayerId)
+        {
+            __instance.RemoveModifier(CovenManager.Necronomicon);
+            target.AddModifier(CovenManager.Necronomicon);
+            CovenManager.NecronomiconHolder = target.PlayerId;
+            return false;
+        }
+        
         var a = target.GetCustomRole().OnMurderAsTarget(__instance, target);
         var b = __instance.GetCustomRole().OnMurderAsKiller(__instance, target);
 

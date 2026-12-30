@@ -201,11 +201,27 @@ public static class Utils
         }
         return s.ToLower();
     }
+
+    public static void NameNotify(this PlayerControl player, string name, float time = 3f)
+    {
+        player.RpcSetNameLocal(name);
+        _ = new LateTask(() =>
+        {
+            player.SetNameWithRole();
+        }, time);
+    }
     
     public static void AddModifier(this PlayerControl player, CustomRoles modifier)
     {
         if (modifier.Category != RoleCategories.Modifier) return;
         Main.Modifiers[player.PlayerId].Add(modifier);
+        player.SetNameWithRole();
+    }
+    
+    public static void RemoveModifier(this PlayerControl player, CustomRoles modifier)
+    {
+        if (modifier.Category != RoleCategories.Modifier) return;
+        if (Main.Modifiers[player.PlayerId]?.Contains(modifier) == true) Main.Modifiers[player.PlayerId].Remove(modifier);
         player.SetNameWithRole();
     }
     
