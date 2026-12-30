@@ -10,7 +10,7 @@ public static class CustomGameOptionsManager
     
     public static void Set(this PlayerControl player)
     {
-        PlayerOptions[player] = GameOptionsManager.Instance.currentNormalGameOptions.Cast<ILogger>().Cast<IGameOptions>();
+        PlayerOptions[player] = GameOptionsManager.Instance.CurrentGameOptions;
         PlayerOptions[player].SetFloat(FloatOptionNames.GuardianAngelCooldown, Options.StartingAngelCooldown.Value);
         foreach (var component in GameManager.Instance.LogicComponents.GetEnumerator()._list)
         {
@@ -23,7 +23,7 @@ public static class CustomGameOptionsManager
     {
         if (player == null || player.Data == null || player.Data.Disconnected) return;
 
-        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = new NormalGameOptionsV12(new UnityLogger().Cast<ILogger>()).Cast<IGameOptions>();
+        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = GameOptionsManager.Instance.CurrentGameOptions;
         
         var options = PlayerOptions[player];
 
@@ -43,7 +43,7 @@ public static class CustomGameOptionsManager
     {
         if (player == null || player.Data == null || player.Data.Disconnected) return;
 
-        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = new NormalGameOptionsV12(new UnityLogger().Cast<ILogger>()).Cast<IGameOptions>();
+        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = GameOptionsManager.Instance.CurrentGameOptions;
         
         var options = PlayerOptions[player];
 
@@ -62,7 +62,7 @@ public static class CustomGameOptionsManager
     {
         if (player == null || player.Data == null || player.Data.Disconnected) return;
 
-        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = new NormalGameOptionsV12(new UnityLogger().Cast<ILogger>()).Cast<IGameOptions>();
+        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = GameOptionsManager.Instance.CurrentGameOptions;
         
         var options = PlayerOptions[player];
 
@@ -80,7 +80,7 @@ public static class CustomGameOptionsManager
     {
         if (player == null || player.Data == null || player.Data.Disconnected) return;
 
-        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = new NormalGameOptionsV12(new UnityLogger().Cast<ILogger>()).Cast<IGameOptions>();
+        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = GameOptionsManager.Instance.CurrentGameOptions;
         
         var options = PlayerOptions[player];
 
@@ -99,7 +99,7 @@ public static class CustomGameOptionsManager
     {
         if (player == null || player.Data == null || player.Data.Disconnected) return;
 
-        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = new NormalGameOptionsV12(new UnityLogger().Cast<ILogger>()).Cast<IGameOptions>();
+        if (!PlayerOptions.ContainsKey(player)) PlayerOptions[player] = GameOptionsManager.Instance.CurrentGameOptions;
         
         var options = PlayerOptions[player];
 
