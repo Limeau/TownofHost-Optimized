@@ -17,12 +17,35 @@ using Il2CppInterop.Runtime.InteropTypes.Arrays;
 using Rewired;
 using TOHO.Modules;
 using UnityEngine;
+using UnityEngine.Events;
 using Random = System.Random;
 
 namespace TOHO;
 
 public static class Utils
 {
+    public static void TryInvoke<TA, TB>(this UnityAction<TA, TB> action, TA param1, TB param2)
+    {
+        try
+        {
+            action.Invoke(param1, param2);
+        }
+        catch (Exception e)
+        {
+            Main.Logger.LogInfo($"Action invocation error: {e} (sent from {action.ToString()})");
+        }
+    }
+    public static void TryInvoke<TA>(this UnityAction<TA> action, TA param1)
+    {
+        try
+        {
+            action.Invoke(param1);
+        }
+        catch (Exception e)
+        {
+            Main.Logger.LogInfo($"Action invocation error: {e} (sent from {action.ToString()})");
+        }
+    }
     public static T RandomElement<T>(this IList<T> collection)
     {
         if (collection.Count == 0) return default;

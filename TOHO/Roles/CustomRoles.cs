@@ -161,7 +161,7 @@ public class CustomRoles
 
     public void OnGameStart(PlayerControl target)
     {
-        GameStartAction.Invoke(target);
+        GameStartAction.TryInvoke(target);
     }
     public void AddOnGameStart(UnityAction<PlayerControl> onGameStart)
     {
@@ -172,7 +172,7 @@ public class CustomRoles
 
     public void OnAfterMeeting(PlayerControl target)
     {
-        AfterMeetingAction.Invoke(target);
+        AfterMeetingAction.TryInvoke(target);
     }
     public void AddOnAfterMeeting(UnityAction<PlayerControl> onAfterMeeting)
     {
@@ -185,7 +185,7 @@ public class CustomRoles
 
     public void OnFixedUpdate(PlayerControl target)
     {
-        FixedUpdateAction.Invoke(target);
+        FixedUpdateAction.TryInvoke(target);
     }
     public void AddOnFixedUpdate(UnityAction<PlayerControl> onFixedUpdate)
     {
@@ -204,17 +204,17 @@ public class CustomRoles
     public bool VoteAsSpectBool = true;
     public bool OnVote(PlayerControl voter, PlayerControl target)
     {
-        VoteAction.Invoke(voter, target);
+        VoteAction.TryInvoke(voter, target);
         return VoteBool;
     }
     public bool OnVoteAsTarget(PlayerControl voter, PlayerControl target)
     {
-        VoteAsTargetAction.Invoke(voter, target);
+        VoteAsTargetAction.TryInvoke(voter, target);
         return VoteAsTargetBool;
     }
     public bool OnVoteAsSpect(PlayerControl voter, PlayerControl target)
     {
-        VoteAsSpectAction.Invoke(voter, target);
+        VoteAsSpectAction.TryInvoke(voter, target);
         return VoteAsSpectBool;
     }
 
@@ -246,12 +246,12 @@ public class CustomRoles
     public bool SendChatAsSpectBool = true;
     public bool OnSendChat(PlayerControl target, string msg)
     {
-        SendChatAction.Invoke(target, msg);
+        SendChatAction.TryInvoke(target, msg);
         return SendChatBool;
     }
     public bool OnSendChatAsSpect(PlayerControl target, string msg)
     {
-        SendChatAsSpectAction.Invoke(target, msg);
+        SendChatAsSpectAction.TryInvoke(target, msg);
         return SendChatAsSpectBool;
     }
 
@@ -279,17 +279,17 @@ public class CustomRoles
     public bool ReportDeadBodyAsSpectBool = true;
     public bool OnReportDeadBody(PlayerControl reporter, PlayerControl target)
     {
-        ReportDeadBodyAction.Invoke(reporter, target);
+        ReportDeadBodyAction.TryInvoke(reporter, target);
         return ReportDeadBodyBool;
     }
     public bool OnReportDeadBodyAsSpect(PlayerControl reporter, PlayerControl target)
     {
-        ReportDeadBodyAsSpectAction.Invoke(reporter, target);
+        ReportDeadBodyAsSpectAction.TryInvoke(reporter, target);
         return ReportDeadBodyAsSpectBool;
     }
     public bool OnReportDeadBodyAsTarget(PlayerControl reporter, PlayerControl target)
     {
-        ReportDeadBodyAsTargetAction.Invoke(reporter, target);
+        ReportDeadBodyAsTargetAction.TryInvoke(reporter, target);
         return ReportDeadBodyAsTargetBool;
     }
 
@@ -319,12 +319,12 @@ public class CustomRoles
     public bool CallMeetingAsSpectBool = true;
     public bool OnCallMeeting(PlayerControl target)
     {
-        CallMeetingAction.Invoke(target);
+        CallMeetingAction.TryInvoke(target);
         return CallMeetingBool;
     }
     public bool OnCallMeetingAsSpect(PlayerControl target)
     {
-        CallMeetingAsSpectAction.Invoke(target);
+        CallMeetingAsSpectAction.TryInvoke(target);
         return CallMeetingAsSpectBool;
     }
 
@@ -350,12 +350,12 @@ public class CustomRoles
     public bool SabotageAsSpectBool = true;
     public bool OnSabotage(PlayerControl target)
     {
-        SabotageAction.Invoke(target);
+        SabotageAction.TryInvoke(target);
         return SabotageBool;
     }
     public bool OnSabotageAsSpect(PlayerControl target)
     {
-        SabotageAsSpectAction.Invoke(target);
+        SabotageAsSpectAction.TryInvoke(target);
         return SabotageAsSpectBool;
     }
 
@@ -382,12 +382,12 @@ public class CustomRoles
     public bool VanishAsSpectBool = true;
     public bool OnVanish(PlayerControl target)
     {
-        VanishAction.Invoke(target);
+        VanishAction.TryInvoke(target);
         return VanishBool;
     }
     public bool OnVanishAsSpect(PlayerControl target)
     {
-        VanishAsSpectAction.Invoke(target);
+        VanishAsSpectAction.TryInvoke(target);
         return VanishAsSpectBool;
     }
 
@@ -412,12 +412,12 @@ public class CustomRoles
     public bool AppearAsSpectBool = true;
     public bool OnAppear(PlayerControl target)
     {
-        AppearAction.Invoke(target);
+        AppearAction.TryInvoke(target);
         return AppearBool;
     }
     public bool OnAppearAsSpect(PlayerControl target)
     {
-        AppearAsSpectAction.Invoke(target);
+        AppearAsSpectAction.TryInvoke(target);
         return AppearAsSpectBool;
     }
 
@@ -442,7 +442,7 @@ public class CustomRoles
     public bool EndGameBool = true;
     public bool OnEndGame(PlayerControl pc)
     {
-        EndGameAction.Invoke(pc);
+        EndGameAction.TryInvoke(pc);
         return EndGameBool;
     }
 
@@ -461,12 +461,12 @@ public class CustomRoles
     public bool ShapeshiftAsSpectBool = true;
     public bool OnShapeshift(PlayerControl shifter, PlayerControl target)
     {
-        ShapeshiftAction.Invoke(shifter, target);
+        ShapeshiftAction.TryInvoke(shifter, target);
         return ShapeshiftBool;
     }
     public bool OnShapeshiftAsSpect(PlayerControl shifter, PlayerControl target)
     {
-        ShapeshiftAsSpectAction.Invoke(shifter, target);
+        ShapeshiftAsSpectAction.TryInvoke(shifter, target);
         return ShapeshiftAsSpectBool;
     }
 
@@ -491,12 +491,12 @@ public class CustomRoles
     public bool UnshiftAsSpectBool = true;
     public bool OnUnshift(PlayerControl target)
     {
-        UnshiftAction.Invoke(target);
+        UnshiftAction.TryInvoke(target);
         return UnshiftBool;
     }
     public bool OnUnshiftAsSpect(PlayerControl target)
     {
-        UnshiftAsSpectAction.Invoke(target);
+        UnshiftAsSpectAction.TryInvoke(target);
         return UnshiftAsSpectBool;
     }
 
@@ -522,12 +522,12 @@ public class CustomRoles
     public bool CompleteTaskAsSpectBool = true;
     public bool OnCompleteTask(PlayerControl target)
     {
-        CompleteTaskAction.Invoke(target);
+        CompleteTaskAction.TryInvoke(target);
         return CompleteTaskBool;
     }
     public bool OnCompleteTaskAsSpect(PlayerControl target)
     {
-        CompleteTaskAsSpectAction.Invoke(target);
+        CompleteTaskAsSpectAction.TryInvoke(target);
         return CompleteTaskAsSpectBool;
     }
 
@@ -554,17 +554,17 @@ public class CustomRoles
     public bool MurderAsSpectBool = true;
     public bool OnMurderAsKiller(PlayerControl killer, PlayerControl target)
     {
-        MurderAsKillerAction.Invoke(killer, target);
+        MurderAsKillerAction.TryInvoke(killer, target);
         return MurderAsKillerBool;
     }
     public bool OnMurderAsTarget(PlayerControl killer, PlayerControl target)
     {
-        MurderAsTargetAction.Invoke(killer, target);
+        MurderAsTargetAction.TryInvoke(killer, target);
         return MurderAsTargetBool;
     }
     public bool OnMurderAsSpect(PlayerControl killer, PlayerControl target)
     {
-        MurderAsSpectAction.Invoke(killer, target);
+        MurderAsSpectAction.TryInvoke(killer, target);
         return MurderAsSpectBool;
     }
 
@@ -597,17 +597,17 @@ public class CustomRoles
     public bool ProtectAsSpectBool = true;
     public bool OnProtectAsKiller(PlayerControl killer, PlayerControl target)
     {
-        ProtectAsKillerAction.Invoke(killer, target);
+        ProtectAsKillerAction.TryInvoke(killer, target);
         return ProtectAsKillerBool;
     }
     public bool OnProtectAsTarget(PlayerControl killer, PlayerControl target)
     {
-        ProtectAsTargetAction.Invoke(killer, target);
+        ProtectAsTargetAction.TryInvoke(killer, target);
         return ProtectAsTargetBool;
     }
     public bool OnProtectAsSpect(PlayerControl killer, PlayerControl target)
     {
-        ProtectAsSpectAction.Invoke(killer, target);
+        ProtectAsSpectAction.TryInvoke(killer, target);
         return ProtectAsSpectBool;
     }
 
@@ -637,12 +637,12 @@ public class CustomRoles
     public bool EnterVentAsSpectBool = true;
     public bool OnEnterVent(PlayerControl target, Vent vent)
     {
-        EnterVentAction.Invoke(target, vent);
+        EnterVentAction.TryInvoke(target, vent);
         return EnterVentBool;
     }
     public bool OnEnterVentAsSpect(PlayerControl target, Vent vent)
     {
-        EnterVentAsSpectAction.Invoke(target, vent);
+        EnterVentAsSpectAction.TryInvoke(target, vent);
         return EnterVentAsSpectBool;
     }
 
@@ -666,12 +666,12 @@ public class CustomRoles
     public bool ExitVentAsSpectBool = true;
     public bool OnExitVentAsTarget(PlayerControl target, Vent vent)
     {
-        ExitVentAsTargetAction.Invoke(target, vent);
+        ExitVentAsTargetAction.TryInvoke(target, vent);
         return ExitVentAsTargetBool;
     }
     public bool OnExitVentAsSpect(PlayerControl target, Vent vent)
     {
-        ExitVentAsSpectAction.Invoke(target, vent);
+        ExitVentAsSpectAction.TryInvoke(target, vent);
         return ExitVentAsSpectBool;
     }
 
@@ -697,12 +697,12 @@ public class CustomRoles
     public bool EjectAsSpectBool = true;
     public bool OnEjectAsTarget(PlayerControl target)
     {
-        EjectAsTargetAction.Invoke(target);
+        EjectAsTargetAction.TryInvoke(target);
         return EjectAsTargetBool;
     }
     public bool OnEjectAsSpect(PlayerControl target)
     {
-        EjectAsSpectAction.Invoke(target);
+        EjectAsSpectAction.TryInvoke(target);
         return EjectAsSpectBool;
     }
 
