@@ -20,8 +20,8 @@ class PlayerControlPatch
             return false;
         }
         
-        var a = target.GetCustomRole().OnMurderAsTarget(__instance, target);
-        var b = __instance.GetCustomRole().OnMurderAsKiller(__instance, target);
+        var a = target.GetActiveRole().OnMurderAsTarget(__instance, target);
+        var b = __instance.GetActiveRole().OnMurderAsKiller(__instance, target);
 
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
         {
@@ -39,7 +39,7 @@ class PlayerControlPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnMurderAsSpect(__instance, target);
+            var d = spect.GetActiveRole().OnMurderAsSpect(__instance, target);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
@@ -64,8 +64,8 @@ class PlayerControlPatch
     [HarmonyPrefix]
     public static bool CheckProtect_Prefix(PlayerControl __instance, PlayerControl target)
     {
-        var a = target.GetCustomRole().OnProtectAsTarget(__instance, target);
-        var b = __instance.GetCustomRole().OnProtectAsKiller(__instance, target);
+        var a = target.GetActiveRole().OnProtectAsTarget(__instance, target);
+        var b = __instance.GetActiveRole().OnProtectAsKiller(__instance, target);
 
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
         {
@@ -83,7 +83,7 @@ class PlayerControlPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnProtectAsSpect(__instance, target);
+            var d = spect.GetActiveRole().OnProtectAsSpect(__instance, target);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
@@ -101,7 +101,7 @@ class PlayerControlPatch
     [HarmonyPrefix]
     public static bool CheckShapeshift_Prefix(PlayerControl __instance, PlayerControl target, bool shouldAnimate)
     {
-        var a = __instance.GetCustomRole().OnShapeshift(__instance, target);
+        var a = __instance.GetActiveRole().OnShapeshift(__instance, target);
         
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
         {
@@ -114,7 +114,7 @@ class PlayerControlPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnShapeshiftAsSpect(__instance, target);
+            var d = spect.GetActiveRole().OnShapeshiftAsSpect(__instance, target);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
@@ -132,7 +132,7 @@ class PlayerControlPatch
     [HarmonyPrefix]
     public static bool RevertShapeshift_Prefix(PlayerControl __instance, bool shouldAnimate)
     {
-        var a = __instance.GetCustomRole().OnUnshift(__instance);
+        var a = __instance.GetActiveRole().OnUnshift(__instance);
         
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
         {
@@ -145,7 +145,7 @@ class PlayerControlPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnUnshiftAsSpect(__instance);
+            var d = spect.GetActiveRole().OnUnshiftAsSpect(__instance);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
@@ -167,8 +167,8 @@ class PlayerControlPatch
     {
         if (target == null) return true;
         if (UnreportableBodies.Contains(target.PlayerId)) return false;
-        var a = __instance.GetCustomRole().OnReportDeadBody(__instance, target.Object);
-        var b = target.Object.GetCustomRole().OnReportDeadBodyAsTarget(__instance, target.Object);
+        var a = __instance.GetActiveRole().OnReportDeadBody(__instance, target.Object);
+        var b = target.Object.GetActiveRole().OnReportDeadBodyAsTarget(__instance, target.Object);
         
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
         {
@@ -187,7 +187,7 @@ class PlayerControlPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnReportDeadBodyAsSpect(__instance, target.Object);
+            var d = spect.GetActiveRole().OnReportDeadBodyAsSpect(__instance, target.Object);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
@@ -206,7 +206,7 @@ class PlayerControlPatch
     [HarmonyPrefix]
     public static bool StartMeeting_Prefix(PlayerControl __instance, [HarmonyArgument(0)] NetworkedPlayerInfo target)
     {
-        var a = __instance.GetCustomRole().OnCallMeeting(__instance);
+        var a = __instance.GetActiveRole().OnCallMeeting(__instance);
 
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
         {
@@ -219,7 +219,7 @@ class PlayerControlPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnCallMeetingAsSpect(__instance);
+            var d = spect.GetActiveRole().OnCallMeetingAsSpect(__instance);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
@@ -238,7 +238,7 @@ class PlayerControlPatch
     [HarmonyPrefix]
     public static bool CmdCheckVanish_Prefix(PlayerControl __instance)
     {
-        var a = __instance.GetCustomRole().OnVanish(__instance);
+        var a = __instance.GetActiveRole().OnVanish(__instance);
         
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
         {
@@ -255,7 +255,7 @@ class PlayerControlPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnVanishAsSpect(__instance);
+            var d = spect.GetActiveRole().OnVanishAsSpect(__instance);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
@@ -275,7 +275,7 @@ class PlayerControlPatch
     [HarmonyPrefix]
     public static bool CheckAppear_Prefix(PlayerControl __instance)
     {
-        var a = __instance.GetCustomRole().OnAppear(__instance);
+        var a = __instance.GetActiveRole().OnAppear(__instance);
         
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
         {
@@ -288,7 +288,7 @@ class PlayerControlPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnAppearAsSpect(__instance);
+            var d = spect.GetActiveRole().OnAppearAsSpect(__instance);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
@@ -307,7 +307,7 @@ class PlayerControlPatch
     [HarmonyPrefix]
     public static bool CompleteTask_Prefix(PlayerControl __instance)
     {
-        var a = __instance.GetCustomRole().OnCompleteTask(__instance);
+        var a = __instance.GetActiveRole().OnCompleteTask(__instance);
 
         
         if (Main.Modifiers.ContainsKey(__instance.PlayerId)) foreach (var modifier in Main.Modifiers[__instance.PlayerId])
@@ -321,7 +321,7 @@ class PlayerControlPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnCompleteTaskAsSpect(__instance);
+            var d = spect.GetActiveRole().OnCompleteTaskAsSpect(__instance);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
@@ -344,7 +344,7 @@ class VentPatch
     [HarmonyPrefix]
     public static bool EnterVent_Prefix(Vent __instance, [HarmonyArgument(0)] PlayerControl pc)
     {
-        var a = pc.GetCustomRole().OnEnterVent(pc, __instance);
+        var a = pc.GetActiveRole().OnEnterVent(pc, __instance);
         
         if (Main.Modifiers.ContainsKey(pc.PlayerId)) foreach (var modifier in Main.Modifiers[pc.PlayerId])
         {
@@ -357,7 +357,7 @@ class VentPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnEnterVentAsSpect(pc, __instance);
+            var d = spect.GetActiveRole().OnEnterVentAsSpect(pc, __instance);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])
@@ -376,7 +376,7 @@ class VentPatch
     [HarmonyPrefix]
     public static bool ExitVent_Prefix(Vent __instance, [HarmonyArgument(0)] PlayerControl pc)
     {
-        var a = pc.GetCustomRole().OnExitVentAsTarget(pc, __instance);
+        var a = pc.GetActiveRole().OnExitVentAsTarget(pc, __instance);
         
         if (Main.Modifiers.ContainsKey(pc.PlayerId)) foreach (var modifier in Main.Modifiers[pc.PlayerId])
         {
@@ -389,7 +389,7 @@ class VentPatch
         var c = true;
         foreach (var spect in PlayerControl.AllPlayerControls)
         {
-            var d = spect.GetCustomRole().OnExitVentAsSpect(pc, __instance);
+            var d = spect.GetActiveRole().OnExitVentAsSpect(pc, __instance);
             if (!d) c = false;
             
             if (Main.Modifiers.ContainsKey(spect.PlayerId)) foreach (var modifier in Main.Modifiers[spect.PlayerId])

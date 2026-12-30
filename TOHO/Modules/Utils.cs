@@ -829,6 +829,11 @@ public static class Utils
         if (role != null) return role;
         return null;
     }
+    public static CustomRoles GetActiveRole(this PlayerControl player)
+    {
+        if (player.Data.IsDead) return player.GetGhostRole();
+        else return player.GetCustomRole();
+    }
     public static CustomRoles GetGhostRole(this PlayerControl player)
     {
         if (player == null || !Main.GhostRoles.ContainsKey(player.PlayerId)) return null;
