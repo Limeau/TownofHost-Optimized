@@ -71,7 +71,7 @@ public static class NeutralPkg
         }));
         lawyer.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl a) =>
         {
-            a.SendChatMessage($"Reminder: Your target is {Main.PlayerNames[LawyerTarget.PlayerId]}", "Lawyer Message");
+            if (LawyerTarget != null) a.SendChatMessage($"Reminder: Your target is {Main.PlayerNames[LawyerTarget.PlayerId]}", "Lawyer Message");
         }));
         lawyer.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl law) =>
         {
