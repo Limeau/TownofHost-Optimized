@@ -490,7 +490,7 @@ public static class GameSettingMenuPatch
         AllButton.gameObject.SetActive(true);
         
         advanced.roleHeaderText.text = role.RoleName;
-        advanced.roleScreenshot.sprite = Utils.LoadSprite(role.ScreenshotPath, 500f);
+        advanced.roleScreenshot.sprite = Utils.LoadSprite(role.ScreenshotPath.RandomElement(), 500f);
         advanced.roleDescriptionText.text = role.LongDescription;
         ColorUtility.TryParseHtmlString(role.RoleColor, out var c);
         advanced.roleHeaderText.color = c;

@@ -12,7 +12,7 @@ public class CustomRoles
     public string RoleID;
     public string RoleName;
     public string ShortDescription;
-    public string ScreenshotPath;
+    public List<string> ScreenshotPath;
     public string LongDescription;
     public string RoleColor;
     public RoleTypes Basis;
@@ -149,7 +149,7 @@ public class CustomRoles
     public void SetupScreenshot(string path = null)
     {
         if (path == null) path = $"TOHO.Resources.RoleScreenshots.{RoleName}.png";
-        ScreenshotPath = path;
+        ScreenshotPath.Add(path);
     }
 
     /*****----- Triggers -----*****/

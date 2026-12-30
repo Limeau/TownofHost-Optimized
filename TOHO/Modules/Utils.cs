@@ -23,6 +23,11 @@ namespace TOHO;
 
 public static class Utils
 {
+    public static T RandomElement<T>(this IList<T> collection)
+    {
+        if (collection.Count == 0) return default;
+        return collection[new Random().Next(collection.Count)];
+    }
     public static bool IsActive(SystemTypes type)
     {
         // if ShipStatus not have current SystemTypes, return false
