@@ -261,7 +261,7 @@ public static class Utils
             h += "</color>";
             h += k;
             h += "</size>";
-            h += " ";
+            h += $" <color={role.RoleColor}>";
             h += Main.PlayerNames[player.PlayerId];
             
             player.cosmetics.nameText.text = h;
