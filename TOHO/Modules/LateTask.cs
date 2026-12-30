@@ -4,7 +4,7 @@ using TOHO;
 
 namespace TOHO;
 
-class LateTask
+public class LateTask
 {
     public string name;
     public float timer;

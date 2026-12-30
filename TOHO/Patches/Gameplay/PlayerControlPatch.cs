@@ -5,7 +5,7 @@ using HarmonyLib;
 namespace TOHO;
 
 [HarmonyPatch(typeof(PlayerControl))]
-class PlayerControlPatch
+public static class PlayerControlPatch
 {
 
     [HarmonyPatch(nameof(PlayerControl.CheckMurder))]
