@@ -144,19 +144,6 @@ public static class RoleAssign
             }, 10f, $"Set real Roles for {player.PlayerId}");
             
         }
-
-        if (Main.CustomRoles.Values.Any(x => x.IsRoleCoven()))
-        {
-            List<PlayerControl> covenPlayers = [];
-            foreach (var kvp in Main.CustomRoles.Where(x => x.Value.IsRoleCoven()))
-            {
-                covenPlayers.Add(kvp.Key.GetPlayerById());
-            }
-
-            var necroholder = covenPlayers[new System.Random().Next(0, covenPlayers.Count)];
-            CovenManager.NecronomiconHolder = necroholder.PlayerId;
-            necroholder.AddModifier(CovenManager.Necronomicon);
-        }
         
         ModifierAssign.AssignModifiers();
         GhostRoleAssign.AssignGhostRoles();
@@ -226,6 +213,19 @@ public static class ModifierAssign
             {
                 activeL.Remove(pc);
             }
+        }
+        
+        if (Main.CustomRoles.Values.Any(x => x.IsRoleCoven()))
+        {
+            List<PlayerControl> covenPlayers = [];
+            foreach (var kvp in Main.CustomRoles.Where(x => x.Value.IsRoleCoven()))
+            {
+                covenPlayers.Add(kvp.Key.GetPlayerById());
+            }
+
+            var necroholder = covenPlayers[new System.Random().Next(0, covenPlayers.Count)];
+            CovenManager.NecronomiconHolder = necroholder.PlayerId;
+            necroholder.AddModifier(CovenManager.Necronomicon);
         }
     }
 }
