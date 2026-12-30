@@ -8,10 +8,9 @@ internal class RPCHandlerPatch
 {
     public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] byte callId, [HarmonyArgument(1)] MessageReader reader)
     {
-        var rpcType = (RpcCalls)callId;
-        MessageReader subReader = MessageReader.Get(reader);
-        if (rpcType == RpcCalls.SendChat)
+        if ((RpcCalls)callId == RpcCalls.SendChat)
         {
+            MessageReader subReader = MessageReader.Get(reader);
             var text = subReader.ReadString();
             Main.Logger.LogInfo($"{Main.PlayerNames[__instance.PlayerId]}:{text}");
             var canceled = ChatCommands.OnReceiveChat(__instance, text);
