@@ -340,6 +340,7 @@ public static class ChatCommands
                 stringlobby += "\n<b>/addvip [playerId]</b> - Add VIP to a player (Host only)\n";
                 stringlobby += "\n<b>/addmod [playerId]</b> - Add Moderator to a player (Host only)\n";
                 stringlobby += "\n<b>/start</b> - Start the game (Moderator/Host only)\n";
+                stringlobby += "\n<b>/trivia</b> - Start a round of trivia (Answer with /answer [answer]\n";
 
                 var stringggame = "";
                 stringggame += "\n<b>/kcount</b> - Find the # of killers remaining (In-Game)\n";
