@@ -204,6 +204,7 @@ Town of Host: Optimized is based on [Town of Host: Enhanced](https://github.com/
 🎨 <b>uhmnameless</b> (discord)<br>
 🎨 <b>mrbb84</b> (discord)<br>
 🎨 <b>blazywow</b> (discord)<br>
+🎨 <b>theprodiscorededguy</b> (discord)<br>
 
 </p>
 
