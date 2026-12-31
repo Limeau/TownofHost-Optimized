@@ -19,6 +19,36 @@ public static class NeutralIndependent
     public static NumberOptionItem VultureBodiesToEat;
     public static void SetupCustomRoles()
     {
+        var cultist = new CustomRoles("Limeau.Cultist", "Cultist", "Recruit players and outnumber everyone else!", "The Cultist can use the kill button to recruit a player. That player now belongs to their team. Recruit enough players to outnumber all of the other players. When all players have been outnumbered and there are no non-recruited Killers remaining, the Cultist wins.", "#9132a8", RoleTypes.Impostor, RoleCategories.NeutralIndependent);
+        var charmed = new CustomRoles("Limeau.Charmed", "Charmed", "Charmed by the Cultist", "You have been recruited by the Cultist.\n\nThe Cultist can use the kill button to recruit a player. That player now belongs to their team. Recruit enough players to outnumber all of the other players. When all players have been outnumbered and there are no non-recruited Killers remaining, the Cultist wins.", "#9132a8", RoleTypes.Crewmate, RoleCategories.Modifier, isHidden: true, betrayalBase: cultist);
+        
+        cultist.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl pc, PlayerControl charmedplayer) =>
+        {
+            pc.ResetKillCooldown();
+            charmedplayer.AddModifier(charmed);
+        }), isKiller: true, allow: false);
+        
+        cultist.AddOnFixedUpdate((UnityAction<PlayerControl>)((PlayerControl a) =>
+        {
+            List<byte> cultPlayers = [];
+            List<byte> nonCultPlayers = [];
+            foreach (var player in PlayerControl.AllPlayerControls)
+            {
+                if (player.Data.IsDead) continue;
+                if (Main.Modifiers[player.PlayerId].Contains(charmed) || player == a) cultPlayers.Add(player.PlayerId);
+                else
+                {
+                    nonCultPlayers.Add(player.PlayerId);
+                    if (player.IsPlayerCoven() || player.IsPlayerImpostor() || player.IsPlayerNeutralKiller()) return;
+                }
+            }
+
+            if (cultPlayers.Count >= nonCultPlayers.Count)
+            {
+                Utils.WinTheGame(cultPlayers);
+            }
+        }));
+        
         var executioner = new CustomRoles("Limeau.Executioner", "Executioner", "Get your target ejected!", "The Executioner wins if their assigned target gets ejected during a meeting. If their target dies in another fashion, they will be assigned a new target. The target will be marked with a ♦ symbol.", "#818d91", RoleTypes.Crewmate, RoleCategories.NeutralIndependent);
         executioner.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl a) =>
         {

@@ -867,6 +867,15 @@ public static class Utils
     
     public static bool IsPlayerCrewmate(this PlayerControl player)
     {
+        if (Main.Modifiers.TryGetValue(player.PlayerId, out var list)) foreach (var modifier in list)
+        {
+            if (modifier.RoleName == "Admired") return true;
+            if (modifier.RoleName == "Madmate") return false;
+            if (modifier.RoleName == "Covener") return false;
+        }
+
+        if (player.IsPlayerRecruited()) return false;
+        
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmateVanilla) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmateVanillaGhost) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CrewmateHindering) return true;
@@ -879,6 +888,14 @@ public static class Utils
     }
     public static bool IsPlayerImpostor(this PlayerControl player)
     {
+        if (Main.Modifiers.TryGetValue(player.PlayerId, out var list)) foreach (var modifier in list)
+        {
+            if (modifier.RoleName == "Admired") return false;
+            if (modifier.RoleName == "Madmate") return true;
+            if (modifier.RoleName == "Covener") return false;
+        }
+        if (player.IsPlayerRecruited()) return false;
+
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorVanilla) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorConcealing) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorGhosts) return true;
@@ -888,8 +905,30 @@ public static class Utils
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.ImpostorSupport) return true;
         return false;
     }
+
+    public static bool IsPlayerNeutralKiller(this PlayerControl player)
+    {
+        if (Main.Modifiers.TryGetValue(player.PlayerId, out var list)) foreach (var modifier in list)
+        {
+            if (modifier.RoleName == "Admired") return false;
+            if (modifier.RoleName == "Madmate") return false;
+            if (modifier.RoleName == "Covener") return false;
+        }
+        if (player.IsPlayerRecruited()) return false;
+
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralKilling) return true;
+        return false;
+    }
     public static bool IsPlayerNeutral(this PlayerControl player)
     {
+        if (Main.Modifiers.TryGetValue(player.PlayerId, out var list)) foreach (var modifier in list)
+        {
+            if (modifier.RoleName == "Admired") return false;
+            if (modifier.RoleName == "Madmate") return false;
+            if (modifier.RoleName == "Covener") return false;
+        }
+        if (player.IsPlayerRecruited()) return true;
+
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralBenign) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralIndependent) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralGhosts) return true;
@@ -898,11 +937,30 @@ public static class Utils
     }
     public static bool IsPlayerCoven(this PlayerControl player)
     {        
+        if (Main.Modifiers.TryGetValue(player.PlayerId, out var list)) foreach (var modifier in list)
+        {
+            if (modifier.RoleName == "Admired") return false;
+            if (modifier.RoleName == "Madmate") return false;
+            if (modifier.RoleName == "Covener") return true;
+        }
+        if (player.IsPlayerRecruited()) return false;
+
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CovenUtility) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CovenTrickery) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CovenPower) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CovenKilling) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.CovenGhosts) return true;
+        return false;
+    }
+
+    public static bool IsPlayerRecruited(this PlayerControl player)
+    {
+        if (Main.Modifiers.TryGetValue(player.PlayerId, out var list)) foreach (var modifier in list)
+        {
+            if (modifier.BetrayalBase != null) return true;
+        }
+
+        if (player.GetCustomRole().BetrayalBase != null) return true;
         return false;
     }
     
@@ -968,13 +1026,6 @@ public static class Utils
     
     public static Custom_Team GetCustomRoleTeam(this PlayerControl player)
     {
-        if (Main.Modifiers.TryGetValue(player.PlayerId, out var list)) foreach (var modifier in list)
-        {
-            if (modifier.RoleName == "Admired") return Custom_Team.Crewmate;
-            if (modifier.RoleName == "Madmate") return Custom_Team.Impostor;
-            if (modifier.RoleName == "Covener") return Custom_Team.Coven;
-        }
-        
         if (IsPlayerCrewmate(player)) return Custom_Team.Crewmate;
         if (IsPlayerImpostor(player)) return Custom_Team.Impostor;
         if (IsPlayerNeutral(player)) return Custom_Team.Neutral;
