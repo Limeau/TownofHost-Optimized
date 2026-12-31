@@ -793,8 +793,7 @@ public static class Utils
             case RoleCategories.ImpostorVanillaGhosts:
                 return GameSettingMenuPatch.ImpostorSettings;
             case RoleCategories.NeutralBenign:
-            case RoleCategories.NeutralChaos:
-            case RoleCategories.NeutralEvil:
+            case RoleCategories.NeutralIndependent:
             case RoleCategories.NeutralGhosts:
             case RoleCategories.NeutralKilling:
                 return GameSettingMenuPatch.NeutralSettings;
@@ -892,8 +891,7 @@ public static class Utils
     public static bool IsPlayerNeutral(this PlayerControl player)
     {
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralBenign) return true;
-        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralEvil) return true;
-        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralChaos) return true;
+        if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralIndependent) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralGhosts) return true;
         if (player.GetCustomRole() != null && player.GetCustomRole().Category == RoleCategories.NeutralKilling) return true;
         return false;
@@ -1009,8 +1007,7 @@ public static class Utils
     public static bool IsRoleNeutral(this CustomRoles role)
     {
         if (role.Category == RoleCategories.NeutralBenign) return true;
-        if (role.Category == RoleCategories.NeutralEvil) return true;
-        if (role.Category == RoleCategories.NeutralChaos) return true;
+        if (role.Category == RoleCategories.NeutralIndependent) return true;
         if (role.Category == RoleCategories.NeutralGhosts) return true;
         if (role.Category == RoleCategories.NeutralKilling) return true;
         return false;

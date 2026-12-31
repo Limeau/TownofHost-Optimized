@@ -744,21 +744,11 @@ public static class GameSettingMenuPatch
                 option.SetupRoleOption(NeutralObjects, y);
             }
         }
-        if (NeutralSettings.Any(x => x.OptionTab == RoleCategories.NeutralChaos))
+        if (NeutralSettings.Any(x => x.OptionTab == RoleCategories.NeutralIndependent))
         {       
             y -= 0.6f;
             OptionManager.SetupHeader(y, "Neutral Chaos", NeutralObjects, RoleSettingsTab, Color.gray);
-            foreach (var option in NeutralSettings.Where(x => x.OptionTab == RoleCategories.NeutralChaos))
-            {
-                y -= 0.6f;
-                option.SetupRoleOption(NeutralObjects, y);
-            }
-        }
-        if (NeutralSettings.Any(x => x.OptionTab == RoleCategories.NeutralEvil))
-        {       
-            y -= 0.6f;
-            OptionManager.SetupHeader(y, "Neutral Evil", NeutralObjects, RoleSettingsTab, Color.gray);
-            foreach (var option in NeutralSettings.Where(x => x.OptionTab == RoleCategories.NeutralEvil))
+            foreach (var option in NeutralSettings.Where(x => x.OptionTab == RoleCategories.NeutralIndependent))
             {
                 y -= 0.6f;
                 option.SetupRoleOption(NeutralObjects, y);
@@ -882,8 +872,7 @@ public enum RoleCategories
     ImpostorGhosts,
     
     NeutralBenign,
-    NeutralEvil,
-    NeutralChaos,
+    NeutralIndependent,
     NeutralKilling,
     NeutralGhosts,
     

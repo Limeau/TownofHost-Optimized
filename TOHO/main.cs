@@ -134,8 +134,8 @@ public class Main : BasePlugin
         ImpostorSupport.SetupCustomRoles();
         
         NeutralBenign.SetupCustomRoles();
-        NeutralChaos.SetupCustomRoles();
-        NeutralEvil.SetupCustomRoles();
+        NeutralIndependent.SetupCustomRoles();
+        NeutralIndependent.SetupCustomRoles();
         NeutralGhosts.SetupCustomRoles();
         NeutralKilling.SetupCustomRoles();
         
