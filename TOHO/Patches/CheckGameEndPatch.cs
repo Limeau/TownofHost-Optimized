@@ -57,11 +57,22 @@ class GameEndCheckerForNormal
     public static List<string> Results = [];
     public static List<byte> Winners = [];
     public static bool IsGameEnd = false;
+    public static bool CriticalSabotage = false;
     public static bool Prefix()
     {
         if (!AmongUsClient.Instance.AmHost) return true;
 
         if (Options.NoGameEnd.Value) return false;
+        
+        foreach (ISystemType systemType2 in ShipStatus.Instance.Systems.Values)
+        {
+            ICriticalSabotage criticalSabotage = null;
+            criticalSabotage = systemType2.TryCast<ICriticalSabotage>();
+            if (criticalSabotage != null && criticalSabotage.Countdown < 0.0)
+            {
+                CriticalSabotage = true;
+            }
+        }
 
         var crewWin = false;
         var impWin = false;
@@ -96,7 +107,7 @@ class GameEndCheckerForNormal
         if (impcount == 0 && covcount == 0 && nkcount == 0) crewWin = true;
         if (nkcount == 1 && impcount == 0 && covcount == 0 && nnkcount + crewcount <= 1) nkWin = true;
         
-        if (!IsGameEnd && !crewWin && !impWin && !covWin && !nkWin && count > 1) return false;
+        if (!IsGameEnd && !CriticalSabotage && !crewWin && !impWin && !covWin && !nkWin && count > 1) return false;
 
         foreach (var kvp in Main.PlayerNames.ToArray().Where(x => x.Key.GetPlayerById() != null).ToList())
         {
@@ -116,7 +127,7 @@ class GameEndCheckerForNormal
                 if (player.IsPlayerCrewmate()) Winners.Add(player.PlayerId);
             }
         }
-        else if (impWin)
+        else if (impWin || CriticalSabotage)
         {
             Main.Logger.LogInfo($"Imp win");
             MainNeutralWinner = null;
@@ -161,7 +172,7 @@ class GameEndCheckerForNormal
             }
         }
         
-        foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
+        if (!CriticalSabotage) foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
             if (!player.GetCustomRole().OnEndGame(player))
             {
@@ -171,6 +182,7 @@ class GameEndCheckerForNormal
         }
         
         Results.Clear();
+        CriticalSabotage = false;
         
         foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
