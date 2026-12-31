@@ -116,10 +116,14 @@ public static class RoleAssign
 
             player.Data.Disconnected = true;
             player.Data.SendGameData();
-            var role = ThisGameRoles[srandom.Next(ThisGameRoles.Count)];
-            ThisGameRoles.Remove(role);
+            var role = Main.GM;
+            if (!player.AmOwner || !Options.GameMaster.Value)
+            { 
+                role = ThisGameRoles[srandom.Next(ThisGameRoles.Count)];
+                ThisGameRoles.Remove(role);
+            }
             Main.CustomRoles[player.PlayerId] = role;
-            
+
             _ = new LateTask(() =>
             {
                 player.RpcSetRoleBasis(RoleTypes.Crewmate);

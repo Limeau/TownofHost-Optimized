@@ -29,6 +29,8 @@ public class Main : BasePlugin
     public static Dictionary<byte, List<CustomRoles>> Modifiers = [];
     public static Dictionary<byte, string> PlayerNames = [];
     public static Dictionary<byte, byte> RealKillers = [];
+
+    public static CustomRoles GM;
     
     public static List<UnityAction> MessagesToSend = [];
     
@@ -120,6 +122,9 @@ public class Main : BasePlugin
         new CustomRoles("TOHO.Madmate", "Madmate", "You are on the Impostor team", "Despite your role, you are on the Impostor team. You will win with the Impostors, and no one else.", "#ff1919", RoleTypes.Crewmate,  RoleCategories.Modifier);
         new CustomRoles("TOHO.Covener", "Covener", "You are on the Coven team", "Despite your role, you are on the Coven team. You will win with the Coven, and no one else.", "#9933ff", RoleTypes.Crewmate,  RoleCategories.Modifier, isHidden: true);
         
+        // GM
+        GM = new CustomRoles("TOHO.GM", "Game Master", "Spectate", "You are the Host and have opted to not play in this game.", "#b47ede", RoleTypes.CrewmateGhost, RoleCategories.NeutralIndependent, isHidden: true);
+        
         CrewmateGhosts.SetupCustomRoles();
         CrewmateHindering.SetupCustomRoles();
         CrewmateInvestigative.SetupCustomRoles();
@@ -134,7 +139,6 @@ public class Main : BasePlugin
         ImpostorSupport.SetupCustomRoles();
         
         NeutralBenign.SetupCustomRoles();
-        NeutralIndependent.SetupCustomRoles();
         NeutralIndependent.SetupCustomRoles();
         NeutralGhosts.SetupCustomRoles();
         NeutralKilling.SetupCustomRoles();
