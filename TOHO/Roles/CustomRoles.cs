@@ -15,6 +15,7 @@ public class CustomRoles
     public List<string> ScreenshotPath = [];
     public string LongDescription;
     public string RoleColor;
+    public CustomRoles BetrayalBase;
     public RoleTypes Basis;
     public RoleCategories Category;
     public bool IsHidden;
@@ -27,7 +28,7 @@ public class CustomRoles
     public NumberOptionItem SpawnOption;
     public bool Enabled;
 
-    public CustomRoles(string roleID, string roleName, string shortDescription, string longDescription, string roleColor, RoleTypes basis, RoleCategories category, bool isHidden = false)
+    public CustomRoles(string roleID, string roleName, string shortDescription, string longDescription, string roleColor, RoleTypes basis, RoleCategories category, bool isHidden = false, CustomRoles betrayalBase = null)
     {
         RoleID = roleID;
         RoleName = roleName;
@@ -37,6 +38,7 @@ public class CustomRoles
         Basis = basis;
         Category = category;
         IsOptionIninialized = false;
+        BetrayalBase = betrayalBase;
         
         SpawnOption = new NumberOptionItem($"{RoleID}.SpawnChance", "Spawn Chance", OptionTabs.RoleSetting, 5, 5, 100, 5, suffix: NumberOptionSuffixes.Percent);
         SetupAdvancedNumberOption(SpawnOption);

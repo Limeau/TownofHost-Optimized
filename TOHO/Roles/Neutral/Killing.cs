@@ -102,7 +102,7 @@ public static class NeutralKilling
 
         
         var jackal = new CustomRoles("Limeau.Jackal", "Jackal", "Win the game on your own accord", "The Jackal needs to survive until the end and kill everyone to win. The first player the Jackal attempts to murder will be recruited to their team.", "#16C4DB", RoleTypes.Impostor, RoleCategories.NeutralKilling);
-        var recruit = new CustomRoles("Limeau.Recruit", "Recruit", "Win the game on your own accord", "The Recruit is the Jackal's sidekick. The Recruit will win with the Jackal.", "#16C4DB", RoleTypes.Impostor, RoleCategories.Modifier, isHidden: true);
+        var recruit = new CustomRoles("Limeau.Recruit", "Recruit", "Win the game on your own accord", "The Recruit is the Jackal's sidekick. The Recruit will win with the Jackal.", "#16C4DB", RoleTypes.Impostor, RoleCategories.Modifier, isHidden: true, betrayalBase: jackal);
         jackal.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
         {
             JackalRecruit = null;

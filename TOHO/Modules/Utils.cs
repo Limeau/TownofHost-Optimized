@@ -129,6 +129,19 @@ public static class Utils
     {
         if (seer.IsPlayerImpostor() && target.IsPlayerImpostor()) return true;
         if (seer.IsPlayerCoven() && target.IsPlayerCoven()) return true;
+        if (IsSameBetrayalTeam(seer, target)) return true;
+        return false;
+    }
+
+    public static bool IsSameBetrayalTeam(PlayerControl seer, PlayerControl target)
+    {
+        if (seer.GetCustomRole().BetrayalBase == null && target.GetCustomRole().BetrayalBase == null) return false;
+        if (seer.GetCustomRole().BetrayalBase == target.GetCustomRole()) return true;
+        if (target.GetCustomRole().BetrayalBase == seer.GetCustomRole()) return true;
+        if (Main.Modifiers[seer.PlayerId].Any(x => x.BetrayalBase == target.GetCustomRole())) return true;
+        if (Main.Modifiers[target.PlayerId].Any(x => x.BetrayalBase == seer.GetCustomRole())) return true;
+        if (Main.Modifiers[seer.PlayerId].Any(x => Main.Modifiers[target.PlayerId].Contains(x.BetrayalBase))) return true;
+        if (Main.Modifiers[target.PlayerId].Any(x => Main.Modifiers[seer.PlayerId].Contains(x.BetrayalBase))) return true;
         return false;
     }
     
@@ -332,6 +345,10 @@ public static class Utils
                 {
                     if (pc.GetCustomRoleTeam() == Custom_Team.Coven) pc.RpcSetNameSpecific(player, s);
                 }
+            }
+            foreach (var pc in PlayerControl.AllPlayerControls)
+            {
+                if (IsSameBetrayalTeam(player, pc)) pc.RpcSetNameSpecific(player, s);
             }
         }
         else seer.RpcSetNameSpecific(player, s);
