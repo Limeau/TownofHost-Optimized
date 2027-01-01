@@ -5,6 +5,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
+using Il2CppInterop.Generator.Extensions;
 using UnityEngine;
 
 namespace TOHO;
@@ -114,11 +115,9 @@ class GameEndCheckerForNormal
             Utils.GetPlayerById(kvp.Key).RpcSetNameToAll(kvp.Value);
         }
         
-        IsGameEnd = false;
-
-        Winners.Clear();
+        if (!IsGameEnd) Winners.Clear();
         
-        if (crewWin)
+        if (!IsGameEnd && crewWin)
         {
             Main.Logger.LogInfo($"Crew win");
             MainNeutralWinner = null;
@@ -127,7 +126,7 @@ class GameEndCheckerForNormal
                 if (player.IsPlayerCrewmate()) Winners.Add(player.PlayerId);
             }
         }
-        else if (impWin || CriticalSabotage)
+        else if (!IsGameEnd && ( impWin || CriticalSabotage))
         {
             Main.Logger.LogInfo($"Imp win");
             MainNeutralWinner = null;
@@ -136,7 +135,7 @@ class GameEndCheckerForNormal
                 if (player.IsPlayerImpostor()) Winners.Add(player.PlayerId);
             }
         }
-        else if (covWin)
+        else if (!IsGameEnd && covWin)
         {
             Main.Logger.LogInfo($"Coven win");
             MainNeutralWinner = null;
@@ -146,7 +145,7 @@ class GameEndCheckerForNormal
             }
         }
 
-        else if (nkWin)
+        else if (!IsGameEnd && nkWin)
         {
             Main.Logger.LogInfo($"NK win");
             foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
@@ -159,7 +158,7 @@ class GameEndCheckerForNormal
             }
         }
 
-        else if (count == 1)
+        else if (!IsGameEnd && count == 1)
         {
             Main.Logger.LogInfo($"Neutral win by count");
             foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
@@ -172,7 +171,7 @@ class GameEndCheckerForNormal
             }
         }
         
-        if (!CriticalSabotage) foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
+        if (!CriticalSabotage && !IsGameEnd) foreach (var player in PlayerControl.AllPlayerControls.ToArray().Where(x => x != null).ToList())
         {
             if (!player.GetCustomRole().OnEndGame(player))
             {
@@ -180,6 +179,8 @@ class GameEndCheckerForNormal
                 return false;
             }
         }
+        
+        IsGameEnd = false;
         
         Results.Clear();
         CriticalSabotage = false;
@@ -235,6 +236,8 @@ class GameEndCheckerForNormal
         GameOptionsManager.Instance.CurrentGameOptions.SetInt(Int32OptionNames.VotingTime, GameOptionsManager.Instance.CurrentGameOptions.GetInt(Int32OptionNames.VotingTime) + ImpostorSupport.TimeThiefTime);
         
         GameManager.Instance.RpcEndGame(GameOverReason.ImpostorsByKill, false);
+        
+        Winners.Clear();
         
         return true;
     }
