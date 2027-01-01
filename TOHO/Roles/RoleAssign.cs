@@ -126,7 +126,7 @@ public static class RoleAssign
 
             _ = new LateTask(() =>
             {
-                player.RpcSetRoleBasis(RoleTypes.Crewmate);
+                player.RpcSetRoleBasis(RoleTypes.Crewmate, toAll: true);
                 player.SetNameWithRole();            
             }, 1.25f, $"Set crewmate role for {player.PlayerId}");
             

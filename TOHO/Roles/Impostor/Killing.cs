@@ -167,6 +167,13 @@ public static class ImpostorKilling
             }, VampireTimer.Value, "Vampire Kill");
         }), isKiller: true, allow: false);
         
+        var vipershifter = new CustomRoles("Limeau.Vipershifter", "Vipershifter", "Use the abilities of Viper and Shapeshifter!", "When the Vipershifter kills, the kill will have a Viper effect. The viper can also Shapeshift.", "#ff1919", RoleTypes.Shapeshifter, RoleCategories.ImpostorKilling);
+        vipershifter.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            killer.ViperKill(target);
+            Main.RealKillers[target.PlayerId] = killer.PlayerId;
+            killer.ResetKillCooldown();
+        }), isKiller: true, allow: false);
         
         var witch = new CustomRoles("Limeau.Witch", "Witch", "Curse players for them to meet their Doom!", "Using your kill button, you can curse a player. When they are cursed, everyone will receive a message in the meeting on who was cursed. After the meeting is over, if you are still alive, everyone who was cursed will die. You cannot kill normally.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
         witch.SetupScreenshot();

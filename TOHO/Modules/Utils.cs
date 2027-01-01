@@ -1006,6 +1006,14 @@ public static class Utils
         player.RpcGuardAndKill();
     }
     
+    public static void ViperKill(this PlayerControl killer, PlayerControl target)
+    {
+        killer.RpcSetRoleBasis(RoleTypes.Viper, toAll: true);
+        killer.MurderPlayer(target);
+        killer.RpcSetRoleBasis(RoleTypes.Crewmate, toAll: false);
+        killer.RpcSetRoleBasis(Main.CustomRoles[target.PlayerId].Basis);
+    }
+    
     public static void MurderPlayer(this PlayerControl killer, PlayerControl target)
     {
         killer.RpcMurderPlayer(target, true);

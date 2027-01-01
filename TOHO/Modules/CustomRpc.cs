@@ -224,13 +224,21 @@ public static class CustomRpcSenderExtensions
         AmongUsClient.Instance.FinishRpcImmediately(messageWriter);
     }
     
-    public static void RpcSetRoleBasis(this PlayerControl player, RoleTypes role, bool setName = true)
+    public static void RpcSetRoleBasis(this PlayerControl player, RoleTypes role, bool setName = true, bool toAll = false)
     {
         player.roleAssigned = false;
         if (!AmongUsClient.Instance.AmHost) return;
         if (player == null) return;
 
-        if (player.AmOwner)
+        if (toAll)
+        {
+            player.StartCoroutine(player.CoSetRole(role, true));
+            MessageWriter writer = AmongUsClient.Instance.StartRpcImmediately(player.NetId, (byte)RpcCalls.SetRole, SendOption.Reliable);
+            writer.Write((ushort)role);
+            writer.Write(true);
+            AmongUsClient.Instance.FinishRpcImmediately(writer);
+        }
+        else if (player.AmOwner)
         {
             player.StartCoroutine(player.CoSetRole(role, true));
         }
@@ -241,6 +249,7 @@ public static class CustomRpcSenderExtensions
             writer.Write(true);
             AmongUsClient.Instance.FinishRpcImmediately(writer);
         }
+        
         
         if (role.IsKillButton()) player.ResetKillCooldown();
         if (setName) player.SetNameWithRole();
