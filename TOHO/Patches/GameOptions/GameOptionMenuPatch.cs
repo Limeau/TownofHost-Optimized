@@ -328,6 +328,8 @@ public static class GameSettingMenuPatch
     }
     public static void SwitchToImpostorTab()
     {
+        var y = 0.9f;
+
         RoleSettingsTab.MapPicker.MapImage.sprite = Utils.LoadSprite("TOHO.Resources.Images.ImpostorImage.png", 100f);
         RoleSettingsTab.MapPicker.MapName.sprite = Utils.LoadSprite("TOHO.Resources.Images.ImpostorsText.png", 50f);
         
@@ -345,6 +347,7 @@ public static class GameSettingMenuPatch
         foreach (var obj in ImpostorObjects)
         {
             obj.SetActive(true);
+            y -= 0.6f;
         }
         foreach (var obj in NeutralObjects)
         {
@@ -358,9 +361,14 @@ public static class GameSettingMenuPatch
         {
             obj.SetActive(false);
         }
+        
+        RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
+        RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
     }
     public static void SwitchToNeutralTab()
     {
+        var y = 0.9f;
+
         RoleSettingsTab.MapPicker.MapImage.sprite = Utils.LoadSprite("TOHO.Resources.Images.NeutralImage.png", 100f);
         RoleSettingsTab.MapPicker.MapName.sprite = Utils.LoadSprite("TOHO.Resources.Images.NeutralsText.png", 50f);
         
@@ -381,6 +389,7 @@ public static class GameSettingMenuPatch
         foreach (var obj in NeutralObjects)
         {
             obj.SetActive(true);
+            y -= 0.6f;
         }
         foreach (var obj in CovenObjects)
         {
@@ -390,9 +399,14 @@ public static class GameSettingMenuPatch
         {
             obj.SetActive(false);
         }
+        
+        RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
+        RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
     }
     public static void SwitchToCovenTab()
     {
+        var y = 0.9f;
+        
         RoleSettingsTab.MapPicker.MapImage.sprite = Utils.LoadSprite("TOHO.Resources.Images.CovenImage.png", 100f);
         RoleSettingsTab.MapPicker.MapName.sprite = Utils.LoadSprite("TOHO.Resources.Images.CovenText.png", 50f);
         
@@ -417,14 +431,20 @@ public static class GameSettingMenuPatch
         foreach (var obj in CovenObjects)
         {
             obj.SetActive(true);
+            y -= 0.6f;
         }
         foreach (var obj in ModifierObjects)
         {
             obj.SetActive(false);
         }
+        
+        RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
+        RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
     }
     public static void SwitchToModifierTab()
     {
+        var y = 0.9f;
+        
         RoleSettingsTab.MapPicker.MapImage.sprite = Utils.LoadSprite("TOHO.Resources.Images.ModifierImage.png", 100f);
         RoleSettingsTab.MapPicker.MapName.sprite = Utils.LoadSprite("TOHO.Resources.Images.ModifiersText.png", 50f);
         
@@ -453,7 +473,11 @@ public static class GameSettingMenuPatch
         foreach (var obj in ModifierObjects)
         {
             obj.SetActive(true);
+            y -= 0.6f;
         }
+        
+        RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
+        RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
     }
 
     public static PassiveButton AllButton;
