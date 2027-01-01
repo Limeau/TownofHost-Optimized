@@ -74,10 +74,10 @@ public class Main : BasePlugin
         SetupCustomRoles();
         Options.InitModSettings();
         
-        CustomizeableModColor = new Color32((byte)Options.ThemeRed.Value, (byte)Options.ThemeGreen.Value, (byte)Options.ThemeBlue.Value, byte.MaxValue);
-        FiveQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 1.25), (byte)(Options.ThemeGreen.Value * 1.25), (byte)(Options.ThemeBlue.Value * 1.25), byte.MaxValue);
-        ThreeQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 0.75), (byte)(Options.ThemeGreen.Value * 0.75), (byte)(Options.ThemeBlue.Value * 0.75), byte.MaxValue);
-        HalfModColor = new Color32((byte)(Options.ThemeRed.Value * 0.5), (byte)(Options.ThemeGreen.Value * 0.5), (byte)(Options.ThemeBlue.Value * 0.5), byte.MaxValue);
+        CustomizeableModColor = new Color32((byte)(Options.ThemeRed.Value * 2.55), (byte)(Options.ThemeGreen.Value * 2.55), (byte)(Options.ThemeBlue.Value * 2.55), byte.MaxValue);
+        FiveQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 1.25 * 2.55), (byte)(Options.ThemeGreen.Value * 1.25 * 2.55), (byte)(Options.ThemeBlue.Value * 1.25 * 2.55), byte.MaxValue);
+        ThreeQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 0.75 * 2.55), (byte)(Options.ThemeGreen.Value * 0.75 * 2.55), (byte)(Options.ThemeBlue.Value * 0.75 * 2.55), byte.MaxValue);
+        HalfModColor = new Color32((byte)(Options.ThemeRed.Value * 0.5 * 2.55), (byte)(Options.ThemeGreen.Value * 0.5 * 2.55), (byte)(Options.ThemeBlue.Value * 0.5 * 2.55), byte.MaxValue);
 
         harmony.PatchAll();
         
@@ -103,11 +103,11 @@ public class Main : BasePlugin
 
     public static void SetAllColors()
     {
-        CustomizeableModColor = new Color32((byte)Options.ThemeRed.Value, (byte)Options.ThemeGreen.Value, (byte)Options.ThemeBlue.Value, byte.MaxValue);
-        FiveQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 1.25), (byte)(Options.ThemeGreen.Value * 1.25), (byte)(Options.ThemeBlue.Value * 1.25), byte.MaxValue);
-        ThreeQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 0.75), (byte)(Options.ThemeGreen.Value * 0.75), (byte)(Options.ThemeBlue.Value * 0.75), byte.MaxValue);
-        HalfModColor = new Color32((byte)(Options.ThemeRed.Value * 0.5), (byte)(Options.ThemeGreen.Value * 0.5), (byte)(Options.ThemeBlue.Value * 0.5), byte.MaxValue);
-        
+        CustomizeableModColor = new Color32((byte)(Options.ThemeRed.Value * 2.55), (byte)(Options.ThemeGreen.Value * 2.55), (byte)(Options.ThemeBlue.Value * 2.55), byte.MaxValue);
+        FiveQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 1.25 * 2.55), (byte)(Options.ThemeGreen.Value * 1.25 * 2.55), (byte)(Options.ThemeBlue.Value * 1.25 * 2.55), byte.MaxValue);
+        ThreeQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 0.75 * 2.55), (byte)(Options.ThemeGreen.Value * 0.75 * 2.55), (byte)(Options.ThemeBlue.Value * 0.75 * 2.55), byte.MaxValue);
+        HalfModColor = new Color32((byte)(Options.ThemeRed.Value * 0.5 * 2.55), (byte)(Options.ThemeGreen.Value * 0.5 * 2.55), (byte)(Options.ThemeBlue.Value * 0.5 * 2.55), byte.MaxValue);
+
         GameSettingMenuPatch.VanillaSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor; 
         GameSettingMenuPatch.VanillaSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
         GameSettingMenuPatch.VanillaSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
