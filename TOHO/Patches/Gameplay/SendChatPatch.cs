@@ -303,7 +303,7 @@ public static class ChatCommands
                 {
                     if (args.Length > 1 && args[1].ToLower() == role.Key.ToLower())
                     {
-                        sender.SendChatMessage(role.Value.LongDescription, role.Key);
+                        sender.SendChatMessage(role.Value.LongDescription, $"<color={role.Value.RoleColor}>{role.Value.RoleName}</color>");
                         isDesc = true;
                         break;
                     }
