@@ -172,7 +172,7 @@ public static class OptionManager
                 GameSettingMenu.Instance.RoleSettingsTab.ButtonClickMask
             );
 
-            option.OnValueChanged = new Action<object>((object1) => NumberOptionPatch.Postfix(number));
+            option.OnValueChanged = new Action<float>((object1) => NumberOptionPatch.Postfix(number));
         }
     }
     public static void SetupStringOption(this StringOptionItem option, float y)

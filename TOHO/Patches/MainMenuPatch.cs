@@ -49,8 +49,8 @@ public class MainMenuManagerStartPatch
     public static void SetButtonColor(PassiveButton playButton)
     {
         if (playButton == null) return;
-        playButton.inactiveSprites.GetComponent<SpriteRenderer>().color = new Color32(180, 126, 222, byte.MaxValue);
-        playButton.activeSprites.GetComponent<SpriteRenderer>().color = new Color32(180, 126, 222, byte.MaxValue);
+        playButton.inactiveSprites.GetComponent<SpriteRenderer>().color = Main.FiveQuarterModColor;
+        playButton.activeSprites.GetComponent<SpriteRenderer>().color = Main.FiveQuarterModColor;
         playButton.activeTextColor = Color.white;
         playButton.inactiveTextColor = Color.white;
         playButton.selectedTextColor = Color.white;
@@ -119,7 +119,7 @@ public static class MainMenuManagerPatch
         leftPanel.GetComponentsInChildren<SpriteRenderer>(true).Where(r => r.name == "Shine").ToList().ForEach(r => r.enabled = false);
         leftPanel.gameObject.FindChild<SpriteRenderer>("Divider").enabled = false;
         leftPanel.gameObject.GetComponent<SpriteRenderer>().enabled = false;
-        rightPanel.gameObject.GetComponent<SpriteRenderer>().color = new Color(0.6f, 0, 1, 1);
+        rightPanel.gameObject.GetComponent<SpriteRenderer>().color = Main.CustomizeableModColor;
         
         var howToPlayButton = __instance.howToPlayButton;
         var freeplayButton = howToPlayButton.transform.parent.Find("FreePlayButton");
@@ -129,7 +129,7 @@ public static class MainMenuManagerPatch
         howToPlayButton.transform.SetLocalX(0);
 
         var barSprite = GameObject.Find("BarSprite").GetComponent<SpriteRenderer>();
-        barSprite.color = new Color(0.6f, 0, 1, 1);
+        barSprite.color = Main.CustomizeableModColor;
         var friendsButton = GameObject.Find("FriendsButton").GetComponent<PassiveButton>();
         MainMenuManagerStartPatch.SetButtonColor(friendsButton);
     }

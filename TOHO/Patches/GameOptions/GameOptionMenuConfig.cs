@@ -1,11 +1,15 @@
+using System;
 using System.Collections.Generic;
 
 namespace TOHO;
 
 public static class Options
 {
+    public static NumberOptionItem ThemeRed;
+    public static NumberOptionItem ThemeGreen;
+    public static NumberOptionItem ThemeBlue;
     public static StringOptionItem CurrentGameMode;
-    
+
     public static BooleanOptionItem EjectionImpostors;
     public static BooleanOptionItem EjectionNeutralKillers;
     public static BooleanOptionItem EjectionCoven;
@@ -49,6 +53,13 @@ public static class Options
     public static void InitModSettings()
     {
         /***** Game Mode *****/
+        ThemeRed = new NumberOptionItem("GM.ThemeRed", "Theme Color (Red)", OptionTabs.GameMode, 125f, 0f, 255f, 5f, onValueChanged: (Action<float>)((float value) => { Main.SetAllColors(); }) );
+        ThemeGreen = new NumberOptionItem("GM.ThemeGreen", "Theme Color (Green)", OptionTabs.GameMode, 0f, 0f, 255f, 5f, onValueChanged: (Action<float>)((float value) => { Main.SetAllColors(); }) );
+        ThemeBlue = new NumberOptionItem("GM.ThemeBlue", "Theme Color (Blue)", OptionTabs.GameMode, 195f, 0f, 255f, 5f, onValueChanged: (Action<float>)((float value) => { Main.SetAllColors(); }) );
+        GameSettingMenuPatch.NumberModSettings.Add(ThemeRed);
+        GameSettingMenuPatch.NumberModSettings.Add(ThemeGreen);
+        GameSettingMenuPatch.NumberModSettings.Add(ThemeBlue);
+        
         Dictionary<int, string> gamemodes = [];
         gamemodes.Add(0, "Standard");
         CurrentGameMode = new StringOptionItem("GM.CurrentGameMode", "Active Game Mode", OptionTabs.GameMode, gamemodes);

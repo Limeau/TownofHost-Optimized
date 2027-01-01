@@ -29,7 +29,7 @@ class PingTrackerUpdatePatch
             else if (ping < 100) pingcolor = "#7bc690";
             else if (ping < 200) pingcolor = "#f3920e";
             else if (ping < 400) pingcolor = "#ff146e";
-            sb = $"\r\n<size=75%><color={Main.ModColor}>TOHO</color> {Main.DisplayVersion}<color=#808080>{Main.DisplaySuffix}</color>\n<color={pingcolor}>Ping: {ping} ms</color>\r\n<color=#a54aff>Server: <color=#f34c50>{Utils.GetRegionName()}</color></size>";
+            sb = $"\r\n<size=75%><color={Utils.ColorToHex(Main.FiveQuarterModColor)}>TOHO</color> {Main.DisplayVersion}<color=#808080>{Main.DisplaySuffix}</color>\n<color={pingcolor}>Ping: {ping} ms</color>\r\n<color=#a54aff>Server: <color=#f34c50>{Utils.GetRegionName()}</color></size>";
             
             __instance.transform.position = GetPingPosition();
             __instance.text.text = sb;
@@ -57,7 +57,7 @@ class VersionShowerStartPatch
     static TextMeshPro SpecialEventText;
     private static void Postfix(VersionShower __instance)
     {
-        var credentialsText = $"<size=100%><b><color={Main.ModColor}>{Main.ModName}</color> <color=#1f74ac>{Main.DisplayVersion}</color></b>{Main.DisplaySuffix}</size>";
+        var credentialsText = $"<size=100%><b><color={Utils.ColorToHex(Main.FiveQuarterModColor)}>{Main.ModName}</color> <color=#1f74ac>{Main.DisplayVersion}</color></b>{Main.DisplaySuffix}</size>";
         var buildtype = "";
 
         Main.Logger.LogInfo($"v{Main.DisplayVersion}, {buildtype}:{ThisAssembly.Git.Branch}:({ThisAssembly.Git.Commit}), link [{ThisAssembly.Git.RepositoryUrl}], dirty: [{ThisAssembly.Git.IsDirty}]");
@@ -85,7 +85,7 @@ class VersionShowerStartPatch
         if (Main.IsInitialRelease)
         {
             SpecialEventText.text = $"Happy Birthday to {Main.ModName}!";
-            if (ColorUtility.TryParseHtmlString(Main.ModColor, out var col))
+            if (ColorUtility.TryParseHtmlString(Utils.ColorToHex(Main.FiveQuarterModColor), out var col))
             {
                 SpecialEventText.color = col;
             }

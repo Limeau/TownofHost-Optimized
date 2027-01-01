@@ -14,9 +14,9 @@ public static class GameStartManagerPatch
     {
         GameStartManagerUpdatePatch.autoStartActive = false;
         timer = 600f;
-        __instance.LobbyInfoPane.InfoPaneBackground.color = new Color32(126, 0, 194, byte.MaxValue);
-        __instance.StartButton.inactiveSprites.GetComponent<SpriteRenderer>().color = new Color32(63, 0, 97, byte.MaxValue);
-        __instance.StartButton.activeSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
+        __instance.LobbyInfoPane.InfoPaneBackground.color = Main.CustomizeableModColor;
+        __instance.StartButton.inactiveSprites.GetComponent<SpriteRenderer>().color = Main.HalfModColor;
+        __instance.StartButton.activeSprites.GetComponent<SpriteRenderer>().color = Main.ThreeQuarterModColor;
         __instance.StartButton.activeTextColor = Color.white;
         __instance.StartButton.inactiveTextColor = Color.white;
         __instance.GetComponentsInChildren<SpriteRenderer>(true).Where(r => r.name == "Shine").ToList().ForEach(r => r.enabled = false);

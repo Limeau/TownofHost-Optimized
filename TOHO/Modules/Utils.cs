@@ -1147,7 +1147,7 @@ public static class Utils
         else sendTo.RpcSendChatMessage(text, title);
     }
     
-    private static string ColorToHex(Color color)
+    public static string ColorToHex(Color color)
     {
         Color32 color32 = (Color32)color;
         return $"#{color32.r:X2}{color32.g:X2}{color32.b:X2}{color32.a:X2}";

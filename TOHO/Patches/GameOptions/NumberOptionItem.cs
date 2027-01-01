@@ -16,7 +16,7 @@ public class NumberOptionItem
     
     public GameObject obj;
     public NumberOption Number;
-    public Action<object> OnValueChanged;
+    public Action<float> OnValueChanged;
 
     public float Value;
     public float DefaultValue;
@@ -26,7 +26,7 @@ public class NumberOptionItem
     
     public NumberOptionSuffixes OptionSuffix;
     
-    public NumberOptionItem(string id, string name, OptionTabs tab, float defaultValue, float minValue, float maxValue, float step, Action<object> onValueChanged = null, NumberOptionSuffixes suffix = NumberOptionSuffixes.Flat)
+    public NumberOptionItem(string id, string name, OptionTabs tab, float defaultValue, float minValue, float maxValue, float step, Action<float> onValueChanged = null, NumberOptionSuffixes suffix = NumberOptionSuffixes.Flat)
     {
         Id = id;
         OptionName = name;

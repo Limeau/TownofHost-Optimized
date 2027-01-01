@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using AmongUs.GameOptions;
 using AmongUs.InnerNet.GameDataMessages;
 using BepInEx;
@@ -30,6 +31,11 @@ public class Main : BasePlugin
     public static Dictionary<byte, string> PlayerNames = [];
     public static Dictionary<byte, byte> RealKillers = [];
 
+    public static Color32 CustomizeableModColor;
+    public static Color32 FiveQuarterModColor;
+    public static Color32 ThreeQuarterModColor;
+    public static Color32 HalfModColor;
+    
     public static CustomRoles GM;
     
     public static List<UnityAction> MessagesToSend = [];
@@ -67,6 +73,11 @@ public class Main : BasePlugin
         ListManager.Load();
         SetupCustomRoles();
         Options.InitModSettings();
+        
+        CustomizeableModColor = new Color32((byte)Options.ThemeRed.Value, (byte)Options.ThemeGreen.Value, (byte)Options.ThemeBlue.Value, byte.MaxValue);
+        FiveQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 1.25), (byte)(Options.ThemeGreen.Value * 1.25), (byte)(Options.ThemeBlue.Value * 1.25), byte.MaxValue);
+        ThreeQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 0.75), (byte)(Options.ThemeGreen.Value * 0.75), (byte)(Options.ThemeBlue.Value * 0.75), byte.MaxValue);
+        HalfModColor = new Color32((byte)(Options.ThemeRed.Value * 0.5), (byte)(Options.ThemeGreen.Value * 0.5), (byte)(Options.ThemeBlue.Value * 0.5), byte.MaxValue);
 
         harmony.PatchAll();
         
@@ -90,6 +101,44 @@ public class Main : BasePlugin
         }
     }
 
+    public static void SetAllColors()
+    {
+        CustomizeableModColor = new Color32((byte)Options.ThemeRed.Value, (byte)Options.ThemeGreen.Value, (byte)Options.ThemeBlue.Value, byte.MaxValue);
+        FiveQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 1.25), (byte)(Options.ThemeGreen.Value * 1.25), (byte)(Options.ThemeBlue.Value * 1.25), byte.MaxValue);
+        ThreeQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 0.75), (byte)(Options.ThemeGreen.Value * 0.75), (byte)(Options.ThemeBlue.Value * 0.75), byte.MaxValue);
+        HalfModColor = new Color32((byte)(Options.ThemeRed.Value * 0.5), (byte)(Options.ThemeGreen.Value * 0.5), (byte)(Options.ThemeBlue.Value * 0.5), byte.MaxValue);
+        
+        GameSettingMenuPatch.VanillaSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor; 
+        GameSettingMenuPatch.VanillaSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
+        GameSettingMenuPatch.VanillaSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
+        GameSettingMenuPatch.ModSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
+        GameSettingMenuPatch.ModSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
+        GameSettingMenuPatch.ModSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
+        GameSettingMenuPatch.RoleSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
+        GameSettingMenuPatch.RoleSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
+        GameSettingMenuPatch.RoleSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
+        GameSettingMenuPatch.ExtensionButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
+        GameSettingMenuPatch.ExtensionButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
+        GameSettingMenuPatch.ExtensionButton.selectedSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
+        
+        GameStartManager.Instance.LobbyInfoPane.InfoPaneBackground.color = CustomizeableModColor;
+        GameStartManager.Instance.StartButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
+        GameStartManager.Instance.StartButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
+        
+        HudManager.Instance.Chat.chatButton.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "Background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
+        HudManager.Instance.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "Background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
+        HudManager.Instance.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "Background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
+        FriendsListManager.Instance.FriendsListButton.Button.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
+
+        
+        var ht = "";
+        if (PlayerControl.LocalPlayer.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+        ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
+        if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", FiveQuarterModColor, new Color32(255, 255, 255, byte.MaxValue))}</size> - {Utils.GradientColorText(Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId], PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}";
+
+        PlayerControl.LocalPlayer.RpcSetName(ht);
+    }
+    
     public static void SetupCustomRoles()
     {
         new CustomRoles("Innersloth.Crewmate", "Crewmate", "Find and eject the Impostors", "The Crewmate wins at the end of the game if all of the Impostors, Neutral Killers, and Coven are no longer living.", "#00ffff", RoleTypes.Crewmate, RoleCategories.CrewmateVanilla)
