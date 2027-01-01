@@ -4,6 +4,8 @@ namespace TOHO;
 
 public static class Options
 {
+    public static StringOptionItem CurrentGameMode;
+    
     public static BooleanOptionItem EjectionImpostors;
     public static BooleanOptionItem EjectionNeutralKillers;
     public static BooleanOptionItem EjectionCoven;
@@ -46,6 +48,12 @@ public static class Options
 
     public static void InitModSettings()
     {
+        /***** Game Mode *****/
+        Dictionary<int, string> gamemodes = [];
+        gamemodes.Add(0, "Standard");
+        CurrentGameMode = new StringOptionItem("GM.CurrentGameMode", "Active Game Mode", OptionTabs.GameMode, gamemodes);
+        GameSettingMenuPatch.StringModSettings.Add(CurrentGameMode);
+        
         /***** Ejection Settings Tab *****/
         EjectionImpostors = new BooleanOptionItem("Ejection.Impostors", "Show Impostors remaining on ejection", OptionTabs.ModSettingsEjection, true);
         EjectionNeutralKillers = new BooleanOptionItem("Ejection.NeutralKillers", "Show Neutral Killers remaining on ejection", OptionTabs.ModSettingsEjection, true);

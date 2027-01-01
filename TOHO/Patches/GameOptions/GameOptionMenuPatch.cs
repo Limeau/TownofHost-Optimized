@@ -39,9 +39,13 @@ public static class GameSettingMenuPatch
     
     private static bool ModSettingsInitialized;
     private static bool RoleSettingsInitialized;
-    
+
     [HarmonyPatch(nameof(GameSettingMenu.Start)), HarmonyPostfix]
     public static void StartPostfix(GameSettingMenu __instance)
+    {
+        StartStandardOptions(__instance);
+    }
+    public static void StartStandardOptions(GameSettingMenu __instance)
     {
         ModSettingsInitialized = false;
         RoleSettingsInitialized = false;
@@ -517,6 +521,24 @@ public static class GameSettingMenuPatch
     {
         var y = 1.9f;
         
+        OptionManager.SetupHeader(y, "Game Mode Selection", ModSettingObjects, ModSettingsTab, Color.green);
+        foreach (var option in BoolModSettings.Where(x => x.OptionTab == OptionTabs.GameMode))
+        {
+            y -= 0.6f;
+            option.SetupBooleanOption(y: y);
+        }        
+        foreach (var option in NumberModSettings.Where(x => x.OptionTab == OptionTabs.GameMode))
+        {
+            y -= 0.6f;
+            option.SetupNumberOption(y: y);
+        }
+        foreach (var option in StringModSettings.Where(x => x.OptionTab == OptionTabs.GameMode))
+        {
+            y -= 0.6f;
+            option.SetupStringOption(y: y);
+        }
+
+        y -= 0.6f;
         OptionManager.SetupHeader(y, "Ejection Settings", ModSettingObjects, ModSettingsTab, Color.green);
 
         foreach (var option in BoolModSettings.Where(x => x.OptionTab == OptionTabs.ModSettingsEjection))
@@ -847,6 +869,7 @@ public static class GameSettingMenuPatch
 }
 public enum OptionTabs
 {
+    GameMode,
     ModSettingsEjection,
     ModSettingsGame,
     ModSettingsLobby,
