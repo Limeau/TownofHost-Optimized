@@ -43,7 +43,7 @@ public class Main : BasePlugin
     public static string ModColor = "#b47ede";
     public static string ModName = "Town of Host Optimized";
     public static string DisplayVersion = "v4.0.0";
-    public static string DisplaySuffix = " Beta 8";
+    public static string DisplaySuffix = " Beta 9";
 
     public static List<string> DeveloperList = ["tighttune#4221"];
     public static List<BooleanOptionItem> AllBooleanOptionItems;
