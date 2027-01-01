@@ -22,7 +22,7 @@ internal class RPCHandlerPatch
         {
             MessageReader subReader = MessageReader.Get(reader);
             var text = subReader.ReadString();
-            Main.Logger.LogInfo($"{Main.PlayerNames[__instance.PlayerId]}:{text}");
+            Main.Logger.LogInfo($"{Main.PlayerNames[__instance.PlayerId] ?? __instance.PlayerId.ToString()}:{text}");
             var canceled = ChatCommands.OnReceiveChat(__instance, text);
             if (!canceled)
             {
