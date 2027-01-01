@@ -98,14 +98,12 @@ public static class ImpostorKilling
             }
         }), isTarget: true, allow: false);
         
-        var puppet_target = new CustomRoles("Limeau.PuppeteerTarget", "Puppeteer Target", "Target of the Puppeteer", "Target of the Puppeteer", "#ff1919", RoleTypes.Impostor, RoleCategories.NeutralIndependent, isHidden: true);
         var puppeteer = new CustomRoles("Limeau.Puppeteer", "Puppeteer", "Use other players to your advantage!", "The Puppeteer can use the kill button to force a player to murder someone else. If the player does not murder someone in time, they will die.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
         puppeteer.SetupScreenshot();
         puppeteer.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
             killer.ResetKillCooldown();
             PuppetTargetRole = Main.CustomRoles[target.PlayerId];
-            Main.CustomRoles[target.PlayerId] = puppet_target;
             target.RpcSetNameLocal("Kill someone in 5 seconds to survive");
             target.RpcSetRoleBasis(RoleTypes.Impostor);
             PuppetTargetKcd = CustomGameOptionsManager.PlayerOptions[target].GetFloat(FloatOptionNames.KillCooldown);
@@ -113,24 +111,23 @@ public static class ImpostorKilling
 
             _ = new LateTask(() =>
             {
-                if (target.GetCustomRole() == puppet_target)
-                {
-                    Main.CustomRoles[target.PlayerId] = PuppetTargetRole;
-                    target.RpcSetRoleBasis(PuppetTargetRole.Basis);
-                    target.SetNameWithRole();
-                    target.SetKillCooldown(PuppetTargetKcd);
-                    Main.RealKillers[target.PlayerId] = killer.PlayerId;
-                    target.MurderPlayer(target);
-                }
+                if (PuppetTargetRole == null) return;
+                target.RpcSetRoleBasis(PuppetTargetRole.Basis);
+                target.SetKillCooldown(PuppetTargetKcd);
+                Main.RealKillers[target.PlayerId] = killer.PlayerId;
+                target.MurderPlayer(target);
+                
+                PuppetTargetRole = null;
             }, 5f, "Puppet End");
         }), isKiller: true, allow: false);
-        puppet_target.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        puppeteer.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
         {
-            Main.CustomRoles[killer.PlayerId] = PuppetTargetRole;
+            if (killer.GetCustomRole() != PuppetTargetRole) return;
             killer.RpcSetRoleBasis(PuppetTargetRole.Basis);
-            killer.SetNameWithRole();
             killer.SetKillCooldown(PuppetTargetKcd);
-        }), isKiller: true);
+            
+            PuppetTargetRole = null;
+        }));
         
         var sun = new CustomRoles("Limeau.Sun", "Sun", "Random players die as long as you survive!", "When the Sun is alive, after each meeting, a random player (that is not an Impostor) will die.", "#ff1919", RoleTypes.Impostor, RoleCategories.ImpostorKilling);
         sun.AddOnAfterMeeting((UnityAction<PlayerControl>)((PlayerControl theSun) =>
