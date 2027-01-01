@@ -103,44 +103,82 @@ public class Main : BasePlugin
 
     public static void SetAllColors()
     {
-        CustomizeableModColor = new Color32((byte)(Options.ThemeRed.Value * 2.55), (byte)(Options.ThemeGreen.Value * 2.55), (byte)(Options.ThemeBlue.Value * 2.55), byte.MaxValue);
-        FiveQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 1.25 * 2.55), (byte)(Options.ThemeGreen.Value * 1.25 * 2.55), (byte)(Options.ThemeBlue.Value * 1.25 * 2.55), byte.MaxValue);
-        ThreeQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 0.75 * 2.55), (byte)(Options.ThemeGreen.Value * 0.75 * 2.55), (byte)(Options.ThemeBlue.Value * 0.75 * 2.55), byte.MaxValue);
-        HalfModColor = new Color32((byte)(Options.ThemeRed.Value * 0.5 * 2.55), (byte)(Options.ThemeGreen.Value * 0.5 * 2.55), (byte)(Options.ThemeBlue.Value * 0.5 * 2.55), byte.MaxValue);
-
-        GameSettingMenuPatch.VanillaSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor; 
-        GameSettingMenuPatch.VanillaSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
-        GameSettingMenuPatch.VanillaSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
-        GameSettingMenuPatch.ModSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
-        GameSettingMenuPatch.ModSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
-        GameSettingMenuPatch.ModSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
-        GameSettingMenuPatch.RoleSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
-        GameSettingMenuPatch.RoleSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
-        GameSettingMenuPatch.RoleSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
-        GameSettingMenuPatch.ExtensionButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
-        GameSettingMenuPatch.ExtensionButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
-        GameSettingMenuPatch.ExtensionButton.selectedSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
-        
-        GameStartManager.Instance.LobbyInfoPane.InfoPaneBackground.color = CustomizeableModColor;
-        GameStartManager.Instance.StartButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
-        GameStartManager.Instance.StartButton.activeSprites.GetComponent<SpriteRenderer>().color = ThreeQuarterModColor;
-        
-        HudManager.Instance.Chat.chatButton.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "Background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
-        HudManager.Instance.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "Background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
-        HudManager.Instance.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "Background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
-        FriendsListManager.Instance.FriendsListButton.Button.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
-
-        foreach (var header in GameSettingMenuPatch.Headers)
+        try
         {
-            header.Background.color = header.Divider.color = CustomizeableModColor;
-        }
-        
-        var ht = "";
-        if (PlayerControl.LocalPlayer.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
-        ht += $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
-        if (Options.GradientTagsOpt.Value) ht = $"<size=75%>{Utils.GradientText("TOHO Host", FiveQuarterModColor, new Color32(255, 255, 255, byte.MaxValue))}</size> - {Utils.GradientColorText(Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId], PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}";
+            CustomizeableModColor = new Color32((byte)(Options.ThemeRed.Value * 2.55),
+                (byte)(Options.ThemeGreen.Value * 2.55), (byte)(Options.ThemeBlue.Value * 2.55), byte.MaxValue);
+            FiveQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 1.25 * 2.55),
+                (byte)(Options.ThemeGreen.Value * 1.25 * 2.55), (byte)(Options.ThemeBlue.Value * 1.25 * 2.55),
+                byte.MaxValue);
+            ThreeQuarterModColor = new Color32((byte)(Options.ThemeRed.Value * 0.75 * 2.55),
+                (byte)(Options.ThemeGreen.Value * 0.75 * 2.55), (byte)(Options.ThemeBlue.Value * 0.75 * 2.55),
+                byte.MaxValue);
+            HalfModColor = new Color32((byte)(Options.ThemeRed.Value * 0.5 * 2.55),
+                (byte)(Options.ThemeGreen.Value * 0.5 * 2.55), (byte)(Options.ThemeBlue.Value * 0.5 * 2.55),
+                byte.MaxValue);
 
-        PlayerControl.LocalPlayer.RpcSetName(ht);
+            GameSettingMenuPatch.VanillaSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color =
+                HalfModColor;
+            GameSettingMenuPatch.VanillaSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color =
+                ThreeQuarterModColor;
+            GameSettingMenuPatch.VanillaSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color =
+                ThreeQuarterModColor;
+            GameSettingMenuPatch.ModSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
+            GameSettingMenuPatch.ModSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color =
+                ThreeQuarterModColor;
+            GameSettingMenuPatch.ModSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color =
+                ThreeQuarterModColor;
+            GameSettingMenuPatch.RoleSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
+            GameSettingMenuPatch.RoleSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color =
+                ThreeQuarterModColor;
+            GameSettingMenuPatch.RoleSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color =
+                ThreeQuarterModColor;
+            GameSettingMenuPatch.ExtensionButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
+            GameSettingMenuPatch.ExtensionButton.activeSprites.GetComponent<SpriteRenderer>().color =
+                ThreeQuarterModColor;
+            GameSettingMenuPatch.ExtensionButton.selectedSprites.GetComponent<SpriteRenderer>().color =
+                ThreeQuarterModColor;
+
+            GameStartManager.Instance.LobbyInfoPane.InfoPaneBackground.color = CustomizeableModColor;
+            GameStartManager.Instance.StartButton.inactiveSprites.GetComponent<SpriteRenderer>().color = HalfModColor;
+            GameStartManager.Instance.StartButton.activeSprites.GetComponent<SpriteRenderer>().color =
+                ThreeQuarterModColor;
+
+            HudManager.Instance.Chat.chatButton.GetComponentsInChildren<SpriteRenderer>()
+                .Where(r => r.name == "Background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
+            HudManager.Instance.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "Background").ToList()
+                .ForEach(r => r.color = Main.CustomizeableModColor);
+            HudManager.Instance.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "Background").ToList()
+                .ForEach(r => r.color = Main.CustomizeableModColor);
+            FriendsListManager.Instance.FriendsListButton.Button.GetComponentsInChildren<SpriteRenderer>()
+                .Where(r => r.name == "background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
+
+            foreach (var header in GameSettingMenuPatch.Headers)
+            {
+                header.Background.color = header.Divider.color = CustomizeableModColor;
+            }
+
+            foreach (var button in MainMenuManagerStartPatch.ButtonsToColor)
+            {
+                try
+                {
+                    MainMenuManagerStartPatch.SetButtonColor(button);
+                }
+                catch {}
+            }
+
+            var ht = "";
+            if (PlayerControl.LocalPlayer.IsPlayerDeveloper())
+                ht += "<size=75%><color=#ff0000>Developer</color></size> - ";
+            ht +=
+                $"<size=75%><color=#b47ede>TOHO</color> Host</size> - <color={Utils.ColorText(PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}>{Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId]}</color>";
+            if (Options.GradientTagsOpt.Value)
+                ht =
+                    $"<size=75%>{Utils.GradientText("TOHO Host", FiveQuarterModColor, new Color32(255, 255, 255, byte.MaxValue))}</size> - {Utils.GradientColorText(Main.PlayerNames[PlayerControl.LocalPlayer.PlayerId], PlayerControl.LocalPlayer.CurrentOutfit.ColorId)}";
+
+            PlayerControl.LocalPlayer.RpcSetName(ht);
+        }
+        catch {}
     }
     
     public static void SetupCustomRoles()

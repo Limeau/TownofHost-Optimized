@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 using AmongUs.GameOptions;
 using HarmonyLib;
@@ -46,9 +47,12 @@ public class MainMenuManagerStartPatch
         SetButtonColor(__instance.howToPlayButton);
     }
 
+    public static List<PassiveButton> ButtonsToColor = [];
+
     public static void SetButtonColor(PassiveButton playButton)
     {
         if (playButton == null) return;
+        if (!ButtonsToColor.Contains(playButton)) ButtonsToColor.Add(playButton);
         playButton.inactiveSprites.GetComponent<SpriteRenderer>().color = Main.FiveQuarterModColor;
         playButton.activeSprites.GetComponent<SpriteRenderer>().color = Main.FiveQuarterModColor;
         playButton.activeTextColor = Color.white;
