@@ -19,6 +19,7 @@ public static class GameSettingMenuPatch
     public static PassiveButton ModSettingsButton;
     public static PassiveButton VanillaSettingsButton;
     public static PassiveButton RoleSettingsButton;
+    public static PassiveButton ExtensionButton;
 
     public static List<GameObject> CrewmateObjects = [];
     public static List<GameObject> ImpostorObjects = [];
@@ -93,8 +94,22 @@ public static class GameSettingMenuPatch
         __instance.GameSettingsTab.gameObject.SetActive(false);
         
         VanillaSettingsButton = Object.Instantiate(__instance.GamePresetsButton, __instance.GamePresetsButton.transform.parent);
-        ModSettingsButton = Object.Instantiate(__instance.GameSettingsButton, __instance.GameSettingsButton.transform.parent);
-        RoleSettingsButton = Object.Instantiate(__instance.RoleSettingsButton, __instance.RoleSettingsButton.transform.parent);
+        ModSettingsButton = Object.Instantiate(__instance.GamePresetsButton, __instance.GamePresetsButton.transform.parent);
+        RoleSettingsButton = Object.Instantiate(__instance.GamePresetsButton, __instance.GamePresetsButton.transform.parent);
+        ExtensionButton = Object.Instantiate(__instance.GamePresetsButton, __instance.GamePresetsButton.transform.parent);
+        
+        Vector3 scale = VanillaSettingsButton.transform.localScale;
+        VanillaSettingsButton.transform.localScale = new Vector3(scale.x, scale.y * 0.75f, scale.z);
+        VanillaSettingsButton.transform.localPosition -= new Vector3(0f, (1 * 0.5f) - 0.5f, 0f);
+        
+        ModSettingsButton.transform.localScale = new Vector3(scale.x, scale.y * 0.75f, scale.z);
+        ModSettingsButton.transform.localPosition -= new Vector3(0f, (2 * 0.5f) - 0.5f, 0f);
+        
+        RoleSettingsButton.transform.localScale = new Vector3(scale.x, scale.y * 0.75f, scale.z);
+        RoleSettingsButton.transform.localPosition -= new Vector3(0f, (3 * 0.5f) - 0.5f, 0f);
+        
+        ExtensionButton.transform.localScale = new Vector3(scale.x, scale.y * 0.75f, scale.z);
+        ExtensionButton.transform.localPosition -= new Vector3(0f, (4 * 0.5f) - 0.5f, 0f);
                 
         VanillaSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = new Color32(63, 0, 97, byte.MaxValue); 
         VanillaSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
@@ -105,26 +120,35 @@ public static class GameSettingMenuPatch
         RoleSettingsButton.inactiveSprites.GetComponent<SpriteRenderer>().color = new Color32(63, 0, 97, byte.MaxValue);
         RoleSettingsButton.activeSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
         RoleSettingsButton.selectedSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
+        ExtensionButton.inactiveSprites.GetComponent<SpriteRenderer>().color = new Color32(63, 0, 97, byte.MaxValue);
+        ExtensionButton.activeSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
+        ExtensionButton.selectedSprites.GetComponent<SpriteRenderer>().color = new Color32(94, 0, 146, byte.MaxValue);
         VanillaSettingsButton.activeTextColor = Color.white;
         VanillaSettingsButton.inactiveTextColor = Color.white;
         ModSettingsButton.activeTextColor = Color.white;
         ModSettingsButton.inactiveTextColor = Color.white;
         RoleSettingsButton.activeTextColor = Color.white;
         RoleSettingsButton.inactiveTextColor = Color.white;
+        ExtensionButton.activeTextColor = Color.white;
+        ExtensionButton.inactiveTextColor = Color.white;
         
         ModSettingsButton.GetComponentInChildren<TextMeshPro>().DestroyTranslator();
         VanillaSettingsButton.GetComponentInChildren<TextMeshPro>().DestroyTranslator();
         RoleSettingsButton.GetComponentInChildren<TextMeshPro>().DestroyTranslator();
+        ExtensionButton.GetComponentInChildren<TextMeshPro>().DestroyTranslator();
         ModSettingsButton.GetComponentInChildren<TextMeshPro>().text = "Mod Settings";
         VanillaSettingsButton.GetComponentInChildren<TextMeshPro>().text = "Vanilla Settings";
         RoleSettingsButton.GetComponentInChildren<TextMeshPro>().text = "Role Settings";
+        ExtensionButton.GetComponentInChildren<TextMeshPro>().text = "Extensions";
         ModSettingsButton.gameObject.SetActive(true);
         VanillaSettingsButton.gameObject.SetActive(true);
         RoleSettingsButton.gameObject.SetActive(true);
-        
+        ExtensionButton.gameObject.SetActive(true);
+            
         __instance.ControllerSelectable.Add(VanillaSettingsButton);
         __instance.ControllerSelectable.Add(ModSettingsButton);
         __instance.ControllerSelectable.Add(RoleSettingsButton);
+        __instance.ControllerSelectable.Add(ExtensionButton);
         
         ModSettingsTab = Object.Instantiate(__instance.GameSettingsTab, __instance.GameSettingsTab.transform.parent);
         VanillaSettingsTab = Object.Instantiate(__instance.GameSettingsTab, __instance.GameSettingsTab.transform.parent);
@@ -133,6 +157,7 @@ public static class GameSettingMenuPatch
         ModSettingsButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => ChangeCustomTab(ModSettingsTab, ModSettingsButton)));
         VanillaSettingsButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => ChangeCustomTab(VanillaSettingsTab, VanillaSettingsButton)));
         RoleSettingsButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => ChangeCustomTab(RoleSettingsTab, RoleSettingsButton)));
+        ExtensionButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => {Application.OpenURL("https://limeau.github.io/extensions.html");}));
         
         ChangeCustomTab(VanillaSettingsTab, VanillaSettingsButton);
     }
@@ -273,7 +298,7 @@ public static class GameSettingMenuPatch
         NeutralButton.Button.SelectButton(false);
         CovenButton.Button.SelectButton(false);
         ModifierButton.Button.SelectButton(false);
-
+        
         var y = 0.9f;
         
         foreach (var obj in CrewmateObjects)
