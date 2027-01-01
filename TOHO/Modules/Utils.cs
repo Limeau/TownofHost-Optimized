@@ -193,6 +193,23 @@ public static class Utils
         sender.RpcSetName(target, name, seer);
         sender.SendMessage();
     }
+
+    public static string GetTeamColor(this Custom_Team team)
+    {
+        switch (team)
+        {
+            case Custom_Team.Impostor:
+                return "#ff1919";
+            case Custom_Team.Crewmate:
+                return "#00ffff";
+            case Custom_Team.Neutral:
+                return ColorToHex(Color.gray);
+            case Custom_Team.Coven:
+                return "#9933ff";
+            default:
+                return "#ffffff";
+        }
+    }
     
     public static void RpcResetAbilityCooldown(this PlayerControl player)
     {

@@ -17,11 +17,11 @@ class ExileControllerWrapUpPatch
             switch (Options.ConfirmEjectionsMode.Value)
             {
                 case 0:
-                    name += $"{Main.PlayerNames[player.PlayerId]} was a {player.GetCustomRoleTeam()}";
+                    name += $"{Main.PlayerNames[player.PlayerId]} was a <color={player.GetCustomRoleTeam().GetTeamColor()}>{player.GetCustomRoleTeam()}</color>";
                     break;
             
                 case 1:
-                    name += $"{Main.PlayerNames[player.PlayerId]} was the {player.GetCustomRole().RoleName} ({player.GetCustomRoleTeam()})";
+                    name += $"{Main.PlayerNames[player.PlayerId]} was the <color={player.GetCustomRole().RoleColor}>{player.GetCustomRole().RoleName}</color> (<color={player.GetCustomRoleTeam().GetTeamColor()}>{player.GetCustomRoleTeam()}</color>)";
                     break;
             
                 case 2:
@@ -29,9 +29,9 @@ class ExileControllerWrapUpPatch
                     break;
             
             }
-            name += Options.EjectionImpostors.Value ? $"\n{Utils.GetImpostorCount()} Impostors remain." : "";
-            name += Options.EjectionNeutralKillers.Value ? $"\n{Utils.GetNKcount()} Neutral Killers remain." : "";
-            name += Options.EjectionCoven.Value ? $"\n{Utils.GetCovenCount()} Coven remain." : "";
+            name += Options.EjectionImpostors.Value && Utils.GetImpostorCount() > 0 ? $"\n{Utils.GetImpostorCount()} <color={Custom_Team.Impostor.GetTeamColor()}>Impostors</color> remain." : "";
+            name += Options.EjectionNeutralKillers.Value && Utils.GetNKcount() > 0 ? $"\n{Utils.GetNKcount()} <color={Custom_Team.Neutral.GetTeamColor()}>Neutral Killers</color> remain." : "";
+            name += Options.EjectionCoven.Value && Utils.GetCovenCount() > 0 ? $"\n{Utils.GetCovenCount()} <color={Custom_Team.Coven.GetTeamColor()}>Coven</color> remain." : "";
 
             name += "<size=0%>";
 
