@@ -130,6 +130,10 @@ public class Main : BasePlugin
         HudManager.Instance.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "Background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
         FriendsListManager.Instance.FriendsListButton.Button.GetComponentsInChildren<SpriteRenderer>().Where(r => r.name == "background").ToList().ForEach(r => r.color = Main.CustomizeableModColor);
 
+        foreach (var header in GameSettingMenuPatch.Headers)
+        {
+            header.Background.color = header.Divider.color = CustomizeableModColor;
+        }
         
         var ht = "";
         if (PlayerControl.LocalPlayer.IsPlayerDeveloper()) ht += "<size=75%><color=#ff0000>Developer</color></size> - ";

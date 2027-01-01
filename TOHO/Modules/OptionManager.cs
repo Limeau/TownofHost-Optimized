@@ -232,7 +232,7 @@ public static class OptionManager
         }
     }
 
-    public static void SetupHeader(float y, string title, List<GameObject> list, GameOptionsMenu tab, Color color)
+    public static CategoryHeaderMasked SetupHeader(float y, string title, List<GameObject> list, GameOptionsMenu tab, Color color)
     {
         CategoryHeaderMasked header = Object.Instantiate(tab.categoryHeaderOrigin, Vector3.zero, Quaternion.identity, tab.settingsContainer);
         header.SetHeader(StringNames.RolesCategory, 20);
@@ -245,6 +245,7 @@ public static class OptionManager
         chmText.outlineWidth = 0.17f;
         header.gameObject.SetActive(false);
         list.Add(header.gameObject);
+        return header;
     }
     private static void SetupHelpIcon(RoleOptionItem option)
     {

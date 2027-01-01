@@ -53,9 +53,9 @@ public static class Options
     public static void InitModSettings()
     {
         /***** Game Mode *****/
-        ThemeRed = new NumberOptionItem("GM.ThemeRed", "Theme Color (Red)", OptionTabs.GameMode, 125f, 0f, 255f, 5f, onValueChanged: (Action<float>)((float value) => { Main.SetAllColors(); }) );
-        ThemeGreen = new NumberOptionItem("GM.ThemeGreen", "Theme Color (Green)", OptionTabs.GameMode, 0f, 0f, 255f, 5f, onValueChanged: (Action<float>)((float value) => { Main.SetAllColors(); }) );
-        ThemeBlue = new NumberOptionItem("GM.ThemeBlue", "Theme Color (Blue)", OptionTabs.GameMode, 195f, 0f, 255f, 5f, onValueChanged: (Action<float>)((float value) => { Main.SetAllColors(); }) );
+        ThemeRed = new NumberOptionItem("GM.ThemeRed", "Theme Color (Red)", OptionTabs.ModTheme, 125f, 0f, 255f, 5f, onValueChanged: (Action<float>)((float value) => { Main.SetAllColors(); }) );
+        ThemeGreen = new NumberOptionItem("GM.ThemeGreen", "Theme Color (Green)", OptionTabs.ModTheme, 0f, 0f, 255f, 5f, onValueChanged: (Action<float>)((float value) => { Main.SetAllColors(); }) );
+        ThemeBlue = new NumberOptionItem("GM.ThemeBlue", "Theme Color (Blue)", OptionTabs.ModTheme, 195f, 0f, 255f, 5f, onValueChanged: (Action<float>)((float value) => { Main.SetAllColors(); }) );
         GameSettingMenuPatch.NumberModSettings.Add(ThemeRed);
         GameSettingMenuPatch.NumberModSettings.Add(ThemeGreen);
         GameSettingMenuPatch.NumberModSettings.Add(ThemeBlue);

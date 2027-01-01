@@ -541,12 +541,31 @@ public static class GameSettingMenuPatch
         role.StartAdvancedOptions(-1.5f);
     }
 
+    public static List<CategoryHeaderMasked> Headers = [];
 
     public static void SetupModSettingsTab()
     {
         var y = 1.9f;
         
-        OptionManager.SetupHeader(y, "Game Mode Selection", ModSettingObjects, ModSettingsTab, Color.green);
+        Headers.Add(OptionManager.SetupHeader(y, "Mod Theme", ModSettingObjects, ModSettingsTab, Main.CustomizeableModColor));
+        foreach (var option in BoolModSettings.Where(x => x.OptionTab == OptionTabs.ModTheme))
+        {
+            y -= 0.6f;
+            option.SetupBooleanOption(y: y);
+        }        
+        foreach (var option in NumberModSettings.Where(x => x.OptionTab == OptionTabs.ModTheme))
+        {
+            y -= 0.6f;
+            option.SetupNumberOption(y: y);
+        }
+        foreach (var option in StringModSettings.Where(x => x.OptionTab == OptionTabs.ModTheme))
+        {
+            y -= 0.6f;
+            option.SetupStringOption(y: y);
+        }
+        y -= 0.6f;
+
+        Headers.Add(OptionManager.SetupHeader(y, "Game Mode Selection", ModSettingObjects, ModSettingsTab, Main.CustomizeableModColor));
         foreach (var option in BoolModSettings.Where(x => x.OptionTab == OptionTabs.GameMode))
         {
             y -= 0.6f;
@@ -564,7 +583,7 @@ public static class GameSettingMenuPatch
         }
 
         y -= 0.6f;
-        OptionManager.SetupHeader(y, "Ejection Settings", ModSettingObjects, ModSettingsTab, Color.green);
+        Headers.Add(OptionManager.SetupHeader(y, "Ejection Settings", ModSettingObjects, ModSettingsTab, Main.CustomizeableModColor));
 
         foreach (var option in BoolModSettings.Where(x => x.OptionTab == OptionTabs.ModSettingsEjection))
         {
@@ -583,7 +602,7 @@ public static class GameSettingMenuPatch
         }
 
         y -= 0.6f;
-        OptionManager.SetupHeader(y, "Game Settings", ModSettingObjects, ModSettingsTab, Color.green);
+        Headers.Add(OptionManager.SetupHeader(y, "Game Settings", ModSettingObjects, ModSettingsTab, Main.CustomizeableModColor));
 
         foreach (var option in BoolModSettings.Where(x => x.OptionTab == OptionTabs.ModSettingsGame))
         {
@@ -602,7 +621,7 @@ public static class GameSettingMenuPatch
         }
         
         y -= 0.6f;
-        OptionManager.SetupHeader(y, "Lobby Settings", ModSettingObjects, ModSettingsTab, Color.green);
+        Headers.Add(OptionManager.SetupHeader(y, "Lobby Settings", ModSettingObjects, ModSettingsTab, Main.CustomizeableModColor));
 
         foreach (var option in BoolModSettings.Where(x => x.OptionTab == OptionTabs.ModSettingsLobby))
         {
@@ -894,6 +913,7 @@ public static class GameSettingMenuPatch
 }
 public enum OptionTabs
 {
+    ModTheme,
     GameMode,
     ModSettingsEjection,
     ModSettingsGame,
