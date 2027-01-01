@@ -201,7 +201,8 @@ public static class Modifiers
         FlashSpeed = new NumberOptionItem("Limeau.Flash.Speed", "Speed", OptionTabs.RoleSetting, 3f, 2f, 5f, 0.25f, suffix: NumberOptionSuffixes.Seconds);
         flash.SetupAdvancedNumberOption(FlashSpeed);
         flash.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl pc) => { pc.SetSpeed(FlashSpeed.Value); }));
-
+        flash.SetupScreenshot();
+        
         var lucky = new CustomRoles("Limeau.Lucky", "Lucky", "You have a chance to evade a kill!",
             "The Lucky has a chance to evade an attack.", "#02CF4D", RoleTypes.Crewmate, RoleCategories.Modifier);
         LuckyChance = new NumberOptionItem("Limeau.Lucky.Chance", "Chance to evade an attack", OptionTabs.RoleSetting,
