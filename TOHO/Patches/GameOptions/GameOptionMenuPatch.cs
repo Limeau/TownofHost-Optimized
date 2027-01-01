@@ -322,7 +322,8 @@ public static class GameSettingMenuPatch
         {
             obj.SetActive(false);
         }
-        
+        y += 0.6f;
+
         RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
         RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
     }
@@ -361,7 +362,8 @@ public static class GameSettingMenuPatch
         {
             obj.SetActive(false);
         }
-        
+        y += 0.6f;
+
         RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
         RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
     }
@@ -399,7 +401,8 @@ public static class GameSettingMenuPatch
         {
             obj.SetActive(false);
         }
-        
+        y += 0.6f;
+
         RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
         RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
     }
@@ -437,7 +440,8 @@ public static class GameSettingMenuPatch
         {
             obj.SetActive(false);
         }
-        
+        y += 0.6f;
+
         RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
         RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
     }
@@ -475,6 +479,7 @@ public static class GameSettingMenuPatch
             obj.SetActive(true);
             y -= 0.6f;
         }
+        y += 0.6f;
         
         RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
         RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
