@@ -1,9 +1,9 @@
 ﻿using System.Collections.Generic;
-using UnityEngine;
 using System.Linq;
 using HarmonyLib;
 using InnerNet;
 using TOHO;
+using static TOHO.Utils;
 
 
 [HarmonyPatch(typeof(MeetingHud), nameof(MeetingHud.Start))]
@@ -102,7 +102,8 @@ class CheckForEndVotingPatch
     {
         if (!__instance.playerStates.All(ps => ps.AmDead || ps.DidVote)) return false;
 
-        _ = new LateTask(() => { 
+        _ = new LateTask(() => 
+        { 
         
         bool tie = false;
         NetworkedPlayerInfo exiled = null;
@@ -138,8 +139,38 @@ class CheckForEndVotingPatch
             }
         }
 
-        if (!tie || ejected != 253) exiled = ejected.GetPlayerById()?.Data;
+        PlayerControl exp = null;
+        if (!tie || ejected != 253)
+        {
+            exp = ejected.GetPlayerById();
+            exiled = ejected.GetPlayerById()?.Data;
+        }
         __instance.RpcVotingComplete(states, exiled, tie, false, 0);
+        
+        var name = $"<size=75%>";
+        
+        if (exp != null) switch (Options.ConfirmEjectionsMode.Value)
+        {
+            case 0:
+                name += $"{Main.PlayerNames[exp.PlayerId]} was a {exp.GetCustomRoleTeam()}";
+                break;
+            
+            case 1:
+                name += $"{Main.PlayerNames[exp.PlayerId]} was the {exp.GetCustomRole().RoleName} ({exp.GetCustomRoleTeam()})";
+                break;
+            
+            case 2:
+                name += $"{Main.PlayerNames[exp.PlayerId]} was ejected";
+                break;
+            
+        }
+        name += Options.EjectionImpostors.Value ? $"\n{Utils.GetImpostorCount()} Impostors remain." : "";
+        name += Options.EjectionNeutralKillers.Value ? $"\n{Utils.GetNKcount()} Neutral Killers remain." : "";
+        name += Options.EjectionCoven.Value ? $"\n{Utils.GetCovenCount()} Coven remain." : "";
+
+        name += "<size=0%>";
+        
+        if (exp != null) PlayerControl.LocalPlayer.RpcSetNameSpecific(exp, name);
         CustomVoterStates = [];
         }, 1f, "End voting");
         return false;
