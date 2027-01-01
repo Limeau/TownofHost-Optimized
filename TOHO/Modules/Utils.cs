@@ -1006,6 +1006,7 @@ public static class Utils
             if (modifier.BetrayalBase != null) return true;
         }
 
+        if (player.GetCustomRole() == null) return false;
         if (player.GetCustomRole().BetrayalBase != null) return true;
         return false;
     }
