@@ -1,13 +1,23 @@
-﻿using AmongUs.GameOptions;
+﻿using System;
+using AmongUs.GameOptions;
 using Hazel;
 using TOHO;
 using HarmonyLib;
+using UnityEngine;
 
 [HarmonyPatch(typeof(PlayerControl), nameof(PlayerControl.HandleRpc))]
 internal class RPCHandlerPatch
 {
     public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] byte callId, [HarmonyArgument(1)] MessageReader reader)
     {
+        if (!__instance.AmOwner && Enum.IsDefined(typeof(RpcCalls), callId))
+        {
+            AmongUsClient.Instance.KickPlayer(__instance.OwnerId, false);
+            Main.Logger.LogInfo($"Kicked a player {__instance?.Data.PlayerName} because they have a different mod installed");
+            Utils.SendInfoInGame($"Kicked a player because they have a different mod installed", textColor: new Color32(190, 100, 0, byte.MaxValue), sound: 1);
+            return false;
+        }
+
         if ((RpcCalls)callId == RpcCalls.SendChat)
         {
             MessageReader subReader = MessageReader.Get(reader);

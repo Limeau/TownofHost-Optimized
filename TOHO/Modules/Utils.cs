@@ -193,6 +193,35 @@ public static class Utils
         sender.RpcSetName(target, name, seer);
         sender.SendMessage();
     }
+    
+    public static void SendInfoInGame(string text, Sprite sprite = null, Color? textColor = null, int sound = 0)
+    {
+        NotificationPopper np = NotificationPopperHolder.Instance;
+
+        if (np)
+        {
+            text = $"<b>{text}</b>";
+            
+            LobbyNotificationMessage newMessage = UnityEngine.Object.Instantiate(np.notificationMessageOrigin, Vector3.zero, Quaternion.identity, np.transform);
+            newMessage.transform.localPosition = new(0f, 0f, -2f);
+            newMessage.SetUp(text, sprite ?? np.playerDisconnectSprite, textColor ?? np.settingsChangeColor, (Action)(() => np.OnMessageDestroy(newMessage)));
+            np.ShiftMessages();
+            np.AddMessageToQueue(newMessage);
+
+            switch (sound)
+            {
+                case 1:
+                    SoundManager.Instance.PlaySoundImmediate(np.playerDisconnectSound, false);
+                    break;
+                case 2:
+                    SoundManager.Instance.PlaySoundImmediate(np.settingsChangeSound, false);
+                    break;
+                case 3:
+                    SoundManager.Instance.PlaySoundImmediate(BeanNinja.GetKillSound(), false);
+                    break;
+            }
+        }
+    }
 
     public static string GetTeamColor(this Custom_Team team)
     {

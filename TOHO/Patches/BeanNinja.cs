@@ -7,7 +7,7 @@ using TOHO;
 using UnityEngine;
 
 [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.LateUpdate))]
-class UpdatePatch
+class BeanNinja
 {
     private static void Postfix(MainMenuManager __instance)
     {
