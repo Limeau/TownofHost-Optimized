@@ -258,7 +258,11 @@ public static class ChatCommandManager
 
     public static void MCommand(PlayerControl sender, string message)
     {
-        if (Main.CustomRoles.ContainsKey(sender.PlayerId)) sender.SendChatMessage(Main.CustomRoles[sender.PlayerId].LongDescription, Main.CustomRoles[sender.PlayerId].RoleName);
+        if (Main.CustomRoles.ContainsKey(sender.PlayerId))
+        {
+            var role = Main.CustomRoles[sender.PlayerId];
+            sender.SendChatMessage(role.LongDescription, $"<color={role.RoleColor}>{role.RoleName}</color> (<color=#{role.GetCustomRoleTeamFromRole().GetTeamColor()}>{role.GetCustomRoleTeamFromRole()}</color>)");
+        }
         else sender.SendChatMessage("You do not have a custom role assigned.");
     }
 
@@ -274,7 +278,7 @@ public static class ChatCommandManager
         {
             if (args.Length > 1 && args[1].ToLower() == role.Key.ToLower())
             {
-                sender.SendChatMessage(role.Value.LongDescription, $"<color={role.Value.RoleColor}>{role.Value.RoleName}</color>");
+                sender.SendChatMessage(role.Value.LongDescription, $"<color={role.Value.RoleColor}>{role.Value.RoleName}</color> (<color={role.Value.GetCustomRoleTeamFromRole().GetTeamColor()}>{role.Value.GetCustomRoleTeamFromRole()}</color>)");
                 isDesc = true;
                 break;
             }
