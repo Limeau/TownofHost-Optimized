@@ -33,6 +33,7 @@ public static class NeutralBenign
                 if (!GameEndCheckerForNormal.Winners.Contains(law.PlayerId)) GameEndCheckerForNormal.Winners.Add(law.PlayerId);
             } 
         }));
+        lawyer.SetupScreenshot();
         
         var opportunist = new CustomRoles("Limeau.Opportunist", "Opportunist", "Stay alive until the end...", "The Opportunist will win if they are alive at the end of the game.", "#81F55D", RoleTypes.Crewmate, RoleCategories.NeutralBenign);
         opportunist.AddOnEndGame((UnityAction<PlayerControl>)((PlayerControl pc) =>
