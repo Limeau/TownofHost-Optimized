@@ -1029,7 +1029,6 @@ public enum OptionTabs
     ModSettingsGame,
     ModSettingsLobby,
     RoleSetting,
-    GameModeSetting
 }
 public enum RoleCategories
 {

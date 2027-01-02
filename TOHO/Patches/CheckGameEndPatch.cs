@@ -50,7 +50,7 @@ class CheckTaskCompletionPatch
     }
 }
 [HarmonyPatch(typeof(LogicGameFlowNormal), nameof(LogicGameFlowNormal.CheckEndCriteria))]
-class GameEndCheckerForNormal
+public static class GameEndCheckerForNormal
 {
     public static string WinnerSummary;
     public static string LoserSummary;
@@ -246,6 +246,6 @@ class GameEndCheckerForNormal
         
         Winners.Clear();
         
-        return true;
+        return false;
     }
 }
