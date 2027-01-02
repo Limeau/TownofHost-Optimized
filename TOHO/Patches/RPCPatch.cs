@@ -10,7 +10,7 @@ internal class RPCHandlerPatch
 {
     public static bool Prefix(PlayerControl __instance, [HarmonyArgument(0)] byte callId, [HarmonyArgument(1)] MessageReader reader)
     {
-        if (!__instance.AmOwner && Enum.IsDefined(typeof(RpcCalls), callId))
+        if (!__instance.AmOwner && !Enum.IsDefined(typeof(RpcCalls), callId))
         {
             AmongUsClient.Instance.KickPlayer(__instance.OwnerId, false);
             Main.Logger.LogInfo($"Kicked a player {__instance?.Data.PlayerName} because they have a different mod installed");
