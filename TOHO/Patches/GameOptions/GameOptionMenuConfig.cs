@@ -62,6 +62,12 @@ public static class Options
         
         Dictionary<int, string> gamemodes = [];
         gamemodes.Add(0, "Standard");
+        int i = 0;
+        foreach (var gm in Main.InstalledGameModes)
+        {
+            i++;
+            gamemodes.Add(i, $"<color={Utils.ColorToHex(gm.Color)}>{gm.Name}</color>");
+        }
         CurrentGameMode = new StringOptionItem("GM.CurrentGameMode", "Active Game Mode", OptionTabs.GameMode, gamemodes);
         GameSettingMenuPatch.StringModSettings.Add(CurrentGameMode);
         
