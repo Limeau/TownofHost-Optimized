@@ -12,7 +12,7 @@ namespace TOHO;
 
 public static class OptionManager
 {
-    public static void SetupBooleanOption(this BooleanOptionItem option, float y)
+    public static void SetupBooleanOption(this BooleanOptionItem option, float y, GameMode gm = null)
     {
         ToggleOption ttemplate = null;
         
@@ -29,8 +29,9 @@ public static class OptionManager
             Main.Logger.LogError("[Settings] No ToggleOption ttemplate found.");
             return;
         }
-
-        if (option.OptionTab != OptionTabs.RoleSetting) option.obj = Object.Instantiate(ttemplate.gameObject, GameSettingMenuPatch.ModSettingsTab.settingsContainer);
+        
+        if (option.OptionTab == OptionTabs.GameMode) option.obj = Object.Instantiate(ttemplate.gameObject, GameSettingMenuPatch.GameModeTab.settingsContainer);
+        else if (option.OptionTab != OptionTabs.RoleSetting) option.obj = Object.Instantiate(ttemplate.gameObject, GameSettingMenuPatch.ModSettingsTab.settingsContainer);
         else option.obj = Object.Instantiate(ttemplate.gameObject, GameSettingMenu.Instance.RoleSettingsTab.AdvancedRolesSettings.transform);
 
         var toggle = option.obj.GetComponent<ToggleOption>();
@@ -48,7 +49,8 @@ public static class OptionManager
 
             toggle.CheckMark.enabled = option.Value;
             
-            if (option.OptionTab != OptionTabs.RoleSetting) GameSettingMenuPatch.ModSettingObjects.Add(option.obj);
+            if (option.OptionTab == OptionTabs.GameMode) GameSettingMenuPatch.GmObjects.Add(option.obj, gm);
+            else if (option.OptionTab != OptionTabs.RoleSetting) GameSettingMenuPatch.ModSettingObjects.Add(option.obj);
         }, 0.01f);
 
         if (option.OptionTab == OptionTabs.RoleSetting)
@@ -105,7 +107,7 @@ public static class OptionManager
         }, 0.01f);
         
     }
-    public static void SetupNumberOption(this NumberOptionItem option, float y)
+    public static void SetupNumberOption(this NumberOptionItem option, float y, GameMode gm = null)
     {
         NumberOption ntemplate = null;
         
@@ -123,7 +125,8 @@ public static class OptionManager
             return;
         }
 
-        if (option.OptionTab != OptionTabs.RoleSetting) option.obj = Object.Instantiate(ntemplate.gameObject, GameSettingMenuPatch.ModSettingsTab.settingsContainer);
+        if (option.OptionTab == OptionTabs.GameMode) option.obj = Object.Instantiate(ntemplate.gameObject, GameSettingMenuPatch.GameModeTab.settingsContainer);
+        else  if (option.OptionTab != OptionTabs.RoleSetting) option.obj = Object.Instantiate(ntemplate.gameObject, GameSettingMenuPatch.ModSettingsTab.settingsContainer);
         else option.obj = Object.Instantiate(ntemplate.gameObject, GameSettingMenu.Instance.RoleSettingsTab.AdvancedRolesSettings.transform);
 
         var number = option.obj.GetComponent<NumberOption>();
@@ -161,7 +164,8 @@ public static class OptionManager
             }
             
             number.ValueText.text = $"{number.Value}{suffix}";
-            if (option.OptionTab != OptionTabs.RoleSetting) GameSettingMenuPatch.ModSettingObjects.Add(option.obj);
+            if (option.OptionTab == OptionTabs.GameMode) GameSettingMenuPatch.GmObjects.Add(option.obj, gm);
+            else if (option.OptionTab != OptionTabs.RoleSetting) GameSettingMenuPatch.ModSettingObjects.Add(option.obj);
         }, 0.01f);
         
         if (option.OptionTab == OptionTabs.RoleSetting)
@@ -175,7 +179,7 @@ public static class OptionManager
             option.OnValueChanged = new Action<float>((object1) => NumberOptionPatch.Postfix(number));
         }
     }
-    public static void SetupStringOption(this StringOptionItem option, float y)
+    public static void SetupStringOption(this StringOptionItem option, float y, GameMode gm = null)
     {
         StringOption stemplate = null;
         option.obj = new GameObject();
@@ -192,7 +196,8 @@ public static class OptionManager
             return;
         }
 
-        if (option.OptionTab != OptionTabs.RoleSetting) option.obj = Object.Instantiate(stemplate.gameObject, GameSettingMenuPatch.ModSettingsTab.settingsContainer);
+        if (option.OptionTab == OptionTabs.GameMode) option.obj = Object.Instantiate(stemplate.gameObject, GameSettingMenuPatch.GameModeTab.settingsContainer);
+        else if (option.OptionTab != OptionTabs.RoleSetting) option.obj = Object.Instantiate(stemplate.gameObject, GameSettingMenuPatch.ModSettingsTab.settingsContainer);
         else option.obj = Object.Instantiate(stemplate.gameObject, GameSettingMenu.Instance.RoleSettingsTab.AdvancedRolesSettings.transform);
 
         var stringo = option.obj.GetComponent<StringOption>();
@@ -221,7 +226,8 @@ public static class OptionManager
             stringo.Value = option.Value;
             stringo.ValueText.text = $"{option.AllValues[stringo.Value]}";
             
-            if (option.OptionTab != OptionTabs.RoleSetting) GameSettingMenuPatch.ModSettingObjects.Add(option.obj);
+            if (option.OptionTab == OptionTabs.GameMode) GameSettingMenuPatch.GmObjects.Add(option.obj, gm);
+            else if (option.OptionTab != OptionTabs.RoleSetting) GameSettingMenuPatch.ModSettingObjects.Add(option.obj);
         }, 0.01f);
         
         if (option.OptionTab == OptionTabs.RoleSetting)

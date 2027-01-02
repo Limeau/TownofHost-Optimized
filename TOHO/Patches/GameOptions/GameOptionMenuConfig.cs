@@ -68,7 +68,18 @@ public static class Options
             i++;
             gamemodes.Add(i, $"<color={Utils.ColorToHex(gm.Color)}>{gm.Name}</color>");
         }
-        CurrentGameMode = new StringOptionItem("GM.CurrentGameMode", "Active Game Mode", OptionTabs.GameMode, gamemodes);
+        CurrentGameMode = new StringOptionItem("GM.CurrentGameMode", "Active Game Mode", OptionTabs.GameModeSelection, gamemodes, (Action<object>)(value =>
+        {
+            _ = new LateTask(() =>
+            {
+                if (GameSettingMenu.Instance != null) GameSettingMenu.Instance.Close();
+
+                _ = new LateTask(() =>
+                {
+                    if (GameStartManager.Instance != null) GameStartManager.Instance.EditButton.ReceiveClickDown();
+                }, 0.1f, shoudLog: false);
+            }, 0.1f, shoudLog: false);
+        }));
         GameSettingMenuPatch.StringModSettings.Add(CurrentGameMode);
         
         /***** Ejection Settings Tab *****/

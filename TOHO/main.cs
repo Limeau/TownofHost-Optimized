@@ -49,6 +49,34 @@ public class Main : BasePlugin
         if (Options.CurrentGameMode.Value == 0) return null;
         return InstalledGameModes[Options.CurrentGameMode.Value - 1];
     }
+
+    public static void AddGameMode(GameMode gamemode)
+    {
+        InstalledGameModes.Add(gamemode);
+        
+        Dictionary<int, string> gamemodes = [];
+        gamemodes.Add(0, "Standard");
+        int i = 0;
+        foreach (var gm in InstalledGameModes)
+        {
+            i++;
+            gamemodes.Add(i, $"<color={Utils.ColorToHex(gm.Color)}>{gm.Name}</color>");
+        }
+        GameSettingMenuPatch.StringModSettings.Remove(Options.CurrentGameMode);
+        Options.CurrentGameMode = new StringOptionItem("GM.CurrentGameMode", "Active Game Mode", OptionTabs.GameModeSelection, gamemodes, (Action<object>)(value =>
+        {
+            _ = new LateTask(() =>
+            {
+                if (GameSettingMenu.Instance != null) GameSettingMenu.Instance.Close();
+
+                _ = new LateTask(() =>
+                {
+                    if (GameStartManager.Instance != null) GameStartManager.Instance.EditButton.ReceiveClickDown();
+                }, 0.1f, shoudLog: false);
+            }, 0.1f, shoudLog: false);
+        }));
+        GameSettingMenuPatch.StringModSettings.Add(Options.CurrentGameMode);
+    }
     
     public static string ModColor = "#b47ede";
     public static string ModName = "Town of Host Optimized";

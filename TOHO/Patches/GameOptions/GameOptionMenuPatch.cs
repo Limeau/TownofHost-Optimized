@@ -40,11 +40,6 @@ public static class GameSettingMenuPatch
     public static List<NumberOptionItem> NumberModSettings = [];
     public static List<StringOptionItem> StringModSettings = [];
     
-    public static Dictionary<BooleanOptionItem, GameMode> BoolGmSettings = [];
-    public static Dictionary<NumberOptionItem, GameMode> NumberGmSettings = [];
-    public static Dictionary<StringOptionItem, GameMode> StringGmSettings = [];
-
-    
     private static bool ModSettingsInitialized;
     private static bool RoleSettingsInitialized;
     private static bool GmSettingsInitialized;
@@ -54,10 +49,15 @@ public static class GameSettingMenuPatch
     {
         ModSettingsInitialized = false;
         RoleSettingsInitialized = false;
+        GmSettingsInitialized = false;
 
         foreach (var obj in ModSettingObjects)
         {
             Object.Destroy(obj);
+        }
+        foreach (var obj in GmObjects)
+        {
+            Object.Destroy(obj.Key);
         }
         foreach (var obj in CrewmateObjects)
         {
@@ -81,6 +81,7 @@ public static class GameSettingMenuPatch
         }
         
         ModSettingObjects.Clear();
+        GmObjects.Clear();
         CrewmateObjects.Clear();
         ImpostorObjects.Clear();
         NeutralObjects.Clear();
@@ -628,28 +629,25 @@ public static class GameSettingMenuPatch
         foreach (var gm in Main.InstalledGameModes)
         {
             var y = 1.9f;
-            OptionManager.SetupGmHeader(y, gm, RoleSettingsTab);
-            foreach (var kvp in BoolGmSettings.Where(x => x.Value == gm))
+            OptionManager.SetupGmHeader(y, gm, GameModeTab);
+            foreach (var option in gm.BoolOptions)
             {
-                var option = kvp.Key;
                 y -= 0.6f;
-                option.SetupBooleanOption(y: y);
+                option.SetupBooleanOption(y: y, gm);
             }        
-            foreach (var kvp in NumberGmSettings.Where(x => x.Value == gm))
+            foreach (var option in gm.NumberOptions)
             {
-                var option = kvp.Key;
                 y -= 0.6f;
-                option.SetupNumberOption(y: y);
+                option.SetupNumberOption(y: y, gm);
             }
-            foreach (var kvp in StringGmSettings.Where(x => x.Value == gm))
+            foreach (var option in gm.StringOptions)
             {
-                var option = kvp.Key;
                 y -= 0.6f;
-                option.SetupStringOption(y: y);
+                option.SetupStringOption(y: y, gm);
             }
             y -= 0.6f;
-            RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
-            RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
+            GameModeTab.scrollBar.SetYBoundsMin(-2f + 2f);
+            GameModeTab.scrollBar.SetYBoundsMax(-y - 1f);
         }
     }
     
@@ -676,17 +674,17 @@ public static class GameSettingMenuPatch
         y -= 0.6f;
 
         Headers.Add(OptionManager.SetupHeader(y, "Game Mode Selection", ModSettingObjects, ModSettingsTab, Main.CustomizeableModColor));
-        foreach (var option in BoolModSettings.Where(x => x.OptionTab == OptionTabs.GameMode))
+        foreach (var option in BoolModSettings.Where(x => x.OptionTab == OptionTabs.GameModeSelection))
         {
             y -= 0.6f;
             option.SetupBooleanOption(y: y);
         }        
-        foreach (var option in NumberModSettings.Where(x => x.OptionTab == OptionTabs.GameMode))
+        foreach (var option in NumberModSettings.Where(x => x.OptionTab == OptionTabs.GameModeSelection))
         {
             y -= 0.6f;
             option.SetupNumberOption(y: y);
         }
-        foreach (var option in StringModSettings.Where(x => x.OptionTab == OptionTabs.GameMode))
+        foreach (var option in StringModSettings.Where(x => x.OptionTab == OptionTabs.GameModeSelection))
         {
             y -= 0.6f;
             option.SetupStringOption(y: y);
@@ -1025,6 +1023,7 @@ public enum OptionTabs
 {
     ModTheme,
     GameMode,
+    GameModeSelection,
     ModSettingsEjection,
     ModSettingsGame,
     ModSettingsLobby,
