@@ -261,7 +261,7 @@ public static class ChatCommandManager
         if (Main.CustomRoles.ContainsKey(sender.PlayerId))
         {
             var role = Main.CustomRoles[sender.PlayerId];
-            sender.SendChatMessage(role.LongDescription, $"<color={role.RoleColor}>{role.RoleName}</color> (<color=#{role.GetCustomRoleTeamFromRole().GetTeamColor()}>{role.GetCustomRoleTeamFromRole()}</color>)");
+            sender.SendChatMessage(role.LongDescription, $"<color={role.RoleColor}>{role.RoleName}</color> (<color={role.GetCustomRoleTeamFromRole().GetTeamColor()}>{role.GetCustomRoleTeamFromRole()}</color>)");
         }
         else sender.SendChatMessage("You do not have a custom role assigned.");
     }
