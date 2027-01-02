@@ -81,7 +81,7 @@ class BeginCrewmatePatch
         ref Il2CppSystem.Collections.Generic.List<PlayerControl> teamToDisplay)
     {
         var role = PlayerControl.LocalPlayer.GetCustomRole();
-
+        
         if (PlayerControl.LocalPlayer.IsPlayerCoven())
         {
             var covTeam = new Il2CppSystem.Collections.Generic.List<PlayerControl>();
@@ -109,7 +109,7 @@ class BeginCrewmatePatch
 
             teamToDisplay = impTeam;
         }
-        else if (PlayerControl.LocalPlayer.IsPlayerNeutral())
+        else if (PlayerControl.LocalPlayer.IsPlayerNeutral() || Main.GetActiveGameMode() != null)
         {
             teamToDisplay = new Il2CppSystem.Collections.Generic.List<PlayerControl>();
             teamToDisplay.Add(PlayerControl.LocalPlayer);
@@ -124,7 +124,15 @@ class BeginCrewmatePatch
 
         __instance.ImpostorText.gameObject.SetActive(false);
 
-        switch (PlayerControl.LocalPlayer.GetCustomRoleTeam())
+        if (Main.GetActiveGameMode() != null)
+        {
+            __instance.TeamTitle.text = Main.GetActiveGameMode().Name;
+            __instance.TeamTitle.color = __instance.BackgroundBar.material.color = Main.GetActiveGameMode().Color;
+            __instance.ImpostorText.gameObject.SetActive(true);
+            __instance.ImpostorText.text = Main.GetActiveGameMode().Description;
+        }
+        
+        else switch (PlayerControl.LocalPlayer.GetCustomRoleTeam())
         {
             case Custom_Team.Impostor:
                 __instance.TeamTitle.text = "Impostor";
@@ -177,6 +185,20 @@ class BeginImpostorPatch
     {
         var role = PlayerControl.LocalPlayer.GetCustomRole();
 
+        if (Main.GetActiveGameMode() != null)
+        {
+            yourTeam = new();
+            yourTeam.Add(PlayerControl.LocalPlayer);
+            foreach (var pc in PlayerControl.AllPlayerControls)
+            {
+                if (pc.AmOwner) continue;
+                yourTeam.Add(pc);
+            }
+            __instance.BeginCrewmate(yourTeam);
+            __instance.overlayHandle.color = Main.GetActiveGameMode().Color;
+            return false;
+        }
+        
         if (PlayerControl.LocalPlayer.GetCustomRoleTeam() == Custom_Team.Crewmate)
         {
             yourTeam = new();

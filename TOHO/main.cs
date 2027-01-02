@@ -42,6 +42,14 @@ public class Main : BasePlugin
     
     public static List<ChatCommand> ChatCommands = [];
     
+    public static List<GameMode> InstalledGameModes = [];
+
+    public static GameMode GetActiveGameMode()
+    {
+        if (Options.CurrentGameMode.Value == 0) return null;
+        return InstalledGameModes[Options.CurrentGameMode.Value - 1];
+    }
+    
     public static string ModColor = "#b47ede";
     public static string ModName = "Town of Host Optimized";
     public static string DisplayVersion = "v4.0.0";

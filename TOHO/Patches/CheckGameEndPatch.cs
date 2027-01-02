@@ -59,12 +59,19 @@ class GameEndCheckerForNormal
     public static List<byte> Winners = [];
     public static bool IsGameEnd = false;
     public static bool CriticalSabotage = false;
+
     public static bool Prefix()
     {
         if (!AmongUsClient.Instance.AmHost) return true;
 
         if (Options.NoGameEnd.Value) return false;
         
+        if (Main.GetActiveGameMode() == null) return PrefixNormal(); 
+        return Main.GetActiveGameMode().GameEndPredicate.Invoke();
+    }
+    
+    public static bool PrefixNormal()
+    {
         foreach (ISystemType systemType2 in ShipStatus.Instance.Systems.Values)
         {
             ICriticalSabotage criticalSabotage = null;

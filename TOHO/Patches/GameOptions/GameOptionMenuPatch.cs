@@ -15,6 +15,7 @@ public static class GameSettingMenuPatch
     public static GameOptionsMenu ModSettingsTab;
     public static GameOptionsMenu VanillaSettingsTab;
     public static GameOptionsMenu RoleSettingsTab;
+    public static GameOptionsMenu GameModeTab;
 
     public static PassiveButton ModSettingsButton;
     public static PassiveButton VanillaSettingsButton;
@@ -27,6 +28,7 @@ public static class GameSettingMenuPatch
     public static List<GameObject> CovenObjects = [];
     public static List<GameObject> ModifierObjects = [];
     public static List<GameObject> ModSettingObjects = [];
+    public static Dictionary<GameObject, GameMode> GmObjects = [];
     
     public static List<RoleOptionItem> CrewmateSettings = [];
     public static List<RoleOptionItem> ImpostorSettings = [];
@@ -38,15 +40,17 @@ public static class GameSettingMenuPatch
     public static List<NumberOptionItem> NumberModSettings = [];
     public static List<StringOptionItem> StringModSettings = [];
     
+    public static Dictionary<BooleanOptionItem, GameMode> BoolGmSettings = [];
+    public static Dictionary<NumberOptionItem, GameMode> NumberGmSettings = [];
+    public static Dictionary<StringOptionItem, GameMode> StringGmSettings = [];
+
+    
     private static bool ModSettingsInitialized;
     private static bool RoleSettingsInitialized;
+    private static bool GmSettingsInitialized;
 
     [HarmonyPatch(nameof(GameSettingMenu.Start)), HarmonyPostfix]
     public static void StartPostfix(GameSettingMenu __instance)
-    {
-        StartStandardOptions(__instance);
-    }
-    public static void StartStandardOptions(GameSettingMenu __instance)
     {
         ModSettingsInitialized = false;
         RoleSettingsInitialized = false;
@@ -138,7 +142,6 @@ public static class GameSettingMenuPatch
         ExtensionButton.GetComponentInChildren<TextMeshPro>().DestroyTranslator();
         ModSettingsButton.GetComponentInChildren<TextMeshPro>().text = "Mod Settings";
         VanillaSettingsButton.GetComponentInChildren<TextMeshPro>().text = "Vanilla Settings";
-        RoleSettingsButton.GetComponentInChildren<TextMeshPro>().text = "Role Settings";
         ExtensionButton.GetComponentInChildren<TextMeshPro>().text = "Extensions";
         ModSettingsButton.gameObject.SetActive(true);
         VanillaSettingsButton.gameObject.SetActive(true);
@@ -153,13 +156,27 @@ public static class GameSettingMenuPatch
         ModSettingsTab = Object.Instantiate(__instance.GameSettingsTab, __instance.GameSettingsTab.transform.parent);
         VanillaSettingsTab = Object.Instantiate(__instance.GameSettingsTab, __instance.GameSettingsTab.transform.parent);
         RoleSettingsTab = Object.Instantiate(__instance.GameSettingsTab, __instance.GameSettingsTab.transform.parent);
+        GameModeTab = Object.Instantiate(__instance.GameSettingsTab, __instance.GameSettingsTab.transform.parent);
 
         ModSettingsButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => ChangeCustomTab(ModSettingsTab, ModSettingsButton)));
         VanillaSettingsButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => ChangeCustomTab(VanillaSettingsTab, VanillaSettingsButton)));
-        RoleSettingsButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => ChangeCustomTab(RoleSettingsTab, RoleSettingsButton)));
         ExtensionButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => {Application.OpenURL("https://limeau.github.io/extensions.html");}));
-        
+
+        if (Main.GetActiveGameMode() == null) StartStandardOptions(__instance);
+        else StartGameModeOptions(Main.GetActiveGameMode(), __instance);
         ChangeCustomTab(VanillaSettingsTab, VanillaSettingsButton);
+    }
+    
+    public static void StartStandardOptions(GameSettingMenu __instance)
+    {
+        RoleSettingsButton.GetComponentInChildren<TextMeshPro>().text = "Role Settings";
+        RoleSettingsButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => ChangeCustomTab(RoleSettingsTab, RoleSettingsButton)));
+    }
+    
+    public static void StartGameModeOptions(GameMode gm, GameSettingMenu __instance)
+    {
+        RoleSettingsButton.GetComponentInChildren<TextMeshPro>().text = gm.Name;
+        RoleSettingsButton.OnClick.AddListener((UnityEngine.Events.UnityAction)(() => ChangeCustomTab(GameModeTab, RoleSettingsButton)));
     }
 
     public static void ChangeCustomTab(GameOptionsMenu menu, PassiveButton button)
@@ -168,6 +185,7 @@ public static class GameSettingMenuPatch
         ModSettingsTab.gameObject.SetActive(false);
         VanillaSettingsTab.gameObject.SetActive(false);
         RoleSettingsTab.gameObject.SetActive(false);
+        GameModeTab.gameObject.SetActive(false);
         GameSettingMenu.Instance.RoleSettingsTab.gameObject.SetActive(false);
         
         ModSettingsButton.SelectButton(false);
@@ -180,6 +198,7 @@ public static class GameSettingMenuPatch
         
         if (menu == ModSettingsTab) SetModSettingsTab(); 
         if (menu == RoleSettingsTab) SetRoleSettingsTab(); 
+        if (menu == GameModeTab) SetGmTab(); 
     }
 
     public static MapSelectButton CrewmateButton;
@@ -188,6 +207,38 @@ public static class GameSettingMenuPatch
     public static MapSelectButton CovenButton;
     public static MapSelectButton ModifierButton;
 
+    public static void SetGmTab()
+    {
+        foreach (var child in GameModeTab.Children)
+        {
+            child.gameObject.SetActive(false);
+        }
+        GameModeTab.MapPicker.gameObject.SetActive(false);
+        
+        foreach (var obj in Object.FindObjectsOfType<CategoryHeaderMasked>())
+        {
+            obj.gameObject.SetActive(false);
+        }
+        
+        if (!GmSettingsInitialized)
+        {
+            GmSettingsInitialized = true;
+            SetupGmTab();
+        }
+        
+        foreach (var obj in GmObjects)
+        {
+            try
+            {
+                if (Main.GetActiveGameMode() == obj.Value) obj.Key.SetActive(true);
+            }
+            catch (Exception e)
+            {
+                Main.Logger.LogInfo(e);
+            }
+        }
+    }
+    
     public static void SetModSettingsTab()
     {
         foreach (var child in ModSettingsTab.Children)
@@ -572,6 +623,36 @@ public static class GameSettingMenuPatch
 
     public static List<CategoryHeaderMasked> Headers = [];
 
+    public static void SetupGmTab()
+    {
+        foreach (var gm in Main.InstalledGameModes)
+        {
+            var y = 1.9f;
+            OptionManager.SetupGmHeader(y, gm, RoleSettingsTab);
+            foreach (var kvp in BoolGmSettings.Where(x => x.Value == gm))
+            {
+                var option = kvp.Key;
+                y -= 0.6f;
+                option.SetupBooleanOption(y: y);
+            }        
+            foreach (var kvp in NumberGmSettings.Where(x => x.Value == gm))
+            {
+                var option = kvp.Key;
+                y -= 0.6f;
+                option.SetupNumberOption(y: y);
+            }
+            foreach (var kvp in StringGmSettings.Where(x => x.Value == gm))
+            {
+                var option = kvp.Key;
+                y -= 0.6f;
+                option.SetupStringOption(y: y);
+            }
+            y -= 0.6f;
+            RoleSettingsTab.scrollBar.SetYBoundsMin(-2f + 2f);
+            RoleSettingsTab.scrollBar.SetYBoundsMax(-y - 1f);
+        }
+    }
+    
     public static void SetupModSettingsTab()
     {
         var y = 1.9f;
@@ -947,7 +1028,8 @@ public enum OptionTabs
     ModSettingsEjection,
     ModSettingsGame,
     ModSettingsLobby,
-    RoleSetting
+    RoleSetting,
+    GameModeSetting
 }
 public enum RoleCategories
 {
@@ -979,5 +1061,7 @@ public enum RoleCategories
     CovenUtility,
     CovenGhosts,
     
-    Modifier
+    Modifier,
+    
+    GameModeRole
 }

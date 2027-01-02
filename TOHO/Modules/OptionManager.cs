@@ -247,6 +247,22 @@ public static class OptionManager
         list.Add(header.gameObject);
         return header;
     }
+    
+    public static CategoryHeaderMasked SetupGmHeader(float y, GameMode gm, GameOptionsMenu tab)
+    {
+        CategoryHeaderMasked header = Object.Instantiate(tab.categoryHeaderOrigin, Vector3.zero, Quaternion.identity, tab.settingsContainer);
+        header.SetHeader(StringNames.RolesCategory, 20);
+        header.Title.text = gm.Name;
+        header.Background.color = header.Divider.color = gm.Color;
+        header.transform.localScale = Vector3.one * 0.68f;
+        header.transform.localPosition = new(-0.9f, y, 2f);
+        var chmText = header.transform.FindChild("HeaderText").GetComponent<TextMeshPro>();
+        chmText.fontStyle = FontStyles.Bold;
+        chmText.outlineWidth = 0.17f;
+        header.gameObject.SetActive(false);
+        GameSettingMenuPatch.GmObjects.Add(header.gameObject, gm);
+        return header;
+    }
     private static void SetupHelpIcon(RoleOptionItem option)
     {
         NumberOption ntemplate = null;

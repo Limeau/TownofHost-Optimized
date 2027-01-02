@@ -6,6 +6,10 @@ public static class SelectRolePatch
 {
     [HarmonyPrefix] public static void Prefix()
     {
-        if (!RoleAssign.RoleSet) RoleAssign.AssignRoles();
+        if (!RoleAssign.RoleSet)
+        {
+            if (Main.GetActiveGameMode() == null) RoleAssign.AssignRoles();
+            else Main.GetActiveGameMode().RoleAssign.Invoke();
+        }
     }
 }
