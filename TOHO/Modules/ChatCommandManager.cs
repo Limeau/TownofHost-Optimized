@@ -43,6 +43,7 @@ public static class ChatCommandManager
         Main.ChatCommands.Add(new ChatCommand("/start", "Start the game (Moderator/Host only)", (UnityAction<PlayerControl, string>)((PlayerControl sender, string message) => StartCommand(sender, message))));
         Main.ChatCommands.Add(new ChatCommand("/m", "See the description of your role (In-Game)", (UnityAction<PlayerControl, string>)((PlayerControl sender, string message) => MCommand(sender, message))));
         Main.ChatCommands.Add(new ChatCommand("/r", "See enabled roles (/r d to see disabled roles) (/r [role] to see a specific role description)", (UnityAction<PlayerControl, string>)((PlayerControl sender, string message) => RCommand(sender, message))));
+        Main.ChatCommands.Add(new ChatCommand("/gm", "See active game mode, or all game modes if it is Standard", (UnityAction<PlayerControl, string>)((PlayerControl sender, string message) => GmCommand(sender, message))));
         
         Main.ChatCommands.Add(new ChatCommand("/bt", "Guess a player's role", (UnityAction<PlayerControl, string>)(
             (PlayerControl sender, string message) =>
@@ -298,9 +299,35 @@ public static class ChatCommandManager
 
         if (isDesc) return;
                 
-        en.TrimEnd();
-                
         if (args.Length > 1 && (args[1].ToLower() == "d" || args[1].ToLower() == "disabled")) sender.SendChatMessage(db, "<color=#ff0000>Disabled Roles</color>");
         else sender.SendChatMessage(en, "<color=#00ff00>Enabled Roles</color>");
+    }
+    
+    public static void GmCommand(PlayerControl sender, string message)
+    {
+        string[] args = message.Trim().Split(' ');
+        string db = "";
+        bool dbfirst = true;
+        bool isDesc = false;
+
+        string subargs = "";
+        if (args.Length > 1) subargs = message.Substring(args[0].Length + 1);
+
+        foreach (var gm in Main.InstalledGameModes)
+        {
+            if (Main.GetActiveGameMode() == gm || args.Length > 1 && subargs.ToLower() == gm.Name.ToLower())
+            {
+                sender.SendChatMessage(gm.Instructions, $"<color={Utils.ColorToHex(gm.Color)}>{gm.Name}</color>");
+                isDesc = true;
+                break;
+            }
+            if (!dbfirst) db += "\n";
+            else dbfirst = false;
+            db += $"<color={Utils.ColorToHex(gm.Color)}><b>{gm.Name}</color></b> - {gm.Description}";
+        }
+
+        if (isDesc) return;
+        
+        sender.SendChatMessage(db, $"<color={Utils.ColorToHex(Main.CustomizeableModColor)}>Installed Game Modes</color>");
     }
 }
