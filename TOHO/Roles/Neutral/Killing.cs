@@ -17,6 +17,8 @@ public static class NeutralKilling
 
     public static PlayerControl JackalRecruit;
     
+    public static List<PlayerControl> PelicanEaten = [];
+    
     public static NumberOptionItem WerewolfRange;
     public static void SetupCustomRoles()
     {
@@ -130,7 +132,30 @@ public static class NeutralKilling
                 GameEndCheckerForNormal.Winners.Add(JackalRecruit.PlayerId);
             }
         }));
-
+        
+        var pelican = new CustomRoles("Limeau.Pelican", "Pelican", "Eat players to kill them!", "The Pelican can use its kill button to kill a player without a body, eating them. But if the Pelican dies, everyone who was eaten during the round comes back to life, exploding out of the pelican's body!", "#e8f556", RoleTypes.Impostor, RoleCategories.NeutralKilling);
+        pelican.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
+        {
+            PelicanEaten.Add(target);
+            target.Vaporize();
+            killer.ResetKillCooldown();
+            Main.RealKillers[target.PlayerId] = killer.PlayerId;
+        }), isKiller: true, allow: false);
+        pelican.AddOnFixedUpdate((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            if (player.Data.IsDead && PelicanEaten.Any())
+            {
+                foreach (var vomit in PelicanEaten)
+                {
+                    vomit.RpcRevive();
+                }
+                PelicanEaten.Clear();
+            }
+        })); 
+        pelican.AddOnCallMeeting((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            PelicanEaten.Clear();
+        }));
         
         var vaporizer = new CustomRoles("Limeau.Vaporizer", "Vaporizer", "Vaporize players!", "The Vaporizer can use the kill button to erase a player from a game, effectively killing them without them leaving a body.", "#16FAA2", RoleTypes.Impostor, RoleCategories.NeutralKilling);
         vaporizer.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
