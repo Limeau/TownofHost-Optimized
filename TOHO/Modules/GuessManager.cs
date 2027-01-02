@@ -17,6 +17,7 @@ public static class GuessManager
     }
     public static void TryGuess(this PlayerControl sender, string[] args)
     {
+        if (!sender.CanIGuess()) return;
         if (int.TryParse(args[1], out int playerId))
         {
             var player = Utils.GetPlayerById(playerId);

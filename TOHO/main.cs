@@ -40,6 +40,8 @@ public class Main : BasePlugin
     
     public static List<UnityAction> MessagesToSend = [];
     
+    public static List<ChatCommand> ChatCommands = [];
+    
     public static string ModColor = "#b47ede";
     public static string ModName = "Town of Host Optimized";
     public static string DisplayVersion = "v4.0.0";
@@ -91,6 +93,8 @@ public class Main : BasePlugin
         LoadRoles();
 
         CustomSoundsManager.LoadSongs();
+        
+        ChatCommandManager.SetupChatCommands();
     }
 
     public static void LoadRoles()
