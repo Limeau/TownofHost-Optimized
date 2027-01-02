@@ -156,6 +156,10 @@ public static class NeutralKilling
         {
             PelicanEaten.Clear();
         }));
+        pelican.AddOnGameStart((UnityAction<PlayerControl>)((PlayerControl player) =>
+        {
+            PelicanEaten.Clear();
+        }));
         
         var vaporizer = new CustomRoles("Limeau.Vaporizer", "Vaporizer", "Vaporize players!", "The Vaporizer can use the kill button to erase a player from a game, effectively killing them without them leaving a body.", "#16FAA2", RoleTypes.Impostor, RoleCategories.NeutralKilling);
         vaporizer.AddOnMurder((UnityAction<PlayerControl, PlayerControl>)((PlayerControl killer, PlayerControl target) =>
